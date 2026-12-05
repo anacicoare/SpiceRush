@@ -279,9 +279,15 @@ export class SimBot {
         if (!m) return;
         const maxDur = Number(m[1]);
         w.config.maxContractDuration = maxDur;
+        const frac = w.config.maxContractDurationFraction;
+        const lo = Math.max(maxDur, Math.round(maxDur / frac));
+        const hi = Math.max(lo, Math.ceil((maxDur + 1) / frac) - 1);
         if (!w.config.playingTicks) {
-          w.config.playingTicks = Math.max(maxDur, Math.round(maxDur / w.config.maxContractDurationFraction));
+          w.config.playingTicks = lo;
           w.config.playingTicksEstimated = true;
+        } else if (w.config.playingTicks < lo || w.config.playingTicks > hi) {
+          // Same as runner.probeMaxDuration: a wrong --playing-ticks hint is clamped into the server's window.
+          w.config.playingTicks = Math.min(hi, Math.max(lo, w.config.playingTicks));
         }
       });
     }

@@ -118,12 +118,12 @@ cd SpiceRush/spice-agent && npm test   <span class="c"># 16/16 should pass</span
 
 <span class="c"># competition: API key + server URL from the organizers</span>
 SPICE_API_KEY=&lt;our-team-key&gt; SPICE_SERVER=https://&lt;competition-server&gt; \
-  caffeinate -i node src/runner.mjs --stay --playing-ticks 500 2&gt;&gt; bot.log</pre>
+  caffeinate -i node src/runner.mjs --stay 2&gt;&gt; bot.log</pre>
   <div class="grid g2">
     <div class="card"><h3>Same thing with flags</h3>
 <pre style="margin:0">node src/runner.mjs --api-key &lt;key&gt; \
   --server https://&lt;competition-server&gt; \
-  --stay --playing-ticks 500</pre>
+  --stay</pre>
       <p class="sub"><code>caffeinate -i</code> keeps the Mac awake. <code>2&gt;&gt; bot.log</code> saves the log (it is written to stderr).</p>
     </div>
     <div class="card"><h3>What you see</h3>
@@ -147,7 +147,7 @@ SPICE_API_KEY=&lt;our-team-key&gt; SPICE_SERVER=https://&lt;competition-server&g
         <tr><td><code>--api-key</code> / <code>SPICE_API_KEY</code></td><td>required</td><td>Our team key</td></tr>
         <tr><td><code>--server</code> / <code>SPICE_SERVER</code></td><td>localhost:8080</td><td>Server base URL</td></tr>
         <tr><td><code>--stay</code></td><td>off</td><td>Keep running after a round ends and play the next one. <b>Use it.</b></td></tr>
-        <tr><td><code>--playing-ticks</code></td><td>–</td><td>Game-length hint (~500). Checked against the server's contract limit and corrected if wrong.</td></tr>
+        <tr><td><code>--playing-ticks</code></td><td>–</td><td>Optional game-length hint. <b>Don't use it</b>: the bot reads the real length from the server at the first tick; tested 400–600 ticks, no difference.</td></tr>
         <tr><td><code>--strategy</code></td><td>champion</td><td>Another strategy, e.g. <code>economist-v5</code></td></tr>
         <tr><td><code>--param k=v</code></td><td>–</td><td>Override a strategy parameter</td></tr>
         <tr><td><code>--min-cash</code></td><td>max(500, 1%)</td><td>Cash floor never spent (anti-bankruptcy)</td></tr>

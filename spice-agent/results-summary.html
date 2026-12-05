@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spice Rush — results summary and risks (economist-v9)</title>
+<style>
+  :root {
+    --bg: #14100c; --panel: #1f1912; --panel2: #2a2118; --ink: #f3e9da; --muted: #b9a88f;
+    --amber: #f0a43a; --sand: #d9b77e; --green: #7fc97f; --red: #e9776b; --blue: #7fb2e5; --line: #3a2f23;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .layout { display: grid; grid-template-columns: 250px 1fr; max-width: 1400px; margin: 0 auto; }
+  nav { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 28px 18px; border-right: 1px solid var(--line); }
+  nav .brand { color: var(--amber); font-weight: 700; font-size: 18px; margin-bottom: 14px; }
+  nav a { display: block; color: var(--muted); text-decoration: none; padding: 5px 8px; border-radius: 6px; font-size: 15px; }
+  nav a:hover { color: var(--ink); background: var(--panel); }
+  main { padding: 32px 48px 80px; min-width: 0; }
+  section { padding-top: 18px; margin-bottom: 30px; }
+  h1 { font-size: 44px; margin: 0 0 8px; color: var(--amber); letter-spacing: -0.5px; }
+  h2 { font-size: 30px; margin: 0 0 6px; color: var(--amber); border-top: 1px solid var(--line); padding-top: 22px; }
+  h3 { font-size: 19px; margin: 18px 0 8px; color: var(--sand); }
+  .kicker { text-transform: uppercase; letter-spacing: 2px; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 1000px; margin: 0 0 14px; }
+  p { margin: 6px 0; } ul { margin: 6px 0; padding-left: 22px; } li { margin: 4px 0; }
+  code { background: var(--panel2); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; color: var(--sand); }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; overflow: auto;
+    font-size: 14.5px; line-height: 1.5; color: var(--sand); margin: 8px 0; }
+  pre .c { color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 4px; font-size: 15px; }
+  th, td { text-align: left; padding: 6px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--sand); font-weight: 600; background: var(--panel); }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hl td { background: rgba(240, 164, 58, 0.12); font-weight: 600; }
+  .grid { display: grid; gap: 16px; } .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  .card h3 { margin-top: 0; }
+  .num { font-size: 38px; font-weight: 700; color: var(--amber); line-height: 1.1; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .small { font-size: 13.5px; color: var(--muted); }
+  .ok { color: var(--green); font-weight: 600; } .bad { color: var(--red); font-weight: 600; } .warn { color: var(--amber); font-weight: 600; }
+  .note { background: var(--panel); border-left: 4px solid var(--amber); border-radius: 6px; padding: 10px 14px; margin: 12px 0; }
+  .note.good { border-left-color: var(--green); }
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .p-high { background: rgba(233,119,107,.18); color: var(--red); } .p-med { background: rgba(240,164,58,.18); color: var(--amber); }
+  .p-low { background: rgba(127,178,229,.18); color: var(--blue); } .p-ok { background: rgba(127,201,127,.18); color: var(--green); }
+  .barrow { display: grid; grid-template-columns: 200px 1fr 64px; align-items: center; gap: 10px; margin: 6px 0; }
+  .barrow .lbl { color: var(--sand); font-weight: 600; font-size: 15px; }
+  .barrow .track { background: var(--panel2); border-radius: 4px; height: 18px; overflow: hidden; }
+  .barrow .fill { height: 100%; background: var(--muted); border-radius: 4px; } .barrow .fill.me { background: var(--amber); }
+  .barrow .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  @media (max-width: 1050px) { .layout { grid-template-columns: 1fr; } nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    .g2, .g3, .g4 { grid-template-columns: 1fr; } main { padding: 20px; } }
+  @media print { body { background: #fff; color: #111; } nav { display: none; } .layout { display: block; }
+    .card, pre, .note, th { background: #f6f1ea; color: #111; border-color: #ddd; }
+    h1, h2, .num { color: #b5650d; } h3, th, code, pre { color: #6b4a1c; } .lead, .sub, .kicker, .small { color: #555; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">Spice Rush · results</div>
+  <a href="#top">Summary</a>
+  <a href="#run">Sunday: how to run</a>
+  <a href="#method">How we measured</a>
+  <a href="#evolution">Strategy evolution</a>
+  <a href="#standard">Standard rival fields</a>
+  <a href="#likeus">Rivals that think like us</a>
+  <a href="#ticks">Unknown game length</a>
+  <a href="#robust">Maps and field size</a>
+  <a href="#speed">Speed and network</a>
+  <a href="#live">Live server games</a>
+  <a href="#safety">Safety record</a>
+  <a href="#risks">Risks</a>
+  <a href="#sources">Sources</a>
+</nav>
+<main>
+
+<section id="top">
+  <div class="kicker">The Spice Rush · bot economist-v9 · results summary · 5 December 2026</div>
+  <h1>Results summary and risks</h1>
+  <p class="lead">All results are for <b>~500-tick games</b>: 21 bots (ours + 20 rivals), 40 shops, max 2 per team, 10 s sequential auction rounds, 100,000 starting cash. Unless stated otherwise, <b>bots are NOT told the game length</b> (as on Sunday).</p>
+  <div class="grid g4">
+    <div class="card"><div class="num">80–84%</div><div class="sub">wins (1st of 21) against standard rival fields · top 3 in 96–97%</div></div>
+    <div class="card"><div class="num">55–63%</div><div class="sub">wins when many rivals value shops exactly like us (old v7: 12–16%)</div></div>
+    <div class="card"><div class="num">0</div><div class="sub">bankruptcies and 0 rounds without a shop for v9, in every simulation and live game</div></div>
+    <div class="card"><div class="num">#1 · #1</div><div class="sub">both 500-tick live games on the real server (21 bots)</div></div>
+  </div>
+  <div class="note good"><b>Game length:</b> not knowing the exact number of ticks makes <b>no measurable difference</b> (tested with real lengths 400–600). The bot learns the real length within ±5 ticks at the first playing tick. <b>Do not pass <code>--playing-ticks</code> on Sunday</b> (see <a href="#ticks" style="color:var(--amber)">details</a>).</div>
+</section>
+
+<section id="run">
+  <h2>Sunday: how to run</h2>
+<pre><span class="c"># Node.js ≥ 22, no npm install. Default strategy (champion) = economist-v9.</span>
+cd SpiceRush/spice-agent
+SPICE_API_KEY=&lt;our-team-key&gt; SPICE_SERVER=https://&lt;competition-server&gt; \
+  caffeinate -i node src/runner.mjs --stay 2&gt;&gt; bot.log</pre>
+  <ul>
+    <li><b>No <code>--playing-ticks</code>.</b> The bot reads the real length from the server's contract limit (limit = 10% of the ticks) at the first playing tick.</li>
+    <li><b><code>--stay</code></b> keeps it running across the 3 rounds. Start it in the LOBBY; run <b>one copy</b> per key; if it crashes, just restart it (it resumes).</li>
+    <li>Check the log for <code>max contract duration=… playingTicks≈…</code> (length found) and that <code>NO STORE OWNED</code> never appears.</li>
+  </ul>
+</section>
+
+<section id="method">
+  <h2>How we measured</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Simulator</h3>
+      <ul>
+        <li>Offline port of the organizers' Java engine (auction, customers, ratings, contracts, refunds, scoring); ≈ 0.3 s per 21-bot game.</li>
+        <li><b>One</b> copy of the tested strategy vs <b>20 rivals</b> whose parameters are randomly varied ±30%.</li>
+        <li>All candidates play the <b>same</b> games (same map, seat, rivals, seed): a fair head-to-head.</li>
+        <li>Final numbers on seeds never used for tuning. 120–240 games per number (±3–4 points of noise).</li>
+        <li>Maps: <code>s40a</code> (40 shops, 12 zones, population 6,700) and <code>s40b</code> (population 4,355), built to resemble the announced competition setting.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Rival fields</h3>
+      <table style="font-size:14px">
+        <tr><td><b>field</b></td><td>random mix of 13 bot types (cautious, aggressive, snipers, hoarders, raiders…)</td></tr>
+        <tr><td><b>smart</b></td><td>60% our earlier best bots (ultimate, v2, v3)</td></tr>
+        <tr><td><b>aggressive</b></td><td>60% big early bidders</td></tr>
+        <tr><td><b>mirror</b></td><td>20 copies of our former champion "ultimate"</td></tr>
+        <tr><td><b>targeters</b></td><td>30% bots that value shops exactly like ours (v5, saboteur)</td></tr>
+        <tr><td><b>targeters7</b></td><td>30% v7 / v5 / saboteur</td></tr>
+        <tr><td><b>mirror7</b> / <b>mirror7x</b></td><td>20 copies of v7, varied / exact (exact = identical round bids → ties)</td></tr>
+        <tr><td><b>mirror9</b> / <b>mirror9x</b></td><td>20 copies of v9 itself (self-play)</td></tr>
+      </table>
+      <p class="small">Win = 1st of 21. Loss = bankrupt or no shop.</p>
+    </div>
+  </div>
+</section>
+
+<section id="evolution">
+  <h2>Strategy evolution</h2>
+  <table>
+    <tr><th>version</th><th>what it added</th><th class="r">win, standard fields</th><th class="r">win, rivals like us</th></tr>
+    <tr><td>economist-v4</td><td>old champion: flat bid caps, sound shop management, rating raid, cash floor</td><td class="r">17–23%</td><td class="r">—</td></tr>
+    <tr><td>economist-v5</td><td>values all 40 shops before round 1 (zone ↔ shop map); bids only on the top 3 remaining</td><td class="r">84%</td><td class="r">—</td></tr>
+    <tr><td>economist-v6</td><td>counts shopless rivals from the full roster (never end without a shop)</td><td class="r">83%</td><td class="r">—</td></tr>
+    <tr><td>economist-v7</td><td>shop #2: only the best remaining, all-in; shop #1 cap ≈ 50k</td><td class="r">84–85%</td><td class="r">12.5%</td></tr>
+    <tr><td>economist-v8</td><td>odd tie-break top-up of 101–499 on every bid (no more round-number ties)</td><td class="r">83.5%</td><td class="r">19.6%</td></tr>
+    <tr class="hl"><td>economist-v9 (champion)</td><td>cheap "anchor" shop (≤ ≈ 10k on any top-8 shop), then all-in on the best remaining shop</td><td class="r">80–84%</td><td class="r">55–63%</td></tr>
+  </table>
+  <p class="small">Unchanged since v4: profit-maximising prices with a mid-game price cut that wins rating and customers ("raid"), supply sized to demand, prepaid contracts cancelled for refunds when not needed, cash floor of 1,000 coins never spent.</p>
+</section>
+
+<section id="standard">
+  <h2>Standard rival fields</h2>
+  <p class="lead">Fields: field, smart, aggressive, mirror, targeters · maps s40a + s40b · 500 ticks.</p>
+  <div class="grid g2">
+    <div>
+      <h3>Game length NOT given (Sunday setting) · 120 games, seeds 7001+</h3>
+      <table>
+        <tr><th>strategy</th><th class="r">win</th><th class="r">top 3</th><th class="r">mean rank</th><th class="r">mean score</th><th class="r">loss</th></tr>
+        <tr><td>economist-v7</td><td class="r">85.0%</td><td class="r">96.7%</td><td class="r">1.28</td><td class="r">3,167,761</td><td class="r">0%</td></tr>
+        <tr class="hl"><td>economist-v9</td><td class="r">80.0%</td><td class="r">96.7%</td><td class="r">1.40</td><td class="r">3,117,344</td><td class="r">0%</td></tr>
+      </table>
+      <h3>Game length given · 200 games, seeds 1001+</h3>
+      <table>
+        <tr><th>strategy</th><th class="r">win</th><th class="r">top 3</th><th class="r">mean rank</th><th class="r">mean score</th><th class="r">loss</th></tr>
+        <tr><td>economist-v7</td><td class="r">84.0%</td><td class="r">95.5%</td><td class="r">1.32</td><td class="r">3,494,774</td><td class="r">0%</td></tr>
+        <tr><td>economist-v8</td><td class="r">83.5%</td><td class="r">95.0%</td><td class="r">1.32</td><td class="r">3,507,471</td><td class="r">0%</td></tr>
+        <tr class="hl"><td>economist-v9</td><td class="r">83.5%</td><td class="r">96.0%</td><td class="r">1.32</td><td class="r">3,474,963</td><td class="r">0%</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Win rate by field (200 games, 40 per field)</h3>
+      <table>
+        <tr><th>field</th><th class="r">v7</th><th class="r">v8</th><th class="r">v9</th></tr>
+        <tr><td>field</td><td class="r">85%</td><td class="r">83%</td><td class="r">83%</td></tr>
+        <tr><td>smart</td><td class="r">93%</td><td class="r">98%</td><td class="r">95%</td></tr>
+        <tr><td>aggressive</td><td class="r">98%</td><td class="r">95%</td><td class="r">95%</td></tr>
+        <tr><td>mirror</td><td class="r">98%</td><td class="r">98%</td><td class="r">100%</td></tr>
+        <tr><td>targeters</td><td class="r">48%</td><td class="r">45%</td><td class="r">45%</td></tr>
+      </table>
+      <div class="note">In standard fields v7 and v9 are <b>equivalent</b> (differences of 1–5 points are within noise). v9's gain is entirely in fields with rivals that think like us (next section), so it is the safer pick for an unknown field.</div>
+    </div>
+  </div>
+</section>
+
+<section id="likeus">
+  <h2>Rivals that think like us</h2>
+  <p class="lead">If other teams also compute every shop's value from the zone map, they compete for the same top shops. This was v7's weak spot (25–75% earlier, 12.5% in the harder fields below).</p>
+  <div class="grid g2">
+    <div>
+      <h3>Win rate · targeters7 + mirror7 + mirror7x</h3>
+      <div class="barrow"><span class="lbl">v9 (length unknown)</span><div class="track"><div class="fill me" style="width:62.5%"></div></div><span class="val">62.5%</span></div>
+      <div class="barrow"><span class="lbl">v9 (length given)</span><div class="track"><div class="fill me" style="width:54.6%"></div></div><span class="val">54.6%</span></div>
+      <div class="barrow"><span class="lbl">v8 (length given)</span><div class="track"><div class="fill" style="width:19.6%"></div></div><span class="val">19.6%</span></div>
+      <div class="barrow"><span class="lbl">v7 (length unknown)</span><div class="track"><div class="fill" style="width:15.8%"></div></div><span class="val">15.8%</span></div>
+      <div class="barrow"><span class="lbl">v7 (length given)</span><div class="track"><div class="fill" style="width:12.5%"></div></div><span class="val">12.5%</span></div>
+      <p class="small">Length given: 240 games, seeds 2001+. Length unknown: 120 games, seeds 7001+.</p>
+      <table>
+        <tr><th>field (length given, 80 games each)</th><th class="r">v7</th><th class="r">v8</th><th class="r">v9</th></tr>
+        <tr><td>20 varied v7 copies (mirror7)</td><td class="r">3.8%</td><td class="r">1.3%</td><td class="r">71.3%</td></tr>
+        <tr><td>20 exact v7 copies (mirror7x, ties)</td><td class="r">3.8%</td><td class="r">25.0%</td><td class="r">58.8%</td></tr>
+        <tr><td>30% v7/v5/saboteur (targeters7)</td><td class="r">30.0%</td><td class="r">32.5%</td><td class="r">33.8%</td></tr>
+        <tr class="hl"><td>all three</td><td class="r">12.5%</td><td class="r">19.6%</td><td class="r">54.6%</td></tr>
+        <tr><td>top 3, all three</td><td class="r">31.3%</td><td class="r">41.7%</td><td class="r">85.0%</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Why v7 lost, and what fixed it</h3>
+      <ul>
+        <li><b>Round-number ties (v8):</b> v7's first-shop cap was usually exactly 50,000. A bid must be strictly higher, so an identical bid sent first wins. v8 adds an odd 101–499 top-up per team and game → exact-copy field 3.8% → 25%.</li>
+        <li><b>Crowding (v9):</b> copies all wait for the same top-3 shops at ≈ 50k; shops ranked 4–8 go unbid early, and late shopless copies panic-pay ≈ 90k. v9 takes one cheap shot (≤ ≈ 10k) at any top-8 shop while shopless, then goes all-in (≈ 90k) on the best remaining shop.</li>
+      </ul>
+      <h3>Self-play: 20 copies of v9 (120 games)</h3>
+      <table>
+        <tr><th>strategy</th><th class="r">win</th><th class="r">top 3</th><th class="r">loss</th></tr>
+        <tr><td>v7</td><td class="r">0.0%</td><td class="r">2.5%</td><td class="r">3.3%</td></tr>
+        <tr><td>v8</td><td class="r">0.0%</td><td class="r">4.2%</td><td class="r">0%</td></tr>
+        <tr class="hl"><td>v9</td><td class="r">5.0%</td><td class="r">14.2%</td><td class="r">0%</td></tr>
+      </table>
+      <p class="small">5.0% = the fair share of 1 in 21 when everyone runs the same bot.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ticks">
+  <h2>Unknown game length (~500 ticks)</h2>
+  <p class="lead">On Sunday the exact number of ticks is unknown. We tested real lengths of 400–600 with bots that are told the exact length, told "500" (the <code>--playing-ticks</code> hint), or told nothing.</p>
+  <div class="grid g2">
+    <div>
+      <h3>Everyone gets the same information · v9 win % (120 games per cell)</h3>
+      <table>
+        <tr><th>real length</th><th class="r">told exact</th><th class="r">told "500"</th><th class="r">told nothing</th><th class="r">v7, told nothing</th></tr>
+        <tr><td>400</td><td class="r">67.5%</td><td class="r">67.5%</td><td class="r">70.0%</td><td class="r">58.3%</td></tr>
+        <tr><td>450</td><td class="r">65.8%</td><td class="r">65.8%</td><td class="r">68.3%</td><td class="r">58.3%</td></tr>
+        <tr><td>500</td><td class="r">65.8%</td><td class="r">65.8%</td><td class="r">70.0%</td><td class="r">59.2%</td></tr>
+        <tr><td>550</td><td class="r">67.5%</td><td class="r">67.5%</td><td class="r">69.2%</td><td class="r">59.2%</td></tr>
+        <tr><td>600</td><td class="r">67.5%</td><td class="r">66.7%</td><td class="r">71.7%</td><td class="r">58.3%</td></tr>
+      </table>
+      <p class="small">Fields: field, smart, mirror, targeters, targeters7, mirror7 (a deliberately hard mix) · seeds 5001+.</p>
+      <h3>Only our bot changes · rivals told "500" or nothing · v9 win %</h3>
+      <table>
+        <tr><th>real length</th><th class="r">rivals "500" · we "500"</th><th class="r">rivals "500" · we nothing</th><th class="r">rivals nothing · we "500"</th><th class="r">rivals nothing · we nothing</th></tr>
+        <tr><td>400</td><td class="r">67.5%</td><td class="r">65.8%</td><td class="r">70.8%</td><td class="r">70.0%</td></tr>
+        <tr><td>500</td><td class="r">65.8%</td><td class="r">65.8%</td><td class="r">69.2%</td><td class="r">70.0%</td></tr>
+        <tr><td>600</td><td class="r">66.7%</td><td class="r">66.7%</td><td class="r">70.0%</td><td class="r">71.7%</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Conclusion</h3>
+      <ul>
+        <li>All differences are ≤ 2–4 points, i.e. <b>within noise</b>. Knowing the length gives no advantage; not knowing it costs nothing.</li>
+        <li>v9 is ahead of v7 at every length from 400 to 600.</li>
+      </ul>
+      <h3>Why it doesn't matter</h3>
+      <ul>
+        <li>The server caps contract duration at <b>10% of the game's ticks</b>. At the first playing tick the bot sends one deliberately too-long contract; the rejection message reveals the cap (e.g. 50 → the game has 500–509 ticks).</li>
+        <li>Everything that depends on the length (contract durations, price-cut taper, end-game pricing, cancellations) runs <b>after</b> that, with the true length.</li>
+        <li>During the auction the length only scales the estimated shop values. v9 bids are mostly limited by its cash budget (≈ 10k anchor, ≈ 50k / ≈ 90k), and shops are ranked against each other, which doesn't depend on the length.</li>
+        <li>If <code>--playing-ticks</code> is wrong, the bot replaces it with the server's window at tick 0 (logged as a warning).</li>
+      </ul>
+      <div class="note good"><b>Recommendation:</b> run without <code>--playing-ticks</code>.</div>
+    </div>
+  </div>
+</section>
+
+<section id="robust">
+  <h2>Maps and field size</h2>
+  <p class="lead">The 3 competition maps are unknown and the number of teams is "20+". Length not given to bots.</p>
+  <div class="grid g2">
+    <div>
+      <h3>Unfamiliar map families · 160 games, seeds 701+</h3>
+      <p class="small">comp20 / comp30 (other sizes), scarce (little supply), edge (extreme layouts) · standard fields.</p>
+      <table>
+        <tr><th>strategy</th><th class="r">win</th><th class="r">top 3</th><th class="r">mean rank</th><th class="r">loss</th></tr>
+        <tr><td>economist-v7</td><td class="r">66.9%</td><td class="r">87.5%</td><td class="r">1.88</td><td class="r">0%</td></tr>
+        <tr class="hl"><td>economist-v9</td><td class="r">65.6%</td><td class="r">89.4%</td><td class="r">1.82</td><td class="r">0%</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Number of bots · 96 games each, seeds 6001+</h3>
+      <p class="small">Hard mix: field, smart, mirror, targeters, targeters7, mirror7.</p>
+      <table>
+        <tr><th>bots in the game</th><th class="r">v7 win</th><th class="r">v9 win</th><th class="r">v9 top 3</th><th class="r">loss</th></tr>
+        <tr><td>16</td><td class="r">59.4%</td><td class="r">65.6%</td><td class="r">96.9%</td><td class="r">0%</td></tr>
+        <tr><td>21</td><td class="r">59.2%</td><td class="r">70.0%</td><td class="r">87.5%</td><td class="r">0%</td></tr>
+        <tr><td>26</td><td class="r">34.4%</td><td class="r">52.1%</td><td class="r">75.0%</td><td class="r">0%</td></tr>
+      </table>
+      <p class="small">21-bot row: the T = 500 "told nothing" cell above (seeds 5001+).</p>
+    </div>
+  </div>
+</section>
+
+<section id="speed">
+  <h2>Speed and network</h2>
+  <p class="lead">Would rewriting the bot in a faster language help? We measured Node.js's own cost, then simulated our bot with extra delay. Same 120 games (mirror7x + targeters7), only our bot's delay changes.</p>
+  <div class="grid g2">
+    <table>
+      <tr><th>our bot</th><th class="r">v7</th><th class="r">v8</th><th class="r">v9</th></tr>
+      <tr><td>default (5–30 ms network one-way, 0 ms code)</td><td class="r">19.2%</td><td class="r">28.3%</td><td class="r">50.8%</td></tr>
+      <tr><td>+2 ms slower code per bid</td><td class="r">20.8%</td><td class="r">28.3%</td><td class="r">50.8%</td></tr>
+      <tr><td>+10 ms slower code per bid</td><td class="r">18.3%</td><td class="r">24.2%</td><td class="r">48.3%</td></tr>
+      <tr><td>far from the server (40–80 ms)</td><td class="r">19.2%</td><td class="r">21.7%</td><td class="r">47.5%</td></tr>
+      <tr class="hl"><td>next to the server (1–3 ms)</td><td class="r">42.5%</td><td class="r">43.3%</td><td class="r">58.3%</td></tr>
+    </table>
+    <div class="card">
+      <h3>Measured cost of Node.js</h3>
+      <ul>
+        <li>Parsing an auction event: 0.001 ms · strategy decision: 0.1 ms (live).</li>
+        <li>Node HTTP client on top of a bare socket: 0.06 ms typical, 0.26 ms worst 1%.</li>
+        <li>A rewrite could save &lt; 0.3 ms; even +2 ms changes nothing in the simulation.</li>
+      </ul>
+      <p><b>Network distance matters, code speed doesn't.</b> v9 is the least sensitive (−3 to +8 points) because it doesn't rely on winning bid races.</p>
+    </div>
+  </div>
+</section>
+
+<section id="live">
+  <h2>Live server games (500 ticks)</h2>
+  <p class="lead">Organizers' Java server, map s40a-01 (40 shops), 21 bots as separate processes over the real API, 10 s auction rounds, 500 ticks of 0.5 s (instead of 2 s, so a game takes 11 minutes).</p>
+  <div class="grid g2">
+    <div>
+      <h3>Game 4: v9 vs 6 copies of v7</h3>
+      <table>
+        <tr><th class="r">rank</th><th>strategy</th><th class="r">score</th></tr>
+        <tr class="hl"><td class="r">1</td><td>economist-v9</td><td class="r">3,511,605</td></tr>
+        <tr><td class="r">2</td><td>economist-v8</td><td class="r">3,231,372</td></tr>
+        <tr><td class="r">3</td><td>saboteur</td><td class="r">2,718,143</td></tr>
+        <tr><td class="r">4</td><td>economist-v7 (best of 6 copies)</td><td class="r">2,028,084</td></tr>
+        <tr><td class="r">11–17</td><td>the other 5 v7 copies</td><td class="r">0.62–1.41M</td></tr>
+      </table>
+      <p class="small">v9: 2 shops, 0 wasted deliveries, 1 rejected request (the deliberate duration probe).</p>
+    </div>
+    <div>
+      <h3>Game 3: v7 vs v5 ×2, saboteur ×2, v6, v4 and others</h3>
+      <table>
+        <tr><th class="r">rank</th><th>strategy</th><th class="r">score</th></tr>
+        <tr class="hl"><td class="r">1</td><td>economist-v7</td><td class="r">4,072,480</td></tr>
+        <tr><td class="r">2</td><td>economist-v6</td><td class="r">2,586,079</td></tr>
+        <tr><td class="r">3</td><td>saboteur</td><td class="r">2,481,700</td></tr>
+        <tr><td class="r">5</td><td>economist-v5</td><td class="r">2,288,451</td></tr>
+        <tr><td class="r">14</td><td>economist-v4 (old champion)</td><td class="r">1,285,426</td></tr>
+      </table>
+      <p class="small">v7: +57% over 2nd; bids accepted ≈ 0.24 s before the deadline; all orders out within ≈ 15 ms of each tick (p95 31 ms).</p>
+    </div>
+  </div>
+</section>
+
+<section id="safety">
+  <h2>Safety record</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Bankruptcy</h3><span class="ok">0</span> for v8/v9 in every simulation and live game. A 1,000-coin floor is enforced by the strategy and again by the runner before every order and bid.</div>
+    <div class="card"><h3>Ending without a shop</h3><span class="ok">0</span> for v8/v9. Panic mode bids on every shop with a rising cap once the rounds left get close to the number of shopless teams.</div>
+    <div class="card"><h3>Server errors</h3>Only the deliberate duration probe is rejected. Reconnects, restarts mid-game and 429 rate limits are handled (tested in earlier live QA).</div>
+  </div>
+</section>
+
+<section id="risks">
+  <h2>Risks</h2>
+  <p class="lead">Ordered by how much they could cost on Sunday.</p>
+  <table>
+    <tr><th style="width:110px">level</th><th style="width:260px">risk</th><th>evidence</th><th>mitigation / status</th></tr>
+    <tr><td><span class="pill p-high">HIGH</span></td><td><b>Unknown competition maps</b> (3 different maps, none seen)</td><td>On unfamiliar map families the win rate drops from ≈ 80% to ≈ 66% (top 3 still 89%).</td><td>Nothing is hard-coded: shops, zones, populations and suppliers are read from the server. Pull the organizers' repo before Sunday in case the API changes.</td></tr>
+    <tr><td><span class="pill p-med">MEDIUM</span></td><td><b>Many rivals copying exact shop valuation</b></td><td>v9: 55–63% (v7 12–16%). In the 30%-targeters field only ≈ 34%. Against 20 v9 copies: fair share 5%.</td><td>Solved as far as measured (v9). Can't do better than fair share against identical bots.</td></tr>
+    <tr><td><span class="pill p-med">MEDIUM</span></td><td><b>Larger fields</b> (26+ teams)</td><td>v9 52% wins / 75% top 3 with 26 bots (v7 34%), vs 66–70% with 16–21 bots.</td><td>More teams than shop pairs means more competition for good shops; panic mode guarantees ≥ 1 shop (0 losses).</td></tr>
+    <tr><td><span class="pill p-med">MEDIUM</span></td><td><b>Network distance to the server</b></td><td>1–3 ms network: +7 to +23 points; 40–80 ms: −3 to −7 points.</td><td>Run on a wired, stable connection, as close to the server as possible. Language speed doesn't matter (&lt; 0.3 ms).</td></tr>
+    <tr><td><span class="pill p-med">MEDIUM</span></td><td><b>Simulator vs real server</b></td><td>Results are from a port of the Java engine. Live checks: 2 games at 500 ticks, both won, but with 0.5 s ticks instead of 2 s.</td><td>Auction timing (10 s rounds, last-moment bids) was live-tested at competition settings. Optional: one full 2 s-tick live game (≈ 17 min) before Sunday.</td></tr>
+    <tr><td><span class="pill p-low">LOW</span></td><td><b>Tie-break "arms race"</b></td><td>If a rival adds a bigger top-up than our 101–499, they win exact ties.</td><td>Costs at most one shop round; a wider range (e.g. 501–999) is a one-parameter change (<code>--param tieMin=…</code>).</td></tr>
+    <tr><td><span class="pill p-low">LOW</span></td><td><b>Bot crash / laptop sleep / disconnect</b></td><td>Resume from mid-auction and mid-game tested live; stream reconnects automatically.</td><td>Use <code>caffeinate -i</code>, keep on power, restart immediately if it exits. Run exactly one copy per key.</td></tr>
+    <tr><td><span class="pill p-ok">SOLVED</span></td><td><b>Unknown exact game length</b></td><td>400–600 ticks, told exact / "500" / nothing: no measurable difference.</td><td>Length learned from the server at tick 0. Don't pass <code>--playing-ticks</code>.</td></tr>
+    <tr><td><span class="pill p-ok">SOLVED</span></td><td><b>Round-number bid ties</b></td><td>Exact-copy field: v7 3.8% → v8 25% → v9 58.8%.</td><td>Odd top-up on every bid (v8/v9).</td></tr>
+    <tr><td><span class="pill p-ok">SOLVED</span></td><td><b>Bankruptcy / no shop</b></td><td>0 for v8/v9 in every simulation run for this summary and all live games.</td><td>Cash floor + runner guard; panic mode.</td></tr>
+  </table>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="small">
+    <li>Benchmark script: <code>.github/skills/spice-tournament/scripts/winrate.mjs</code> (flags used: <code>--no-known-ticks</code>, <code>--tick-hint N</code>, <code>--test-ticks</code>, <code>--test-latency</code>, <code>--test-proc-ms</code>, <code>--bots</code>, <code>--suites</code>, <code>--presets</code>, <code>--seed-start</code>).</li>
+    <li>Seeds: standard 1001+ / 7001+ · rivals like us 2001+ / 7001+ · self-play 3001+ · speed 4001+ · game length 5001+ · field size 6001+ · unfamiliar maps 701+.</li>
+    <li>Live: arena games 3 and 4 on map s40a-01 (<code>arena/live-arena.mjs</code>). Node overhead: <code>arena/client-overhead.mjs</code>.</li>
+    <li>Full log: <code>spice-agent/RESULTS.md</code> · strategy: <code>spice-agent/src/strategies/economist-v9.mjs</code>.</li>
+  </ul>
+</section>
+
+</main>
+</div>
+</body>
+</html>

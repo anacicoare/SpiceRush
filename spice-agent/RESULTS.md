@@ -474,3 +474,23 @@ Measured Node overhead (`arena/client-overhead.mjs`, instant local stub): JSON.p
 → **PROMOTE: CHAMPION = economist-v9.** `npm test` 16/16.
 
 **Live check (real server, map s40a-01, 21 bots: v9, **v7 × 6**, v8, v5 × 2, saboteur × 2, ultimate × 2, raider-pro, v3, whale, early-jumper, hoarder, sniper, v2; 10 s rounds, 500 ticks × 500 ms, 661 s):** v9 **1st 3,511,605** (2 stores, 0 overflow, 1 rejection = the duration probe) · v8 2nd 3,231,372 · saboteur 3rd 2,718,143 · best v7 copy 4th 2,028,084, the other five v7 copies 11th–17th.
+
+## 2026-12-05 — unknown game length, field size, unfamiliar maps (lead)
+
+Organizers: the length will be "around 500", exact value unknown. Sim now models it like the live runner: `--tick-hint N` (bots told a possibly wrong length, corrected at PLAYING start by the duration probe, clamped into the server's 10-tick window) and `--test-ticks known|unknown|N` (test seat only).
+
+**v9 win %, real length 400–600, 120 games per cell (hard mix field/smart/mirror/targeters/targeters7/mirror7, seeds 5001+):**
+
+| real T | told exact | told "500" | told nothing | v7 told nothing |
+|---|---|---|---|---|
+| 400 | 67.5 | 67.5 | 70.0 | 58.3 |
+| 450 | 65.8 | 65.8 | 68.3 | 58.3 |
+| 500 | 65.8 | 65.8 | 70.0 | 59.2 |
+| 550 | 67.5 | 67.5 | 69.2 | 59.2 |
+| 600 | 67.5 | 66.7 | 71.7 | 58.3 |
+
+Asymmetric (rivals told "500" or nothing, only our seat varies): all cells 65.8–71.7 %, our hint never helps. ⇒ No measurable effect; **run without `--playing-ticks`**.
+
+Length NOT given (Sunday setting): standard fields 120 g (seeds 7001+) v7 85.0 % / v9 80.0 % (top-3 96.7 % both); rivals like us 120 g v7 15.8 % / **v9 62.5 %**; unfamiliar maps comp20/comp30/scarce/edge 160 g v7 66.9 % / v9 65.6 % (top-3 87.5 / 89.4 %); field size 16 bots v7 59.4 / v9 65.6 %, 26 bots v7 34.4 / **v9 52.1 %**. 0 losses for v9 everywhere.
+
+Full summary + risk register: `spice-agent/results-summary.html`.

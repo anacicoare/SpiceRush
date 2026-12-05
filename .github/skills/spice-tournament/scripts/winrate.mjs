@@ -7,6 +7,8 @@
 //        [--suites s40a,s40b] [--presets field,smart,aggressive,mirror] [--ticks 500] [--bots 21]
 //        [--param strategy:key=value ...] [--workers N] [--json out.json]
 //        [--test-latency lo,hi] [--test-proc-ms N] [--field-latency lo,hi]
+//        [--no-known-ticks | --tick-hint N]   (bots get no game length / an approximate one N during the auction;
+//                                              the duration probe corrects it at PLAYING start, like the live runner)
 //
 // Every strategy plays the SAME games (same map, seat, opponents, seed): the test seat is swapped per strategy.
 // Latency (sim default [5,30] ms one-way, random per request): --test-latency / --test-proc-ms (fixed client delay
@@ -31,6 +33,8 @@ const { values: a } = parseArgs({
     presets: { type: 'string', default: 'field,smart,aggressive,mirror' },
     ticks: { type: 'string', default: '500' },
     'known-ticks': { type: 'boolean', default: true },
+    'tick-hint': { type: 'string' },
+    'test-ticks': { type: 'string' },
     bots: { type: 'string', default: '21' },
     'round-seconds': { type: 'string', default: '10' },
     param: { type: 'string', multiple: true, default: [] },
@@ -72,6 +76,10 @@ const fieldLatency = parseRange('field-latency');
 const testProcMs = a['test-proc-ms'] == null ? undefined : Number(a['test-proc-ms']);
 if (testProcMs !== undefined && !(testProcMs >= 0)) throw new Error(`bad --test-proc-ms ${a['test-proc-ms']}`);
 const testNet = { ...(testLatency && { latency: testLatency }), ...(testProcMs !== undefined && { procMs: testProcMs }) };
+// --test-ticks known|unknown|N: game-length knowledge of the test seat only (the field follows --known-ticks/--tick-hint).
+if (a['test-ticks'] === 'unknown') testNet.knownTicks = false;
+else if (a['test-ticks'] === 'known') { testNet.knownTicks = true; testNet.tickHint = Number(a.ticks); }
+else if (a['test-ticks'] != null) { testNet.knownTicks = true; testNet.tickHint = Number(a['test-ticks']); }
 const fieldNet = fieldLatency ? { latency: fieldLatency } : {};
 
 const jobs = [];
@@ -88,7 +96,7 @@ for (let g = 0; g < games; g++) {
       key: { g, s, suite, preset, seat },
       mapKind: resolveMapKind([`suite:${suite}`]), mapSeed: seed, lineup, seed,
       rules: { playingTicks: Number(a.ticks) }, auction: { roundDurationSeconds: Number(a['round-seconds']) },
-      knownTicks: a['known-ticks'], log: 'none',
+      knownTicks: a['known-ticks'], ...(a['tick-hint'] != null && { tickHint: Number(a['tick-hint']) }), log: 'none',
     });
   }
 }
@@ -110,7 +118,7 @@ results.forEach((game, i) => {
 const mean = (xs) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : 0);
 const fmt = (x) => Math.round(x).toLocaleString('en-US');
 const pct = (x) => `${(100 * x).toFixed(1)}%`;
-console.log(`winrate: ${games} games × ${strategies.length} strategies · ${bots} bots · suites=${suites.join(',')} · presets=${presets.join(',')} · ${a.ticks} ticks${a['known-ticks'] ? ' (known)' : ''} · ${a['round-seconds']} s rounds${testLatency ? ` · test-latency=${testLatency}` : ''}${testProcMs !== undefined ? ` · test-proc-ms=${testProcMs}` : ''}${fieldLatency ? ` · field-latency=${fieldLatency}` : ''} · ${((performance.now() - t0) / 1000).toFixed(1)} s\n`);
+console.log(`winrate: ${games} games × ${strategies.length} strategies · ${bots} bots · suites=${suites.join(',')} · presets=${presets.join(',')} · ${a.ticks} ticks${a['tick-hint'] != null ? ` (bots told ${a['tick-hint']})` : a['known-ticks'] ? ' (known)' : ' (unknown)'}${a['test-ticks'] != null ? ` · test seat ticks=${a['test-ticks']}` : ''} · ${a['round-seconds']} s rounds${testLatency ? ` · test-latency=${testLatency}` : ''}${testProcMs !== undefined ? ` · test-proc-ms=${testProcMs}` : ''}${fieldLatency ? ` · field-latency=${fieldLatency}` : ''} · ${((performance.now() - t0) / 1000).toFixed(1)} s\n`);
 console.log('| strategy | WIN % | top-3 % | mean rank | mean score | median gap to best rival | loss % | spend |');
 console.log('|---|---|---|---|---|---|---|---|');
 const summary = [];

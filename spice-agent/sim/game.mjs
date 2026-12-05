@@ -35,6 +35,8 @@ function shuffled(list, rng) {
  *   auction = {},                // auction settings overrides (DEFAULT_AUCTION)
  *   auctionMode = 'SEQUENTIAL',  // or 'ZONE_PARALLEL'
  *   knownTicks = false,          // bots get playingTicks during AUCTION (runner --playing-ticks)
+ *   tickHint,                    // bots get this (possibly wrong) game length during AUCTION instead of the real one;
+ *                                // corrected at PLAYING start by the duration probe exactly like the live runner
  *   latency = [5, 30],           // one-way request latency range (ms)
  *   tickIntervalMs = 2000,
  *   checkViews = false,          // deep-freeze shared auction views (catch strategies that mutate the view)
@@ -53,7 +55,8 @@ export function runGame(o) {
   const log = o.log ?? (() => {});
   const bots = o.lineup.map((l, i) => new SimBot({
     teamIdx: i, strategy: l.strategy, params: l.params, factory: l.factory, seed: (seed * 1000 + i + 1) >>> 0,
-    netSeed: (seed * 7919 + i * 104729 + 17) >>> 0, knownTicks: !!o.knownTicks, playingTicks: rules.playingTicks,
+    netSeed: (seed * 7919 + i * 104729 + 17) >>> 0, knownTicks: l.knownTicks ?? (!!o.knownTicks || o.tickHint != null),
+    playingTicks: l.tickHint ?? o.tickHint ?? rules.playingTicks,
     latency: l.latency ?? o.latency ?? [5, 30], procMs: l.procMs ?? 0, log, checkViews: !!o.checkViews,
   }));
   for (const b of bots) b.bootstrap(server);

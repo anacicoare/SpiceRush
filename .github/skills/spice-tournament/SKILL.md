@@ -50,6 +50,11 @@ All opponents are jittered (±30% numeric defaults), seeded. Use with `compare.m
 `--test-latency lo,hi` and `--test-proc-ms N` (fixed client delay before each bid send) apply only to the test seat;
 `--field-latency lo,hi` to all other seats. Default: every seat [5,30] ms one-way, procMs 0 (sim lineup entries accept `latency`/`procMs`).
 
+## winrate.mjs game-length flags
+Default: every bot is told the exact length. `--no-known-ticks`: nobody is told (Sunday setting); `--tick-hint N`: every bot is
+told N (possibly wrong); `--test-ticks known|unknown|N` overrides the test seat only. As in the live runner, the duration probe at
+PLAYING start (limit = 10 % of ticks) corrects the length to its 10-tick window.
+
 ## compare.mjs configs
 `short long crowded sparse random gen20 gen24 genlong edge` plus:
 - `stress`: comp20 suite, 21 bots, 50 ticks, preset cycles smart/mirror/aggressive by `seed % 3` (ignores `--opponents`; use seeds divisible by 3).
