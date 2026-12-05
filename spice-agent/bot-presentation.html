@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spice Rush — our bot: how to run it, how it plays, how it scores</title>
+<style>
+  :root {
+    --bg: #14100c; --panel: #1f1912; --panel2: #2a2118; --ink: #f3e9da; --muted: #b9a88f;
+    --amber: #f0a43a; --sand: #d9b77e; --green: #7fc97f; --red: #e9776b; --blue: #7fb2e5; --line: #3a2f23;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font: 18px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .deck { height: 100%; position: relative; overflow: hidden; }
+  .slide { position: absolute; inset: 0; padding: 44px 72px 72px; display: none; flex-direction: column; overflow: auto; }
+  .slide.active { display: flex; }
+  h1 { font-size: 50px; margin: 0 0 12px; color: var(--amber); letter-spacing: -0.5px; }
+  h2 { font-size: 34px; margin: 0 0 6px; color: var(--amber); }
+  h3 { font-size: 20px; margin: 16px 0 8px; color: var(--sand); }
+  .kicker { text-transform: uppercase; letter-spacing: 2px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .lead { font-size: 21px; color: var(--muted); max-width: 1150px; margin: 0 0 16px; }
+  p { margin: 6px 0; }
+  ul { margin: 6px 0; padding-left: 22px; }
+  li { margin: 5px 0; }
+  code { background: var(--panel2); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; color: var(--sand); }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; overflow: auto;
+    font-size: 15px; line-height: 1.5; color: var(--sand); margin: 8px 0; }
+  pre .c { color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 16px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--sand); font-weight: 600; background: var(--panel); }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hl td { background: rgba(240, 164, 58, 0.12); font-weight: 600; }
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  .card h3 { margin-top: 0; }
+  .num { font-size: 42px; font-weight: 700; color: var(--amber); line-height: 1.1; }
+  .sub { color: var(--muted); font-size: 15px; }
+  .ok { color: var(--green); font-weight: 600; } .bad { color: var(--red); font-weight: 600; } .warn { color: var(--amber); font-weight: 600; }
+  .flow { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+  .flow .step { flex: 1 1 150px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .flow .step b { color: var(--amber); display: block; margin-bottom: 4px; }
+  .arrow { align-self: center; color: var(--muted); font-size: 22px; }
+  .note { background: var(--panel); border-left: 4px solid var(--amber); border-radius: 6px; padding: 10px 14px; margin: 10px 0; }
+  .footer { position: fixed; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; color: var(--muted); font-size: 13px; background: linear-gradient(transparent, rgba(0,0,0,.5)); }
+  .footer button { background: var(--panel2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; cursor: pointer; font-size: 14px; }
+  .footer button:hover { border-color: var(--amber); }
+  .progress { position: fixed; left: 0; top: 0; height: 4px; background: var(--amber); transition: width .2s; }
+  .title-slide { justify-content: center; }
+  .title-slide h1 { font-size: 66px; }
+  .big-quote { font-size: 24px; color: var(--sand); border-left: 4px solid var(--amber); padding-left: 18px; margin: 16px 0; max-width: 1150px; }
+  .barrow { display: grid; grid-template-columns: 150px 1fr 70px; align-items: center; gap: 12px; margin: 7px 0; }
+  .barrow .lbl { color: var(--sand); font-weight: 600; }
+  .barrow .track { background: var(--panel2); border-radius: 4px; height: 22px; overflow: hidden; }
+  .barrow .fill { height: 100%; background: var(--muted); border-radius: 4px; }
+  .barrow .fill.me { background: var(--amber); }
+  .barrow .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .small { font-size: 14px; color: var(--muted); }
+  .heat td.r { font-weight: 600; }
+  .h-hi { color: var(--green); } .h-mid { color: var(--amber); } .h-lo { color: var(--red); }
+  @media (max-width: 1000px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } .slide { padding: 28px 22px 64px; } h1 { font-size: 38px; } }
+  @media print {
+    html, body { background: #fff; color: #111; }
+    .deck { height: auto; overflow: visible; }
+    .slide { display: flex !important; position: relative; inset: auto; page-break-after: always; min-height: 100vh; }
+    .footer, .progress { display: none; }
+    .card, pre, .note, th, .flow .step { background: #f6f1ea; color: #111; border-color: #ddd; }
+    h1, h2, .num { color: #b5650d; } h3, th, code, pre { color: #6b4a1c; } .lead, .sub, .kicker, .small { color: #555; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck" id="deck">
+
+<!-- 1 · title -->
+<section class="slide title-slide">
+  <div class="kicker">The Spice Rush · team bot</div>
+  <h1>economist-v7</h1>
+  <p class="lead">How to run it, how it plays, and how it performs in ~500-tick games against 20 rival bots.</p>
+  <div class="grid g4" style="margin-top:18px; max-width:1150px">
+    <div class="card"><div class="num">85%</div><div class="sub">games won (1st of 21) · 160 fresh simulated games, 40-store maps, 500 ticks</div></div>
+    <div class="card"><div class="num">96%</div><div class="sub">games finished in the top 3 (same games)</div></div>
+    <div class="card"><div class="num">0</div><div class="sub">bankruptcies or rounds without a store, in every test</div></div>
+    <div class="card"><div class="num">#1</div><div class="sub">live game on the real server, 21 bots, 500 ticks: +57% over 2nd place</div></div>
+  </div>
+  <p class="small" style="margin-top:26px">Use ← / → (or click the buttons) to navigate · P to print / save as PDF</p>
+</section>
+
+<!-- 2 · the game in one slide -->
+<section class="slide">
+  <div class="kicker">Context</div>
+  <h2>The game in one slide</h2>
+  <div class="flow">
+    <div class="step"><b>Start</b>Every team gets <b>100,000 coins</b>. About 20 teams per game.</div><div class="arrow">→</div>
+    <div class="step"><b>Auction</b><b style="color:var(--ink);display:inline">40 shops</b> sold one by one, ~10 s each. Highest bid wins. <b style="color:var(--ink);display:inline">Max 2 shops</b> per team. The price paid is gone.</div><div class="arrow">→</div>
+    <div class="step"><b>Playing</b>~500 turns of 2 s. Buy spice from suppliers (prepaid contracts), set a sale price, customers from the shop's zones buy.</div><div class="arrow">→</div>
+    <div class="step"><b>Score</b>Cash + leftover stock + refundable part of open contracts. 3 rounds (3 different maps), scores added.</div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>Customers</h3>Each zone's population is split between the <b>owned</b> shops serving it, by rating. A shop serving several zones collects customers from all of them.</div>
+    <div class="card"><h3>Hard losses</h3>End a round <b>without a shop</b> → ranked below every team that has one. Cash hits <b>0</b> → bankrupt, score 0.</div>
+    <div class="card"><h3>What decides the game</h3>Which shops you own (how many customers), how much you paid, and how well you run them for ~500 turns.</div>
+  </div>
+</section>
+
+<!-- 3 · how to run -->
+<section class="slide">
+  <div class="kicker">Part 1 · How to run it</div>
+  <h2>Start the bot</h2>
+  <p class="lead">Node.js 22 or newer. No <code>npm install</code> needed: zero dependencies. The default strategy (<code>champion</code>) is economist-v7.</p>
+<pre><span class="c"># one-time check</span>
+node -v                          <span class="c"># must be ≥ 22</span>
+cd SpiceRush/spice-agent && npm test   <span class="c"># 16/16 should pass</span>
+
+<span class="c"># competition: API key + server URL from the organizers</span>
+SPICE_API_KEY=&lt;our-team-key&gt; SPICE_SERVER=https://&lt;competition-server&gt; \
+  caffeinate -i node src/runner.mjs --stay --playing-ticks 500 2&gt;&gt; bot.log</pre>
+  <div class="grid g2">
+    <div class="card"><h3>Same thing with flags</h3>
+<pre style="margin:0">node src/runner.mjs --api-key &lt;key&gt; \
+  --server https://&lt;competition-server&gt; \
+  --stay --playing-ticks 500</pre>
+      <p class="sub"><code>caffeinate -i</code> keeps the Mac awake. <code>2&gt;&gt; bot.log</code> saves the log (it is written to stderr).</p>
+    </div>
+    <div class="card"><h3>What you see</h3>
+      <ul>
+        <li>stderr: one log line per event worth knowing (stores won, contract limit probe, warnings).</li>
+        <li>stdout at the end of each round: one JSON line with position, score, leaderboard and latency stats.</li>
+        <li>Exit code 2 = API key rejected (401/403).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · options + checklist -->
+<section class="slide">
+  <div class="kicker">Part 1 · How to run it</div>
+  <h2>Options and competition-day checklist</h2>
+  <div class="grid g2">
+    <div>
+      <table>
+        <tr><th>Flag / env</th><th>Default</th><th>Meaning</th></tr>
+        <tr><td><code>--api-key</code> / <code>SPICE_API_KEY</code></td><td>required</td><td>Our team key</td></tr>
+        <tr><td><code>--server</code> / <code>SPICE_SERVER</code></td><td>localhost:8080</td><td>Server base URL</td></tr>
+        <tr><td><code>--stay</code></td><td>off</td><td>Keep running after a round ends and play the next one. <b>Use it.</b></td></tr>
+        <tr><td><code>--playing-ticks</code></td><td>–</td><td>Game-length hint (~500). Checked against the server's contract limit and corrected if wrong.</td></tr>
+        <tr><td><code>--strategy</code></td><td>champion</td><td>Another strategy, e.g. <code>economist-v5</code></td></tr>
+        <tr><td><code>--param k=v</code></td><td>–</td><td>Override a strategy parameter</td></tr>
+        <tr><td><code>--min-cash</code></td><td>max(500, 1%)</td><td>Cash floor never spent (anti-bankruptcy)</td></tr>
+        <tr><td><code>--log</code></td><td>info</td><td>debug · info · warn</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Checklist</h3>
+      <ul>
+        <li><b>Start before the auction</b>, while the game is in LOBBY. Bids are only placed in the last ~0.25 s of each round, so being connected early costs nothing.</li>
+        <li><b>Run exactly one copy per API key.</b> The server keeps only one event stream per team; a second copy would kick the first one and both would place orders.</li>
+        <li><b>If it crashes, just restart it.</b> It reads the current phase and resumes mid-auction or mid-game.</li>
+        <li>Use a wired / stable network and keep the laptop on power.</li>
+        <li>Watch live: open the organizers' Player Console with the spectator key.</li>
+        <li>Check the log for <code>NO STORE OWNED</code> (should never appear) and <code>max contract duration=…</code> (confirms the game length).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · lifecycle -->
+<section class="slide">
+  <div class="kicker">Part 1 · How to run it</div>
+  <h2>What the bot does once started</h2>
+  <div class="flow">
+    <div class="step"><b>1 · Bootstrap</b>Reads game state, its team, all stores, zones (with their store lists) and suppliers. Retries with backoff if the server is not up.</div><div class="arrow">→</div>
+    <div class="step"><b>2 · Connect</b>Opens the live event stream (<code>/stream</code>) and pre-opens HTTP connections. Waits in LOBBY.</div><div class="arrow">→</div>
+    <div class="step"><b>3 · Auction</b>Values every store, picks targets, fires one bid ≈ 0.25 s before each target round closes. Sets a safe price on shops as soon as it owns them.</div><div class="arrow">→</div>
+    <div class="step"><b>4 · Playing</b>Probes the contract-duration limit (reveals the real game length). Every turn: prices, new contracts, cancellations.</div><div class="arrow">→</div>
+    <div class="step"><b>5 · Finished</b>Logs rank and score, prints the JSON report. With <code>--stay</code> waits for the next round.</div>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>Events it listens to</h3><code>tick</code>, <code>auction</code>, <code>zone-stats</code>, <code>market</code>, <code>contracts</code>, <code>heartbeat</code>. Supplier prices are fetched each turn via REST.</div>
+    <div class="card"><h3>Safety nets</h3>Watchdog every 2 s catches missed phase changes · reconnects the stream after 35 s of silence · honors 429 rate limits · cash floor checked before every contract and bid.</div>
+    <div class="card"><h3>Speed (live)</h3>Strategy decision ≈ 0.1 ms per turn · all orders out within ≈ 15 ms (p95 ≈ 31 ms) of a new turn on the local server · first orders ≈ 0.1 s after PLAYING starts.</div>
+  </div>
+</section>
+
+<!-- 6 · test locally -->
+<section class="slide">
+  <div class="kicker">Part 1 · How to run it</div>
+  <h2>Testing locally before the competition</h2>
+<pre><span class="c"># 1. start the organizers' server (admin secret: changeme-local)</span>
+mvn -f game-server/pom.xml spring-boot:run -Dspring-boot.run.profiles=local
+
+<span class="c"># 2. a full 21-bot game against our rival archetypes (40-store map, 10 s rounds, 500 ticks)</span>
+cd spice-agent
+node arena/live-arena.mjs --strategies 'economist-v7,economist-v5*2,saboteur*2,ultimate*2,whale,...' \
+  --map-id 2 --ticks 500 --tick-ms 500 --round-s 10 --analyze
+
+<span class="c"># 3. fast offline simulator: win rate over many games</span>
+node ../.github/skills/spice-tournament/scripts/winrate.mjs --strategies economist-v7,economist-v5 --games 160</pre>
+  <div class="grid g3">
+    <div class="card"><h3>Watch it</h3>Player Console: <code>http://localhost:8080/player/index.html</code>, key <code>spectator00000000000000000000000</code>.</div>
+    <div class="card"><h3>Admin pages</h3><code>http://localhost:8080/admin/dashboard.html</code>: games, teams, maps, results.</div>
+    <div class="card"><h3>One game at a time</h3>The server runs one game at a time: never start two arenas at once.</div>
+  </div>
+</section>
+
+<!-- 7 · strategy overview -->
+<section class="slide">
+  <div class="kicker">Part 2 · The strategy</div>
+  <h2>Three ideas</h2>
+  <p class="lead">Most rival bots bid by how much cash they have. We bid by how much each shop is worth, and only on the shops worth the most.</p>
+  <div class="grid g3">
+    <div class="card"><h3>1 · Buy the right shops</h3>The full zone ↔ shop map is known before the first auction round. The bot computes the value of <b>all 40 shops</b> up front and bids only on the best ones still for sale. Shops serving several zones get up to ~2× the customers.</div>
+    <div class="card"><h3>2 · Two good shops beat one great one</h3>Spend at most ≈ 50k on the first shop, so there is enough left to win a second good one. Paying more for shop #1 always lowered the win rate in simulations.</div>
+    <div class="card"><h3>3 · Run them well, never go broke</h3>Profit-maximising prices, a price cut that wins rating and customers from rivals mid-game, supply sized to real demand, and a cash floor that is never spent.</div>
+  </div>
+  <div class="big-quote">Losing analysis showed the old bot (v4) lost on <b>which shops it owned</b>, not on how it ran them. Everything new in v5 → v7 is about the auction.</div>
+</section>
+
+<!-- 8 · store value -->
+<section class="slide">
+  <div class="kicker">Part 2 · The strategy · auction</div>
+  <h2>How a shop is valued</h2>
+  <p class="lead">For every shop, the bot estimates the profit it will make over the remaining game.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>The estimate</h3>
+      <p><b>Value</b> = 0.75 × Σ<sub>zones it serves</sub> (customers × spice per customer × margin) × turns</p>
+      <ul>
+        <li><b>customers</b> = zone population ÷ (1 + other shops expected to be owned in that zone)</li>
+        <li><b>margin</b> = sale price − supplier price, at the profit-maximising price</li>
+        <li>capped by shelf space (a shop can't sell more than it can stock)</li>
+        <li>0.75 = safety haircut for rivals, rating swings, delivery losses</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What that means in practice</h3>
+      <ul>
+        <li>A shop alone in a big zone, or serving 2–3 zones, is worth far more than a shop in a crowded small zone.</li>
+        <li>Rival bots mostly bid by cash, so prices fall over the auction while shop quality doesn't. Good shops sold late are often cheap.</li>
+        <li>The ranking is recomputed every round over the shops not yet sold.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · targeting + budget + timing -->
+<section class="slide">
+  <div class="kicker">Part 2 · The strategy · auction</div>
+  <h2>Which rounds we bid on, how much, and when</h2>
+  <div class="grid g3">
+    <div class="card">
+      <h3>Which</h3>
+      <ul>
+        <li><b>No shop yet:</b> bid only if this shop is in the <b>top 3</b> of the shops still to be sold.</li>
+        <li><b>One shop:</b> bid only if it is <b>the best</b> one still to be sold.</li>
+        <li>Everything else: no bid at all.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>How much</h3>
+      <ul>
+        <li><b>Shop #1:</b> up to min(value, cash − 50k) ≈ <b>50k</b>. The 50k kept back buys shop #2 and supplies.</li>
+        <li><b>Shop #2:</b> up to min(value, cash − 8k). The 8k is kept for the first supply orders.</li>
+        <li>Never above the cash floor.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>When</h3>
+      <ul>
+        <li>One sealed bid at ≈ <b>0.25 s before the deadline</b>.</li>
+        <li>The server only broadcasts bids every 0.25 s and deadlines never extend, so rivals can't see it in time to answer.</li>
+        <li>No early bids: they only reveal our interest and push the price up.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>Never end up without a shop.</b> If we are still storeless and the rounds left get close to the number of storeless rival teams (counted from the full roster), a panic mode bids on every shop with a rising cap, up to 90% of our cash in the last round. In every test it ended with at least one shop.</div>
+</section>
+
+<!-- 10 · operations -->
+<section class="slide">
+  <div class="kicker">Part 2 · The strategy · running the shops</div>
+  <h2>Prices, supply and cash</h2>
+  <div class="grid g3">
+    <div class="card">
+      <h3>Price</h3>
+      <ul>
+        <li>Base price P* = (R + u) ÷ 2: the profit-maximising price for the linear demand curve, where R = 3 × average supplier price (nobody buys above it) and u = our unit cost.</li>
+        <li><b>Rating raid:</b> for most of the game we sell below P* (cut ≈ ½ of the margin, shrinking towards the end). Cheaper than rivals → higher rating → a bigger share of the zone's customers.</li>
+        <li>Back to P* when we are the only seller, when rivals' ratings have collapsed, and in the last 50 turns.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Supply</h3>
+      <ul>
+        <li>Contracts of up to 15 turns, sized to the demand expected at our price (+5%), never more than the shelf holds.</li>
+        <li>First orders at turn 0, split across the 3 cheapest suppliers; offer 1–2 coins over list price so ours activate first when capacity is contested.</li>
+        <li>Orders stuck in the queue are cancelled (full refund) and placed elsewhere. The last delivery is cancelled when not needed (80% refund).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Cash safety</h3>
+      <ul>
+        <li>Cash floor of max(500, 1% of start) = 1,000 coins, never spent, checked again by the runner before every order.</li>
+        <li>Out of cash for a full order → shorter contracts first, smaller quantity second.</li>
+        <li>During the auction, owned shops get a protective price so nothing sells at 0 before stock arrives.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · what didn't help -->
+<section class="slide">
+  <div class="kicker">Part 2 · The strategy</div>
+  <h2>Ideas we tested and dropped</h2>
+  <p class="lead">Each was simulated over hundreds of 500-tick games. They are still in the code, switched off.</p>
+  <table>
+    <tr><th>Idea</th><th>Result</th></tr>
+    <tr><td>Pay more for shop #1 (outbid the other "smart" bots)</td><td class="bad">Always worse: less money left for shop #2.</td></tr>
+    <tr><td>"Saboteur": bid just to block or raise rivals' prices, last-moment price-ups</td><td class="bad">No measurable effect; as a full strategy 68% wins vs 85%.</td></tr>
+    <tr><td>Price ladder: bid 1 coin above what the last sniper paid</td><td class="bad">Worse (27–42% vs 43% in the hardest field).</td></tr>
+    <tr><td>Watch-then-shoot: wait for visible rival bids, then beat them by 1</td><td class="warn">No gain: the decisive rival bids arrive too late to be seen.</td></tr>
+    <tr><td>Bid on more shops once we own one (top 2–4 instead of best only)</td><td class="bad">Worse: spreads the budget over weaker shops.</td></tr>
+    <tr><td>Turn off the mid-game price cut (rating raid)</td><td class="bad">Win rate 87% → 39%: the raid is essential.</td></tr>
+  </table>
+</section>
+
+<!-- 12 · how we measure -->
+<section class="slide">
+  <div class="kicker">Part 3 · Results (all at ~500 ticks)</div>
+  <h2>How the results were measured</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>The benchmark</h3>
+      <ul>
+        <li>Offline simulator: a port of the organizers' Java engine, about 1 s per game.</li>
+        <li>Each game: <b>21 bots</b>, <b>40 shops</b>, <b>500 turns</b>, 10 s auction rounds, 100k starting cash, max 2 shops.</li>
+        <li><b>One</b> copy of the tested strategy against <b>20 rivals</b> whose parameters are randomly varied by ±30%.</li>
+        <li>Every candidate plays the <b>same</b> games (same map, seat, rivals): a fair head-to-head.</li>
+        <li>Final numbers use seeds never used for tuning.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The 5 opponent fields</h3>
+      <table style="font-size:15px">
+        <tr><td><b>field</b></td><td>random mix of 13 bot types (cautious, aggressive, snipers, hoarders…)</td></tr>
+        <tr><td><b>smart</b></td><td>60% of our own earlier best bots</td></tr>
+        <tr><td><b>aggressive</b></td><td>60% big early bidders</td></tr>
+        <tr><td><b>mirror</b></td><td>20 copies of our former champion "ultimate"</td></tr>
+        <tr><td><b>targeters</b></td><td>30% bots that value shops exactly like ours (v5, saboteur): the hardest</td></tr>
+      </table>
+      <p class="sub" style="margin-top:8px"><b>Win</b> = 1st of 21. <b>Loss</b> = bankrupt or no shop. Maps: <code>s40a</code> (40 shops, 12 zones, population 6,700) and <code>s40b</code> (population 4,355).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · headline -->
+<section class="slide">
+  <div class="kicker">Part 3 · Results (all at ~500 ticks)</div>
+  <h2>Head-to-head: 160 fresh games</h2>
+  <p class="lead">40-shop maps, all five opponent fields, 500 turns. Each strategy took the same seat in the same 160 games.</p>
+  <div class="grid g2">
+    <div>
+      <h3>Win rate (1st of 21)</h3>
+      <div class="barrow"><span class="lbl">economist-v7</span><div class="track"><div class="fill me" style="width:85%"></div></div><span class="val">85.0%</span></div>
+      <div class="barrow"><span class="lbl">economist-v5</span><div class="track"><div class="fill" style="width:83.8%"></div></div><span class="val">83.8%</span></div>
+      <div class="barrow"><span class="lbl">economist-v6</span><div class="track"><div class="fill" style="width:83.1%"></div></div><span class="val">83.1%</span></div>
+      <div class="barrow"><span class="lbl">saboteur</span><div class="track"><div class="fill" style="width:68.1%"></div></div><span class="val">68.1%</span></div>
+      <div class="barrow"><span class="lbl">economist-v4 (old)</span><div class="track"><div class="fill" style="width:16.9%"></div></div><span class="val">16.9%</span></div>
+    </div>
+    <div>
+      <table>
+        <tr><th>strategy</th><th class="r">win</th><th class="r">top 3</th><th class="r">mean rank</th><th class="r">mean score</th><th class="r">loss</th></tr>
+        <tr class="hl"><td>economist-v7</td><td class="r">85.0%</td><td class="r">95.6%</td><td class="r">1.29</td><td class="r">3,473,261</td><td class="r">0%</td></tr>
+        <tr><td>economist-v5</td><td class="r">83.8%</td><td class="r">92.5%</td><td class="r">1.49</td><td class="r">3,401,468</td><td class="r">0%</td></tr>
+        <tr><td>economist-v6</td><td class="r">83.1%</td><td class="r">91.3%</td><td class="r">1.55</td><td class="r">3,391,210</td><td class="r">0%</td></tr>
+        <tr><td>saboteur</td><td class="r">68.1%</td><td class="r">81.9%</td><td class="r">2.24</td><td class="r">2,974,268</td><td class="r">0%</td></tr>
+        <tr><td>economist-v4</td><td class="r">16.9%</td><td class="r">36.9%</td><td class="r">5.91</td><td class="r">2,005,904</td><td class="r">0%</td></tr>
+      </table>
+      <p class="sub">Typical margin when v7 wins: <b>+730k</b> over the best rival (median). A re-run with the final defaults built in: v7 86.3% vs v5 81.3% (80 games).</p>
+    </div>
+  </div>
+  <div class="note">Mean score <b>3.47M vs 2.01M</b> for the old champion, <b>+73%</b>, with no losses.</div>
+</section>
+
+<!-- 14 · by field -->
+<section class="slide">
+  <div class="kicker">Part 3 · Results (all at ~500 ticks)</div>
+  <h2>Win rate by opponent field and map</h2>
+  <p class="lead">Same 160 games split by field and map (16 games per cell, so ±10 points of noise per cell).</p>
+  <table class="heat">
+    <tr><th>strategy</th><th class="r">field<br><span class="small">s40a · s40b</span></th><th class="r">smart<br><span class="small">s40a · s40b</span></th><th class="r">aggressive<br><span class="small">s40a · s40b</span></th><th class="r">mirror<br><span class="small">s40a · s40b</span></th><th class="r">targeters<br><span class="small">s40a · s40b</span></th></tr>
+    <tr class="hl"><td>economist-v7</td><td class="r h-hi">94 · 88</td><td class="r h-hi">100 · 94</td><td class="r h-hi">81 · 100</td><td class="r h-hi">100 · 94</td><td class="r"><span class="h-mid">75</span> · <span class="h-lo">25</span></td></tr>
+    <tr><td>economist-v5</td><td class="r h-hi">100 · 100</td><td class="r h-hi">88 · 88</td><td class="r h-hi">100 · 88</td><td class="r h-hi">94 · 81</td><td class="r"><span class="h-mid">63</span> · <span class="h-lo">38</span></td></tr>
+    <tr><td>saboteur</td><td class="r h-hi">81 · 75</td><td class="r h-hi">88 · 81</td><td class="r h-hi">75 · 81</td><td class="r h-hi">88 · 94</td><td class="r h-lo">13 · 6</td></tr>
+    <tr><td>economist-v4</td><td class="r h-lo">6 · 25</td><td class="r"><span class="h-mid">44</span> · <span class="h-lo">13</span></td><td class="r h-lo">31 · 13</td><td class="r h-lo">25 · 6</td><td class="r h-lo">6 · 0</td></tr>
+  </table>
+  <div class="grid g2" style="margin-top:10px">
+    <div class="card"><h3>Reading it</h3>Against every field made of bots that don't value shops exactly, v7 wins <b>81–100%</b>. Its gain over v5 is in the <b>smart</b> and <b>mirror</b> fields: strong bots that bid late.</div>
+    <div class="card"><h3>Weak spot</h3>When ~6 of 20 rivals value shops exactly like we do (<b>targeters</b>), they compete for the same top shops and the win rate falls to 25–75%. Still mostly top 3. Who beat v7 in its 24 lost games: other targeters (v5 ×10, saboteur ×5), then old economist bots.</div>
+  </div>
+</section>
+
+<!-- 15 · other maps + journey -->
+<section class="slide">
+  <div class="kicker">Part 3 · Results (all at ~500 ticks)</div>
+  <h2>Different maps, and how we got here</h2>
+  <div class="grid g2">
+    <div>
+      <h3>Other map families · 160 games · 500 turns</h3>
+      <p class="sub">Generated maps unlike the competition guess: other sizes, scarce supply, edge cases. The competition uses 3 maps we haven't seen.</p>
+      <table>
+        <tr><th>strategy</th><th class="r">win</th><th class="r">top 3</th><th class="r">mean rank</th><th class="r">mean score</th></tr>
+        <tr class="hl"><td>economist-v7</td><td class="r">69.4%</td><td class="r">95.0%</td><td class="r">1.51</td><td class="r">4,137,041</td></tr>
+        <tr><td>economist-v5</td><td class="r">67.5%</td><td class="r">93.8%</td><td class="r">1.61</td><td class="r">4,067,066</td></tr>
+        <tr><td>saboteur</td><td class="r">36.9%</td><td class="r">52.5%</td><td class="r">5.13</td><td class="r">2,955,472</td></tr>
+        <tr><td>economist-v4</td><td class="r">8.8%</td><td class="r">22.5%</td><td class="r">8.11</td><td class="r">1,998,802</td></tr>
+      </table>
+      <p class="sub">On unfamiliar maps v7 wins less often but still finishes in the top 3 in 95% of games, with 0 losses.</p>
+    </div>
+    <div>
+      <h3>The path from 23% to 85% (500-turn games)</h3>
+      <table>
+        <tr><th>step</th><th>what changed</th><th class="r">win</th></tr>
+        <tr><td>v4</td><td>old champion: flat bid caps, sound shop management</td><td class="r">23%</td></tr>
+        <tr><td>v5</td><td>values all 40 shops, bids only on the top ones</td><td class="r">94–95%*</td></tr>
+        <tr><td>v6</td><td>counts storeless rivals from the full roster (no-shop safety)</td><td class="r">≈ v5</td></tr>
+        <tr class="hl"><td>v7</td><td>best-only for shop #2, smaller reserve, ≈ 50k for shop #1</td><td class="r">85%**</td></tr>
+      </table>
+      <p class="sub">* 128 games without the targeters field. ** 160 fresh games including the hardest field, where v7 rose from ~40% to ~60% during tuning.<br>≈ 9,000 simulated 21-bot games in this phase.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · live -->
+<section class="slide">
+  <div class="kicker">Part 3 · Results (all at ~500 ticks)</div>
+  <h2>Live check on the real game server</h2>
+  <p class="lead">Organizers' Java server, 40-shop map, 21 bots each running as a separate process over the real API, 10 s auction rounds, <b>500 turns</b> (0.5 s each instead of 2 s, so it finishes in 11 minutes).</p>
+  <div class="grid g2">
+    <table>
+      <tr><th class="r">rank</th><th>strategy</th><th class="r">score</th></tr>
+      <tr class="hl"><td class="r">1</td><td>economist-v7</td><td class="r">4,072,480</td></tr>
+      <tr><td class="r">2</td><td>economist-v6</td><td class="r">2,586,079</td></tr>
+      <tr><td class="r">3</td><td>saboteur</td><td class="r">2,481,700</td></tr>
+      <tr><td class="r">4</td><td>saboteur</td><td class="r">2,318,738</td></tr>
+      <tr><td class="r">5</td><td>economist-v5</td><td class="r">2,288,451</td></tr>
+      <tr><td class="r">7</td><td>ultimate (best non-targeter)</td><td class="r">1,764,201</td></tr>
+      <tr><td class="r">14</td><td>economist-v4 (old champion)</td><td class="r">1,285,426</td></tr>
+    </table>
+    <div class="card">
+      <h3>v7 in that game</h3>
+      <ul>
+        <li>Won <b>2 shops</b>, finished <b>+57%</b> ahead of 2nd place.</li>
+        <li>Revenue 9.07M, contracts 6.05M (1.04M refunded by cancellations).</li>
+        <li><b>0</b> wasted deliveries, <b>0</b> stuck orders.</li>
+        <li>Bids fired 0.25 s before the deadline and accepted ≈ 0.24 s before close.</li>
+        <li>All orders sent within ≈ 15 ms of each turn (p95 31 ms).</li>
+        <li>Only 1 rejected request: the deliberate contract-limit probe.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · summary -->
+<section class="slide">
+  <div class="kicker">Summary</div>
+  <h2>Takeaways and open risks</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Why it wins</h3>
+      <ul>
+        <li>Knows which shops are worth the most before the auction starts; most rivals don't.</li>
+        <li>Spends on <b>two good shops</b> rather than one great one.</li>
+        <li>Last-moment bids that rivals can't answer.</li>
+        <li>Profitable, rating-winning prices and lean supply for ~500 turns.</li>
+        <li>Never bankrupt, never without a shop, in every test.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Open risks</h3>
+      <ul>
+        <li><b>Rivals that think like us:</b> if many teams also value shops exactly, the win rate drops (25–75% in that field).</li>
+        <li><b>Round-number bids:</b> our first-shop cap is often exactly 50,000. A rival bidding the same amount first wins the tie. A small odd top-up (e.g. +37) is a cheap fix, not yet tested.</li>
+        <li><b>Network distance</b> to the competition server matters more than code speed for last-moment bids: test the timing once the server is known.</li>
+        <li>Unknown maps: lower win rate (≈ 69%) but still top 3 in 95% of games.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:20px">Sources: spice-agent/RESULTS.md · winrate runs on seeds 501+ (s40a/s40b) and 701+ (comp20/comp30/scarce/edge) · live arena game 3 (map s40a-01) · strategy code spice-agent/src/strategies/economist-v7.mjs</p>
+</section>
+
+</main>
+<div class="footer">
+  <span>The Spice Rush · economist-v7</span>
+  <span><button id="prev" aria-label="Previous slide">←</button> <span id="counter"></span> <button id="next" aria-label="Next slide">→</button></span>
+</div>
+<script>
+  (() => {
+    const slides = [...document.querySelectorAll('.slide')];
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    let i = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+    const show = (n) => {
+      i = Math.min(slides.length - 1, Math.max(0, n));
+      slides.forEach((s, k) => s.classList.toggle('active', k === i));
+      counter.textContent = `${i + 1} / ${slides.length}`;
+      progress.style.width = `${((i + 1) / slides.length) * 100}%`;
+      history.replaceState(null, '', `#${i + 1}`);
+    };
+    document.addEventListener('keydown', (e) => {
+      if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+      else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+      else if (e.key === 'Home') show(0);
+      else if (e.key === 'End') show(slides.length - 1);
+      else if (e.key === 'p' || e.key === 'P') window.print();
+    });
+    document.getElementById('prev').onclick = () => show(i - 1);
+    document.getElementById('next').onclick = () => show(i + 1);
+    let x0 = null;
+    document.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    show(i);
+  })();
+</script>
+</body>
+</html>
