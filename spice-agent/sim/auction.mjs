@@ -245,7 +245,8 @@ export function runAuctionPhase(engine, server, bots, opts = {}) {
       now: () => q.now,
       after: (ms, fn) => q.push(q.now + ms, fn),
       request: (kind, payload, cb) => {
-        q.push(q.now + b.latency(), () => {
+        // procMs: per-seat client processing time before a bid leaves the client (models a slower/faster client).
+        q.push(q.now + (kind === 'bid' ? b.procMs : 0) + b.latency(), () => {
           const res = server.handle(b.teamIdx, kind, payload, q.now);
           q.push(q.now + b.latency(), () => cb(res));
         });

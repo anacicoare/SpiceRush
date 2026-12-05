@@ -24,7 +24,8 @@ function apiError(res) {
 export class SimBot {
   /**
    * @param o { teamIdx, teamName, strategy, params, factory?(params) → strategy instance (bypasses the registry),
-   *            seed, knownTicks, playingTicks, latency:[lo,hi], netSeed, checkViews, log(level,msg) }
+   *            seed, knownTicks, playingTicks, latency:[lo,hi], procMs (fixed client delay before each bid send),
+   *            netSeed, checkViews, log(level,msg) }
    */
   constructor(o) {
     this.teamIdx = o.teamIdx;
@@ -32,6 +33,7 @@ export class SimBot {
     this.world = new World({ config: { playingTicks: o.knownTicks ? o.playingTicks : null }, seed: o.seed });
     this.strategy = o.factory ? o.factory(o.params ?? {}) : createStrategy(o.strategy, o.params ?? {});
     this.latencyRange = o.latency ?? [5, 30];
+    this.procMs = Math.max(0, Number(o.procMs) || 0);
     this.net = mulberry32(o.netSeed ?? o.seed);
     this.log = o.log ?? (() => {});
     this.checkViews = !!o.checkViews; // deep-freeze cached auction views to catch strategies mutating them

@@ -6,8 +6,12 @@
 //   node .github/skills/spice-tournament/scripts/winrate.mjs --strategies economist-v4,ultimate [--games 60]
 //        [--suites s40a,s40b] [--presets field,smart,aggressive,mirror] [--ticks 500] [--bots 21]
 //        [--param strategy:key=value ...] [--workers N] [--json out.json]
+//        [--test-latency lo,hi] [--test-proc-ms N] [--field-latency lo,hi]
 //
 // Every strategy plays the SAME games (same map, seat, opponents, seed): the test seat is swapped per strategy.
+// Latency (sim default [5,30] ms one-way, random per request): --test-latency / --test-proc-ms (fixed client delay
+// before each bid send) apply ONLY to the test seat; --field-latency to every other seat. Presets mirror7/mirror7x
+// (all-champion field; x = no jitter → exact bid ties) and targeters7 probe "rivals value shops like us".
 
 import { parseArgs } from 'node:util';
 import path from 'node:path';
@@ -33,6 +37,9 @@ const { values: a } = parseArgs({
     workers: { type: 'string' },
     'seed-start': { type: 'string', default: '1' },
     json: { type: 'string' },
+    'test-latency': { type: 'string' },
+    'test-proc-ms': { type: 'string' },
+    'field-latency': { type: 'string' },
   },
   allowNegative: true,
 });
@@ -54,6 +61,18 @@ const presets = a.presets.split(',').map((s) => s.trim());
 const games = Number(a.games);
 const bots = Number(a.bots);
 const seed0 = Number(a['seed-start']);
+const parseRange = (flag) => {
+  if (a[flag] == null) return undefined;
+  const r = a[flag].split(',').map(Number);
+  if (r.length !== 2 || !r.every((x) => Number.isFinite(x) && x >= 0) || r[0] > r[1]) throw new Error(`bad --${flag} ${a[flag]} (expected lo,hi ms)`);
+  return r;
+};
+const testLatency = parseRange('test-latency');
+const fieldLatency = parseRange('field-latency');
+const testProcMs = a['test-proc-ms'] == null ? undefined : Number(a['test-proc-ms']);
+if (testProcMs !== undefined && !(testProcMs >= 0)) throw new Error(`bad --test-proc-ms ${a['test-proc-ms']}`);
+const testNet = { ...(testLatency && { latency: testLatency }), ...(testProcMs !== undefined && { procMs: testProcMs }) };
+const fieldNet = fieldLatency ? { latency: fieldLatency } : {};
 
 const jobs = [];
 for (let g = 0; g < games; g++) {
@@ -64,7 +83,7 @@ for (let g = 0; g < games; g++) {
   const field = presetField(preset, bots - 1, seed);
   for (const s of strategies) {
     const lineup = [];
-    for (let i = 0, k = 0; i < bots; i++) lineup.push(i === seat ? { strategy: s, params: params[s], label: 'TEST' } : field[k++]);
+    for (let i = 0, k = 0; i < bots; i++) lineup.push(i === seat ? { strategy: s, params: params[s], label: 'TEST', ...testNet } : { ...field[k++], ...fieldNet });
     jobs.push({
       key: { g, s, suite, preset, seat },
       mapKind: resolveMapKind([`suite:${suite}`]), mapSeed: seed, lineup, seed,
@@ -91,7 +110,7 @@ results.forEach((game, i) => {
 const mean = (xs) => (xs.length ? xs.reduce((s, x) => s + x, 0) / xs.length : 0);
 const fmt = (x) => Math.round(x).toLocaleString('en-US');
 const pct = (x) => `${(100 * x).toFixed(1)}%`;
-console.log(`winrate: ${games} games × ${strategies.length} strategies · ${bots} bots · suites=${suites.join(',')} · presets=${presets.join(',')} · ${a.ticks} ticks${a['known-ticks'] ? ' (known)' : ''} · ${a['round-seconds']} s rounds · ${((performance.now() - t0) / 1000).toFixed(1)} s\n`);
+console.log(`winrate: ${games} games × ${strategies.length} strategies · ${bots} bots · suites=${suites.join(',')} · presets=${presets.join(',')} · ${a.ticks} ticks${a['known-ticks'] ? ' (known)' : ''} · ${a['round-seconds']} s rounds${testLatency ? ` · test-latency=${testLatency}` : ''}${testProcMs !== undefined ? ` · test-proc-ms=${testProcMs}` : ''}${fieldLatency ? ` · field-latency=${fieldLatency}` : ''} · ${((performance.now() - t0) / 1000).toFixed(1)} s\n`);
 console.log('| strategy | WIN % | top-3 % | mean rank | mean score | median gap to best rival | loss % | spend |');
 console.log('|---|---|---|---|---|---|---|---|');
 const summary = [];

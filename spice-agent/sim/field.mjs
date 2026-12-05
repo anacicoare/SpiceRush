@@ -22,7 +22,18 @@ export const FIELD_PRESETS = Object.freeze({
   // Stress: rivals that ALSO value stores by exact zone share and bid near all-in on the top ones.
   targeters: [[0.3, ['economist-v5', 'saboteur']], [0.7, FIELD_POOL]],
   mirror5: [[1, ['economist-v5']]],
+  // "Rivals value shops exactly like us": all-champion fields. mirror7x = exact copies (no jitter, see
+  // PRESET_JITTER) → identical caps (e.g. 50,000) ⇒ stress test for round-number bid ties (first arrival wins).
+  mirror7: [[1, ['economist-v7']]],
+  targeters7: [[0.3, ['economist-v7', 'economist-v5', 'saboteur']], [0.7, FIELD_POOL]],
+  mirror7x: [[1, ['economist-v7']]],
+  // Self-play stress: every rival runs our latest candidate (x = exact copies, no jitter).
+  mirror9: [[1, ['economist-v9']]],
+  mirror9x: [[1, ['economist-v9']]],
 });
+
+/** Per-preset param jitter override (default: the presetField `jitter` option, 0.3). */
+export const PRESET_JITTER = Object.freeze({ mirror7x: 0, mirror9x: 0 });
 
 export const isFieldPreset = (name) => Object.hasOwn(FIELD_PRESETS, name);
 
@@ -66,8 +77,9 @@ function jittered(strategy, rng, jitter) {
 }
 
 /** n opponents from a named preset (see FIELD_PRESETS). 'field' is identical to randomField. */
-export function presetField(preset, n, seed, { jitter = 0.3 } = {}) {
+export function presetField(preset, n, seed, { jitter: jitterOpt = 0.3 } = {}) {
   if (!isFieldPreset(preset)) throw new Error(`unknown field preset '${preset}'; known: ${Object.keys(FIELD_PRESETS).join(', ')}`);
+  const jitter = PRESET_JITTER[preset] ?? jitterOpt;
   if (preset === 'field') return randomField(n, seed, { jitter });
   let h = seed >>> 0;
   for (const c of preset) h = Math.imul(h ^ c.charCodeAt(0), 0x9e3779b1) >>> 0;

@@ -18,8 +18,12 @@ import EconomistV5 from './economist-v5.mjs';
 import Saboteur from './saboteur.mjs';
 import EconomistV6 from './economist-v6.mjs';
 import EconomistV7 from './economist-v7.mjs';
+import EconomistV8 from './economist-v8.mjs';
+import EconomistV9 from './economist-v9.mjs';
 
 export const STRATEGIES = {
+  'economist-v9': EconomistV9,
+  'economist-v8': EconomistV8,
   'economist-v7': EconomistV7,
   'economist-v6': EconomistV6,
   'saboteur': Saboteur,
@@ -41,7 +45,7 @@ export const STRATEGIES = {
   economist: Economist,
 };
 
-export const CHAMPION = 'economist-v7';
+export const CHAMPION = 'economist-v9';
 
 export function createStrategy(name, params = {}) {
   const key = name === 'champion' ? CHAMPION : name;

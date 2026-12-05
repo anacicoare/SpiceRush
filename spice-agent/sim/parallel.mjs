@@ -2,7 +2,7 @@
 // runGame/getMap/createStrategy itself, so results are bit-identical to running the same jobs in-process.
 //
 // Job spec (structured-clone safe — no functions/factories):
-//   { mapKind, mapSeed?=seed, lineup: [{ strategy, params, label }], seed, rules, auction, auctionMode,
+//   { mapKind, mapSeed?=seed, lineup: [{ strategy, params, label, latency?, procMs? }], seed, rules, auction, auctionMode,
 //     knownTicks, latency, checkViews, tickIntervalMs, log: 'none'|'error'|'all' }
 
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';

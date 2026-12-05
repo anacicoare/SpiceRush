@@ -438,3 +438,39 @@ All TIE on score (mean +6.2 %), but v3 violates the hard no-bankruptcy rule. **C
 v7: 2 stores, +57 % over 2nd, 0 overflow, tick p95 31 ms, final bids ≈ 9.75 s into the round, 1 rejection (the deliberate contract-duration probe).
 
 Simulation volume for this push: ≈ 9,000 simulated 21-bot games (v5 ≈ 1,900, saboteur ≈ 6,000, v7 sweeps ≈ 1,000+, finals 832).
+
+## 2026-12-05 — open risks: round-number ties (v8) + rivals that think like us (v9) + language speed (lead)
+
+All numbers: 21 bots, 40-store maps s40a/s40b, **500 ticks**, 10 s rounds, fresh seeds. New presets: `mirror7` (20 jittered v7 copies), `mirror7x` (20 exact v7 copies → identical 50,000 bids), `targeters7` (30 % v7/v5/saboteur), `mirror9`/`mirror9x` (self-play).
+
+**Risk 2 — round-number ties → economist-v8:** every bid gets a per-game top-up `tieAdd ∈ [101, 499]`, never a multiple of 5 (FNV hash of team name + store ids, so copies under different names differ); clamped to balance − floor and maxBid. Sweep: any range turns v7's exact ties into wins (mirror7x 3 % → 18 %); in a field of top-uppers the wider range wins every tie, cost ≤ 499 coins (unmeasurable on score). Standard fields: no change (80.6 % vs v7 79.4 %, 160 g).
+
+**Risk 1 — rivals that value shops like us → economist-v9 = v8 + cheap anchor:** diagnosis (auction dumps): copies of v7 all wait for the same top-3 stores at ≈ 50k, 17/40 stores (incl. rank 4–8) go unbid early, late storeless copies panic-pay ≈ 90k. v9, while storeless, takes one shaded final shot capped at 10 % of start (≈ 10k) on any store ranked ≤ 8; owning only that anchor store, it then goes all-in (balance − 8k) on a top-2 remaining store. Sweeps (240 g stress / 160 g standard): anchor .05/.1/.2 → 49.6/51.7/49.6 %; rank 5/8/10 → 46.3/51.7/50.8 %; shaded anchor 53.3 %; + anchorK2 2 → **53.8 %** (v7 29.6 %); dropping the top-3 target (k1 0) 37.5 %.
+
+**Final paired benchmark (seeds 1001+/2001+/3001+, every strategy in the same games):**
+
+| field | games | v7 | v8 | **v9** |
+|---|---|---|---|---|
+| standard: field/smart/aggressive/mirror/targeters | 200 | 84.0 % | 83.5 % | **83.5 %** (top-3 96.0 %) |
+| rivals like us: targeters7/mirror7/mirror7x | 240 | 12.5 % | 19.6 % | **54.6 %** (top-3 85.0 %, rank 2.14) |
+| ↳ mirror7 (20 jittered v7) | 80 | 3.8 % | 1.3 % | **71.3 %** |
+| ↳ mirror7x (20 exact v7, ties) | 80 | 3.8 % | 25.0 % | **58.8 %** |
+| self-play: mirror9/mirror9x (20 v9 copies) | 120 | 0.0 % (3.3 % losses) | 0.0 % | **5.0 %** (= fair share 1/21) |
+
+0 bankruptcies / 0 DNQ for v8/v9 everywhere.
+
+**Language speed (would a faster language help?)** Same 120 games (mirror7x + targeters7, seeds 4001+), only our seat's delay changes:
+
+| our seat | v7 | v8 | v9 |
+|---|---|---|---|
+| default (5–30 ms one-way, 0 ms client) | 19.2 % | 28.3 % | 50.8 % |
+| +2 ms client processing per bid (≈ any slower language) | 20.8 % | 28.3 % | 50.8 % |
+| +10 ms client processing per bid | 18.3 % | 24.2 % | 48.3 % |
+| network 40–80 ms (far from server) | 19.2 % | 21.7 % | 47.5 % |
+| network 1–3 ms (next to server) | 42.5 % | 43.3 % | 58.3 % |
+
+Measured Node overhead (`arena/client-overhead.mjs`, instant local stub): JSON.parse of an auction event 0.001 ms; HTTP client on top of a bare TCP round trip **0.06 ms p50 / 0.26 ms p99**; strategy decision 0.1 ms (live). ⇒ A rewrite could save < 0.3 ms, which the sim shows has no effect (even +2 ms changes nothing). What matters is (a) never tying (v8/v9 top-up) and (b) network distance to the server; v9 is the least latency-sensitive (− 3 to + 8 pts) because it does not depend on winning races.
+
+→ **PROMOTE: CHAMPION = economist-v9.** `npm test` 16/16.
+
+**Live check (real server, map s40a-01, 21 bots: v9, **v7 × 6**, v8, v5 × 2, saboteur × 2, ultimate × 2, raider-pro, v3, whale, early-jumper, hoarder, sniper, v2; 10 s rounds, 500 ticks × 500 ms, 661 s):** v9 **1st 3,511,605** (2 stores, 0 overflow, 1 rejection = the duration probe) · v8 2nd 3,231,372 · saboteur 3rd 2,718,143 · best v7 copy 4th 2,028,084, the other five v7 copies 11th–17th.

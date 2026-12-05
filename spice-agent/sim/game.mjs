@@ -27,7 +27,9 @@ function shuffled(list, rng) {
 /**
  * @param o {
  *   map,                         // map object (maps.mjs)
- *   lineup: [{ strategy, params, factory? }],   // factory(params) → instance bypasses the registry
+ *   lineup: [{ strategy, params, factory?, latency?, procMs? }],   // factory(params) → instance bypasses the registry;
+ *                                // per-seat latency [lo,hi] overrides the game-level one; procMs = extra fixed
+ *                                // client delay before each bid request is sent (default 0)
  *   seed = 1,
  *   rules = {},                  // Engine rule overrides (playingTicks, startingBalance, ...)
  *   auction = {},                // auction settings overrides (DEFAULT_AUCTION)
@@ -52,7 +54,7 @@ export function runGame(o) {
   const bots = o.lineup.map((l, i) => new SimBot({
     teamIdx: i, strategy: l.strategy, params: l.params, factory: l.factory, seed: (seed * 1000 + i + 1) >>> 0,
     netSeed: (seed * 7919 + i * 104729 + 17) >>> 0, knownTicks: !!o.knownTicks, playingTicks: rules.playingTicks,
-    latency: o.latency ?? [5, 30], log, checkViews: !!o.checkViews,
+    latency: l.latency ?? o.latency ?? [5, 30], procMs: l.procMs ?? 0, log, checkViews: !!o.checkViews,
   }));
   for (const b of bots) b.bootstrap(server);
 

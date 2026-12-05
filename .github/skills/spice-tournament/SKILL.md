@@ -42,6 +42,13 @@ All opponents are jittered (±30% numeric defaults), seeded. Use with `compare.m
 | `mirror` | 100% ultimate | everyone copies our idea (late-round patience edge vanishes) |
 | `aggressive` | 60% {whale, early-jumper, hoarder} + 40% random | overbidding, supply hogging |
 | `weak` | 60% {baseline, sloppy, sniper} + 40% random | soft field (upper bound) |
+| `mirror7` / `targeters7` | 100% economist-v7 / 30% {economist-v7, economist-v5, saboteur} + 70% random | rivals value shops exactly like us |
+| `mirror7x` | 100% economist-v7, **no jitter** (`PRESET_JITTER`) | exact copies → exact round-number bid ties (first arrival wins) |
+| `mirror9` / `mirror9x` | 100% economist-v9 (x = no jitter) | self-play: every rival runs our champion (fair share = 1/21 ≈ 4.8 %) |
+
+## winrate.mjs latency flags
+`--test-latency lo,hi` and `--test-proc-ms N` (fixed client delay before each bid send) apply only to the test seat;
+`--field-latency lo,hi` to all other seats. Default: every seat [5,30] ms one-way, procMs 0 (sim lineup entries accept `latency`/`procMs`).
 
 ## compare.mjs configs
 `short long crowded sparse random gen20 gen24 genlong edge` plus:

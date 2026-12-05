@@ -79,13 +79,13 @@
 <!-- 1 · title -->
 <section class="slide title-slide">
   <div class="kicker">The Spice Rush · team bot</div>
-  <h1>economist-v7</h1>
-  <p class="lead">How to run it, how it plays, and how it performs in ~500-tick games against 20 rival bots.</p>
+  <h1>economist-v9</h1>
+  <p class="lead">How to run it, how it plays, and how it performs in ~500-tick games against 20 rival bots. v9 = v7 + a fix for both open risks (round-number ties, rivals that think like us).</p>
   <div class="grid g4" style="margin-top:18px; max-width:1150px">
-    <div class="card"><div class="num">85%</div><div class="sub">games won (1st of 21) · 160 fresh simulated games, 40-store maps, 500 ticks</div></div>
-    <div class="card"><div class="num">96%</div><div class="sub">games finished in the top 3 (same games)</div></div>
+    <div class="card"><div class="num">84%</div><div class="sub">games won (1st of 21) · standard rival fields, 40-store maps, 500 ticks (v7 85%, v9 83.5–84%)</div></div>
+    <div class="card"><div class="num">55%</div><div class="sub">games won when rivals value shops like us (v7: 12.5%)</div></div>
     <div class="card"><div class="num">0</div><div class="sub">bankruptcies or rounds without a store, in every test</div></div>
-    <div class="card"><div class="num">#1</div><div class="sub">live game on the real server, 21 bots, 500 ticks: +57% over 2nd place</div></div>
+    <div class="card"><div class="num">#1</div><div class="sub">live games on the real server, 21 bots, 500 ticks (v7 and v9)</div></div>
   </div>
   <p class="small" style="margin-top:26px">Use ← / → (or click the buttons) to navigate · P to print / save as PDF</p>
 </section>
@@ -111,7 +111,7 @@
 <section class="slide">
   <div class="kicker">Part 1 · How to run it</div>
   <h2>Start the bot</h2>
-  <p class="lead">Node.js 22 or newer. No <code>npm install</code> needed: zero dependencies. The default strategy (<code>champion</code>) is economist-v7.</p>
+  <p class="lead">Node.js 22 or newer. No <code>npm install</code> needed: zero dependencies. The default strategy (<code>champion</code>) is economist-v9.</p>
 <pre><span class="c"># one-time check</span>
 node -v                          <span class="c"># must be ≥ 22</span>
 cd SpiceRush/spice-agent && npm test   <span class="c"># 16/16 should pass</span>
@@ -465,10 +465,79 @@ node ../.github/skills/spice-tournament/scripts/winrate.mjs --strategies economi
   </div>
 </section>
 
-<!-- 17 · summary -->
+<!-- 17 · risks solved -->
+<section class="slide">
+  <div class="kicker">Part 4 · Open risks, solved (all at 500 ticks)</div>
+  <h2>v8: no more round-number ties · v9: beat rivals that think like us</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Risk 2 — round-number bids → economist-v8</h3>
+      <ul>
+        <li>A bid must be <b>strictly higher</b> than the current one. v7's first-shop cap was often exactly <b>50,000</b>: a rival bidding 50,000 first wins.</li>
+        <li>Fix: every bid gets a small odd top-up of <b>101–499 coins</b>, different per team and game, never a multiple of 5.</li>
+        <li>Against 20 exact v7 copies: <b>3.8% → 25%</b> wins. In normal fields: no change. Cost: ≤ 499 coins.</li>
+      </ul>
+      <h3>Risk 1 — rivals that think like us → economist-v9</h3>
+      <ul>
+        <li>Problem: copies all wait for the same top-3 shops at ≈ 50k; good shops ranked 4–8 go unbid early, late storeless copies panic-pay ≈ 90k.</li>
+        <li>Fix (“cheap anchor”): while shopless, one low bid (≤ ≈ 10k) on any top-8 shop. Then all-in (≈ 90k) on the best remaining shop.</li>
+        <li>Plus v8's tie-break.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Win rate, same games for all three (fresh seeds)</h3>
+      <table>
+        <tr><th>rival field</th><th class="r">games</th><th class="r">v7</th><th class="r">v8</th><th class="r">v9</th></tr>
+        <tr><td>standard fields</td><td class="r">200</td><td class="r">84.0%</td><td class="r">83.5%</td><td class="r">83.5%</td></tr>
+        <tr class="hl"><td>rivals like us (all three below)</td><td class="r">240</td><td class="r">12.5%</td><td class="r">19.6%</td><td class="r">54.6%</td></tr>
+        <tr><td>↳ 20 v7 copies (varied)</td><td class="r">80</td><td class="r">3.8%</td><td class="r">1.3%</td><td class="r">71.3%</td></tr>
+        <tr><td>↳ 20 exact v7 copies (ties)</td><td class="r">80</td><td class="r">3.8%</td><td class="r">25.0%</td><td class="r">58.8%</td></tr>
+        <tr><td>↳ 30% v7/v5/saboteur</td><td class="r">80</td><td class="r">30.0%</td><td class="r">32.5%</td><td class="r">33.8%</td></tr>
+        <tr><td>20 v9 copies (self-play)</td><td class="r">120</td><td class="r">0.0%</td><td class="r">0.0%</td><td class="r">5.0%</td></tr>
+      </table>
+      <p class="sub">Top 3 when rivals are like us: v7 31%, v9 <b>85%</b>. Self-play 5.0% = fair share (1 of 21). 0 bankruptcies / 0 no-shop rounds.</p>
+      <div class="note"><b>Live</b> (real server, 21 bots incl. <b>6 v7 copies</b>, 500 ticks): <b>v9 1st</b> 3.51M · v8 2nd 3.23M · best v7 4th 2.03M.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 · language speed -->
+<section class="slide">
+  <div class="kicker">Part 4 · Would a faster language help?</div>
+  <h2>Speed test: what wins races is the network, not the language</h2>
+  <div class="grid g2">
+    <div>
+      <h3>Simulated: only our bot's delay changes (same 120 games, rivals like us)</h3>
+      <table>
+        <tr><th>our bot</th><th class="r">v7</th><th class="r">v8</th><th class="r">v9</th></tr>
+        <tr><td>default (5–30 ms network, 0 ms code)</td><td class="r">19.2%</td><td class="r">28.3%</td><td class="r">50.8%</td></tr>
+        <tr><td>+2 ms slower code per bid</td><td class="r">20.8%</td><td class="r">28.3%</td><td class="r">50.8%</td></tr>
+        <tr><td>+10 ms slower code per bid</td><td class="r">18.3%</td><td class="r">24.2%</td><td class="r">48.3%</td></tr>
+        <tr><td>far from server (40–80 ms)</td><td class="r">19.2%</td><td class="r">21.7%</td><td class="r">47.5%</td></tr>
+        <tr class="hl"><td>next to server (1–3 ms)</td><td class="r">42.5%</td><td class="r">43.3%</td><td class="r">58.3%</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Measured cost of Node.js itself</h3>
+      <ul>
+        <li>Parsing an auction event: <b>0.001 ms</b>.</li>
+        <li>Strategy decision: <b>0.1 ms</b> (live).</li>
+        <li>Node HTTP client vs a bare socket: <b>0.06 ms</b> typical, 0.26 ms worst 1%.</li>
+      </ul>
+      <p>A rewrite in Rust/Go could save <b>&lt; 0.3 ms</b>. Even <b>+2 ms</b> changes nothing in the simulation.</p>
+      <h3>What actually helps</h3>
+      <ul>
+        <li><b>Never tie</b> (v8/v9 top-up) and <b>don't depend on races</b> (v9 is the least latency-sensitive).</li>
+        <li><b>Run the bot close to the server</b> (same region/network) on competition day.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 19 · summary -->
 <section class="slide">
   <div class="kicker">Summary</div>
-  <h2>Takeaways and open risks</h2>
+  <h2>Takeaways and remaining risks</h2>
   <div class="grid g2">
     <div class="card">
       <h3>Why it wins</h3>
@@ -481,21 +550,21 @@ node ../.github/skills/spice-tournament/scripts/winrate.mjs --strategies economi
       </ul>
     </div>
     <div class="card">
-      <h3>Open risks</h3>
+      <h3>Remaining risks</h3>
       <ul>
-        <li><b>Rivals that think like us:</b> if many teams also value shops exactly, the win rate drops (25–75% in that field).</li>
-        <li><b>Round-number bids:</b> our first-shop cap is often exactly 50,000. A rival bidding the same amount first wins the tie. A small odd top-up (e.g. +37) is a cheap fix, not yet tested.</li>
-        <li><b>Network distance</b> to the competition server matters more than code speed for last-moment bids: test the timing once the server is known.</li>
-        <li>Unknown maps: lower win rate (≈ 69%) but still top 3 in 95% of games.</li>
+        <li><b>Rivals that think like us:</b> <span class="ok">solved by v9</span> (12.5% → 54.6% wins, top 3 in 85%). Against 20 copies of v9 itself we get the fair 1-in-21 share.</li>
+        <li><b>Round-number bids:</b> <span class="ok">solved by v8/v9</span> (odd top-up of 101–499 on every bid).</li>
+        <li><b>Network distance</b> to the competition server matters; code speed does not. Run the bot close to the server.</li>
+        <li>Unknown maps: lower win rate (≈ 69% for v7) but still top 3 in 95% of games.</li>
       </ul>
     </div>
   </div>
-  <p class="small" style="margin-top:20px">Sources: spice-agent/RESULTS.md · winrate runs on seeds 501+ (s40a/s40b) and 701+ (comp20/comp30/scarce/edge) · live arena game 3 (map s40a-01) · strategy code spice-agent/src/strategies/economist-v7.mjs</p>
+  <p class="small" style="margin-top:20px">Sources: spice-agent/RESULTS.md · winrate runs on seeds 501+, 701+, 1001+, 2001+, 3001+, 4001+ · live arena games 3 and 4 (map s40a-01) · arena/client-overhead.mjs · strategy code spice-agent/src/strategies/economist-v9.mjs</p>
 </section>
 
 </main>
 <div class="footer">
-  <span>The Spice Rush · economist-v7</span>
+  <span>The Spice Rush · economist-v9</span>
   <span><button id="prev" aria-label="Previous slide">←</button> <span id="counter"></span> <button id="next" aria-label="Next slide">→</button></span>
 </div>
 <script>
