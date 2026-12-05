@@ -1,0 +1,405 @@
+{
+  "name": "s40a-03",
+  "zones": [
+    {
+      "id": 1,
+      "name": "Pathfinder Pass",
+      "population": 680,
+      "storeIds": [
+        6,
+        4,
+        19,
+        16
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Oasis Plateau",
+      "population": 700,
+      "storeIds": [
+        6,
+        23,
+        20,
+        25
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Arroyo Basin",
+      "population": 400,
+      "storeIds": [
+        3,
+        13,
+        30,
+        18
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Stonewind Pass",
+      "population": 440,
+      "storeIds": [
+        3,
+        1,
+        33,
+        27
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Suncrest Reach",
+      "population": 590,
+      "storeIds": [
+        8,
+        4,
+        37,
+        31
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Siltstone Hollow",
+      "population": 600,
+      "storeIds": [
+        5,
+        14,
+        35,
+        32
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Cardamom Cistern",
+      "population": 570,
+      "storeIds": [
+        7,
+        28,
+        22,
+        36
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Wadi Cistern",
+      "population": 400,
+      "storeIds": [
+        5,
+        34,
+        24,
+        29
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Solstice Plateau",
+      "population": 610,
+      "storeIds": [
+        8,
+        17,
+        40,
+        12
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Ashfall Reach",
+      "population": 450,
+      "storeIds": [
+        7,
+        1,
+        26,
+        39
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Starlight Basin",
+      "population": 530,
+      "storeIds": [
+        2,
+        11,
+        15,
+        21
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Horizon Hollow",
+      "population": 730,
+      "storeIds": [
+        2,
+        9,
+        38,
+        10
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "id": 1,
+      "name": "Stonewind Exchange",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 2,
+      "name": "Jerboa Market Hall",
+      "shelfCapacity": 730
+    },
+    {
+      "id": 3,
+      "name": "Juniper Caravan Market",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 4,
+      "name": "Quartz Waystation",
+      "shelfCapacity": 700
+    },
+    {
+      "id": 5,
+      "name": "Saltbush Caravan Market",
+      "shelfCapacity": 600
+    },
+    {
+      "id": 6,
+      "name": "Frankincense Salt Shop",
+      "shelfCapacity": 750
+    },
+    {
+      "id": 7,
+      "name": "Cinnamon Trading Post",
+      "shelfCapacity": 580
+    },
+    {
+      "id": 8,
+      "name": "Ochre Salt Shop",
+      "shelfCapacity": 640
+    },
+    {
+      "id": 9,
+      "name": "Sandstone Water Market",
+      "shelfCapacity": 730
+    },
+    {
+      "id": 10,
+      "name": "Sandstone Dry Goods",
+      "shelfCapacity": 730
+    },
+    {
+      "id": 11,
+      "name": "Brass Salt Shop",
+      "shelfCapacity": 560
+    },
+    {
+      "id": 12,
+      "name": "Dustveil Bazaar",
+      "shelfCapacity": 640
+    },
+    {
+      "id": 13,
+      "name": "Quartz Provision House",
+      "shelfCapacity": 430
+    },
+    {
+      "id": 14,
+      "name": "Duskglow Provision House",
+      "shelfCapacity": 600
+    },
+    {
+      "id": 15,
+      "name": "Sandstorm Market Hall",
+      "shelfCapacity": 560
+    },
+    {
+      "id": 16,
+      "name": "Wadi Spice Stall",
+      "shelfCapacity": 700
+    },
+    {
+      "id": 17,
+      "name": "Dune Market Hall",
+      "shelfCapacity": 640
+    },
+    {
+      "id": 18,
+      "name": "Saffron Salt Shop",
+      "shelfCapacity": 430
+    },
+    {
+      "id": 19,
+      "name": "Alabaster Dry Goods",
+      "shelfCapacity": 700
+    },
+    {
+      "id": 20,
+      "name": "Dustveil Salt Shop",
+      "shelfCapacity": 750
+    },
+    {
+      "id": 21,
+      "name": "Obsidian Spice Stall",
+      "shelfCapacity": 560
+    },
+    {
+      "id": 22,
+      "name": "Windscar Caravan Market",
+      "shelfCapacity": 580
+    },
+    {
+      "id": 23,
+      "name": "Flint Supply Counter",
+      "shelfCapacity": 750
+    },
+    {
+      "id": 24,
+      "name": "Saffron Outfitter",
+      "shelfCapacity": 430
+    },
+    {
+      "id": 25,
+      "name": "Brass Provision House",
+      "shelfCapacity": 750
+    },
+    {
+      "id": 26,
+      "name": "Cardamom Dry Goods",
+      "shelfCapacity": 450
+    },
+    {
+      "id": 27,
+      "name": "Caracal Outfitter",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 28,
+      "name": "Brass Water Market",
+      "shelfCapacity": 580
+    },
+    {
+      "id": 29,
+      "name": "Coriander Waystation",
+      "shelfCapacity": 430
+    },
+    {
+      "id": 30,
+      "name": "Sandveil Trading Post",
+      "shelfCapacity": 430
+    },
+    {
+      "id": 31,
+      "name": "Goldsand Bazaar",
+      "shelfCapacity": 620
+    },
+    {
+      "id": 32,
+      "name": "Dune Bazaar",
+      "shelfCapacity": 600
+    },
+    {
+      "id": 33,
+      "name": "Cardamom Bazaar",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 34,
+      "name": "Basalt Provision House",
+      "shelfCapacity": 430
+    },
+    {
+      "id": 35,
+      "name": "Escarpment Outfitter",
+      "shelfCapacity": 600
+    },
+    {
+      "id": 36,
+      "name": "Gazelle Bazaar",
+      "shelfCapacity": 580
+    },
+    {
+      "id": 37,
+      "name": "Mesa Caravan Market",
+      "shelfCapacity": 620
+    },
+    {
+      "id": 38,
+      "name": "Ginger Night Market",
+      "shelfCapacity": 730
+    },
+    {
+      "id": 39,
+      "name": "Sandveil Salt Shop",
+      "shelfCapacity": 450
+    },
+    {
+      "id": 40,
+      "name": "Sandglass Caravan Market",
+      "shelfCapacity": 640
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Afterglow Provisioners",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 1825
+    },
+    {
+      "id": 2,
+      "name": "Afterglow Harvesters",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 1783
+    },
+    {
+      "id": 3,
+      "name": "Cardamom Provisioners",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 25,
+      "capacity": 2007
+    },
+    {
+      "id": 4,
+      "name": "Saltbush Provisioners",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 19,
+      "capacity": 1522
+    },
+    {
+      "id": 5,
+      "name": "Scorpion Carriers",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 1818
+    },
+    {
+      "id": 6,
+      "name": "Ochre Caravan",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 26,
+      "capacity": 2088
+    },
+    {
+      "id": 7,
+      "name": "Sagebrush Caravan",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 19,
+      "capacity": 1525
+    }
+  ],
+  "meta": {
+    "generator": "spice-agent/maps/generate.mjs",
+    "players": 20,
+    "seed": 3,
+    "overrides": {
+      "storesPerPlayer": 2
+    }
+  }
+}

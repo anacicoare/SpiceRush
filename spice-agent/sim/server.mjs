@@ -22,7 +22,8 @@ export class SimServer {
       phase: e.phase,
       tick: e.tick,
       auctionSettings: { ...this.auctionSettings },
-      zones: e.zones.map((z) => ({ id: z.id, name: z.name, population: z.population })),
+      // Mirrors GameController (2026-12-04): zones carry storeIds.
+      zones: e.zones.map((z) => ({ id: z.id, name: z.name, population: z.population, storeIds: z.stores.map((s) => s.id) })),
       stores: e.stores.map((s) => ({
         id: s.id, name: s.name, rating: s.rating,
         owner: s.owner != null ? e.teams[s.owner].name : null,

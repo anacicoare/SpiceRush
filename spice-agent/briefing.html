@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spice Rush — Team Briefing</title>
+<style>
+  :root {
+    --bg: #14100c; --panel: #1f1912; --panel2: #2a2118; --ink: #f3e9da; --muted: #b9a88f;
+    --amber: #f0a43a; --sand: #d9b77e; --green: #7fc97f; --red: #e9776b; --blue: #7fb2e5; --line: #3a2f23;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font: 18px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .deck { height: 100%; position: relative; overflow: hidden; }
+  .slide { position: absolute; inset: 0; padding: 48px 72px 72px; display: none; flex-direction: column; overflow: auto; }
+  .slide.active { display: flex; }
+  h1 { font-size: 52px; margin: 0 0 12px; color: var(--amber); letter-spacing: -0.5px; }
+  h2 { font-size: 34px; margin: 0 0 6px; color: var(--amber); }
+  h3 { font-size: 20px; margin: 18px 0 8px; color: var(--sand); }
+  .kicker { text-transform: uppercase; letter-spacing: 2px; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .lead { font-size: 22px; color: var(--muted); max-width: 1100px; margin: 0 0 18px; }
+  p { margin: 6px 0; }
+  ul { margin: 6px 0 6px 0; padding-left: 22px; }
+  li { margin: 5px 0; }
+  code { background: var(--panel2); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; color: var(--sand); }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; overflow: auto;
+    font-size: 15px; line-height: 1.5; color: var(--sand); margin: 8px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 16px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--sand); font-weight: 600; background: var(--panel); }
+  tr.hl td { background: rgba(240, 164, 58, 0.12); font-weight: 600; }
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  .card h3 { margin-top: 0; }
+  .num { font-size: 40px; font-weight: 700; color: var(--amber); line-height: 1.1; }
+  .sub { color: var(--muted); font-size: 15px; }
+  .ok { color: var(--green); font-weight: 600; } .bad { color: var(--red); font-weight: 600; } .warn { color: var(--amber); font-weight: 600; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-right: 6px; }
+  .p-high { background: rgba(233,119,107,.18); color: var(--red); } .p-med { background: rgba(240,164,58,.18); color: var(--amber); }
+  .p-low { background: rgba(127,178,229,.18); color: var(--blue); } .p-ok { background: rgba(127,201,127,.18); color: var(--green); }
+  .flow { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+  .flow .step { flex: 1 1 150px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; position: relative; }
+  .flow .step b { color: var(--amber); display: block; margin-bottom: 4px; }
+  .arrow { align-self: center; color: var(--muted); font-size: 22px; }
+  .q { background: var(--panel); border-left: 4px solid var(--amber); border-radius: 6px; padding: 10px 14px; margin: 8px 0; }
+  .q .why { color: var(--muted); font-size: 15px; margin-top: 3px; }
+  .footer { position: fixed; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; color: var(--muted); font-size: 13px; background: linear-gradient(transparent, rgba(0,0,0,.5)); }
+  .footer button { background: var(--panel2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; cursor: pointer; font-size: 14px; }
+  .footer button:hover { border-color: var(--amber); }
+  .progress { position: fixed; left: 0; top: 0; height: 4px; background: var(--amber); transition: width .2s; }
+  .title-slide { justify-content: center; }
+  .title-slide h1 { font-size: 72px; }
+  .big-quote { font-size: 26px; color: var(--sand); border-left: 4px solid var(--amber); padding-left: 18px; margin: 18px 0; max-width: 1100px; }
+  .bar { height: 14px; background: var(--amber); border-radius: 3px; display: inline-block; vertical-align: middle; }
+  .small { font-size: 14px; color: var(--muted); }
+  @media (max-width: 1000px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } .slide { padding: 28px 22px 64px; } h1 { font-size: 40px; } }
+  @media print {
+    html, body { background: #fff; color: #111; }
+    .deck { height: auto; overflow: visible; }
+    .slide { display: flex !important; position: relative; inset: auto; page-break-after: always; min-height: 100vh; }
+    .footer, .progress { display: none; }
+    .card, pre, .q, th, .flow .step { background: #f6f1ea; color: #111; border-color: #ddd; }
+    h1, h2, .num { color: #b5650d; } h3, th, code, pre { color: #6b4a1c; } .lead, .sub, .kicker, .small, .q .why { color: #555; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck" id="deck">
+
+<!-- 0a: plain-language rules -->
+<section class="slide">
+  <div class="kicker">Start here · the game in plain words</div>
+  <h1 style="font-size:44px">The Spice Rush: what is this game?</h1>
+  <p class="lead">You run a small chain of shops in a desert that sell one product, <b>spice</b>. About 20 teams compete. Each team writes a <b>program (bot)</b> that plays on its own; nobody touches the keyboard during a game. <b>The richest team at the end wins.</b></p>
+  <div class="flow">
+    <div class="step"><b>1 · Start with money</b>Every team gets <b>100,000 coins</b>.</div><div class="arrow">→</div>
+    <div class="step"><b>2 · Buy shops</b>Shops are sold at <b>auction</b>, one by one. Highest bid wins. <b>Max 2 shops</b> per team. Money paid for a shop is <b>gone</b>.</div><div class="arrow">→</div>
+    <div class="step"><b>3 · Buy spice</b>Order from <b>suppliers</b> (~18–24 coins/unit). You pay <b>in advance</b>; it arrives a few turns later. Shelves have limited space: extra spice is <b>thrown away</b>.</div><div class="arrow">→</div>
+    <div class="step"><b>4 · Sell spice</b>You set a <b>price</b>. Customers from the neighbourhood buy each turn. Cheaper = more buyers. Too expensive = nobody buys.</div><div class="arrow">→</div>
+    <div class="step"><b>5 · Count the money</b>When the game ends, your <b>score</b> = coins + leftover spice + refundable part of unfinished orders.</div>
+  </div>
+  <div class="grid g3" style="margin-top:6px">
+    <div class="card"><h3>Time</h3>The game runs in <b>turns</b> ("ticks"), e.g. 50 turns of 2 seconds. Every turn: spice arrives → customers buy → shops get rated.</div>
+    <div class="card"><h3>Customers</h3>The map has <b>neighbourhoods</b> ("zones") with a fixed number of people. They split between the <b>owned</b> shops there; better-rated shops get more of them.</div>
+    <div class="card"><h3>Competition</h3><b>3 rounds</b>, each a full game. Scores are added up. The top 7 teams also pitch to a jury.</div>
+  </div>
+  <div class="big-quote" style="font-size:20px">You <b>lose a round</b> if you end it with <b>no shop</b>, or if your money hits <b>0</b>. Otherwise: more money at the end = better.</div>
+</section>
+
+<!-- 0b: principles -->
+<section class="slide">
+  <div class="kicker">Start here · the principles that make money</div>
+  <h2>How you make (or lose) money</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>The basic equation</h3>
+      <pre>profit = (selling price − buying price) × units sold
+         − what you paid for the shops</pre>
+      <h3>One shop, one turn (test-map numbers)</h3>
+      <ul>
+        <li>Neighbourhood of 300 people, 2 shops → <b>150 customers</b> each.</li>
+        <li>Each customer wants up to 1.5 units → up to 225 units.</li>
+        <li>At price <b>43</b>, 77 units are sold. Spice cost ~20 → profit ≈ <b>1,770 per turn</b>.</li>
+        <li>Over 50 turns ≈ <b>88,000</b>. So paying 30,000 for that shop is fine; paying 100,000 is a loss.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The 6 principles</h3>
+      <ol>
+        <li><b>Shops are an investment you never get back.</b> A shop is worth only what it earns before the game ends; the shorter the game, the less it is worth.</li>
+        <li><b>Fewer competitors = more customers.</b> A shop that is alone in its neighbourhood gets everyone.</li>
+        <li><b>Price in the middle.</b> Too cheap = no margin; too expensive (≈ 66 on the test map) = no buyers. Best is roughly halfway (~43).</li>
+        <li><b>Stock just enough.</b> Too much spice is thrown away (already paid); too little = lost sales and a worse rating.</li>
+        <li><b>Suppliers are shared.</b> Cheap suppliers fill up fast; if they're full, your order waits while your money is locked.</li>
+        <li><b>Never run out of money, always own a shop.</b> Either one loses the round, regardless of everything else.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="small">The next slides give the exact rules behind each of these, then what we built to exploit them.</p>
+</section>
+
+<!-- 1 -->
+<section class="slide title-slide">
+  <div class="kicker">HackITall 2026 · Team briefing · 5 December 2026</div>
+  <h1>The Spice Rush</h1>
+  <p class="lead">Part 1 · the rules of the game and the requirements · Part 2 · what we built and learned · Part 3 · what we do before and on Sunday · Part 4 · questions for the mentors · Part 5 · the pitch.</p>
+  <div class="grid g4" style="max-width:1100px;margin-top:20px">
+    <div class="card"><div class="num">ultimate</div><div class="sub">current champion strategy</div></div>
+    <div class="card"><div class="num">#1</div><div class="sub">average placing among strategies in a 240-game, 21-bot league</div></div>
+    <div class="card"><div class="num">0 %</div><div class="sub">bankrupt or storeless, in every sim suite and every live game</div></div>
+    <div class="card"><div class="num">6</div><div class="sub">AI agents iterating on the bot, with 7 skills</div></div>
+  </div>
+  <p class="small" style="margin-top:28px">Navigate: ← → / Space / PageUp-PageDown · Home/End · press P to print to PDF.</p>
+</section>
+
+<!-- PART 1: RULES -->
+<section class="slide">
+  <div class="kicker">Part 1 · Rules of the game · 1/7</div>
+  <h2>The competition</h2>
+  <p class="lead">Each team writes an <b>autonomous bot</b> that runs a spice-trading "house". No human input during a round.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Format</h3>
+      <ul>
+        <li><b>~20 houses</b> (teams) connect their bots to <b>one shared production server</b> on Sunday.</li>
+        <li><b>3 scored rounds</b>. Each round is a full game, from empty to final score.</li>
+        <li><b>Standings = sum of the 3 rounds' net worth</b>, after classification (Part 1, rules 7/7).</li>
+        <li>Between rounds you may change and restart your bot.</li>
+        <li>The <b>top 7</b> pitch: final = <b>70 % competition rank + 30 % pitch rank</b>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Vocabulary (story → API)</h3>
+      <table>
+        <tr><th>Story</th><th>API</th><th>Meaning</th></tr>
+        <tr><td>House</td><td>team</td><td>us, with one API key</td></tr>
+        <tr><td>Outpost</td><td>store</td><td>where we sell; has a shelf capacity</td></tr>
+        <tr><td>Tribe</td><td>zone</td><td>a population of customers; served by several stores</td></tr>
+        <tr><td>Drill</td><td>supplier</td><td>sells spice at a list price, limited capacity per tick</td></tr>
+        <tr><td>Spice</td><td>PRODUCE / STANDARD</td><td>the single product</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="big-quote" style="font-size:20px">The map (zones, stores, suppliers) and game settings are chosen by the organizers and are <b>not known in advance</b>. The bot must discover everything through the API at runtime.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 1 · Rules of the game · 2/7</div>
+  <h2>One round: four phases</h2>
+  <div class="flow">
+    <div class="step"><b>1 · LOBBY</b>Bot connects with its API key and opens the event stream (SSE). Nothing to win yet.</div><div class="arrow">→</div>
+    <div class="step"><b>2 · AUCTION</b>Each store is auctioned once. Every house starts with <b>100,000</b> cash and can win at most <b>2 stores</b>.</div><div class="arrow">→</div>
+    <div class="step"><b>3 · PLAYING</b>The world advances in <b>ticks</b> (default 2 s). Buy supply, set prices, customers buy each tick.</div><div class="arrow">→</div>
+    <div class="step"><b>4 · FINISHED</b>After the last tick, net worth is frozen. That is the round's score.</div>
+  </div>
+  <h3>What happens in every tick (server order)</h3>
+  <table>
+    <tr><th>#</th><th>Step</th><th>What it means for us</th></tr>
+    <tr><td>1</td><td>Deliver goods from ACTIVE contracts, capped by free shelf space</td><td>Anything that doesn't fit is <b>destroyed</b>, already paid</td></tr>
+    <tr><td>2</td><td>Activate queued contracts (highest offered price first, if capacity fits)</td><td>Our order may wait if the supplier is full</td></tr>
+    <tr><td>3</td><td>Expire contracts that reached their end tick</td><td>Contracts have a fixed lifetime</td></tr>
+    <tr><td>4</td><td><b>Shopping</b>: customers in each zone buy from the stores there</td><td>Revenue = price × units sold</td></tr>
+    <tr><td>5</td><td>Re-rate every store</td><td>Rating decides next tick's share of customers</td></tr>
+    <tr><td>6</td><td>Recompute net worth; broadcast events</td><td>Our bot reacts to these events</td></tr>
+  </table>
+  <p class="small">Local default: 50 ticks × 2 s. The organizers can choose any length (1–100,000 ticks); we don't know Sunday's length.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 1 · Rules of the game · 3/7</div>
+  <h2>The auction: winning outposts</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Rules</h3>
+      <ul>
+        <li>Stores are auctioned <b>one at a time</b> (SEQUENTIAL, default), in an unknown order. Organizers may instead use ZONE_PARALLEL (several at once).</li>
+        <li>Each round lasts a fixed time (default 10 s). <b>The deadline never extends.</b></li>
+        <li>A bid must be an integer <b>strictly above</b> the current high bid and affordable.</li>
+        <li>The current leader <b>cannot raise</b> its own bid.</li>
+        <li>Each bid attempt (even a rejected one) starts a <b>500 ms cooldown</b>.</li>
+        <li>Max <b>2 stores</b> per house.</li>
+        <li>At close, the highest bidder that still qualifies and can pay wins and pays its bid. Nobody else pays.</li>
+        <li>A store nobody bids on stays <b>unowned</b> all game.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What a store is worth</h3>
+      <ul>
+        <li>The price paid is <b>gone</b>: it doesn't count in net worth.</li>
+        <li>Its value is the profit it generates during PLAYING.</li>
+        <li>A store can serve <b>one or more zones</b>; its customers depend on zone population and on how many other <b>owned</b> stores share those zones.</li>
+        <li>Shelf capacity limits how much stock it holds.</li>
+      </ul>
+      <h3>Trade-off</h3>
+      <p>Spend too much and there's no cash left to buy spice. Spend too little and we may end the auction <b>without a store</b>, which loses the round (Part 1, rules 7/7).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 1 · Rules of the game · 4/7</div>
+  <h2>Supply: contracts with drills</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Rules</h3>
+      <ul>
+        <li>A contract = supplier, store, <b>units per tick</b>, <b>offered price</b> (≥ the supplier's list price), <b>duration</b>.</li>
+        <li><b>The full cost is paid immediately</b>: price × units × duration.</li>
+        <li>Max duration = <b>10 % of the game length</b> (5 ticks in a 50-tick game).</li>
+        <li>Contracts start <b>QUEUED</b>. Each tick, a supplier activates queued contracts by highest offered price, but only if the whole quantity fits its remaining capacity.</li>
+        <li>Deliveries start the tick <b>after</b> activation. The end tick is fixed at submission, so waiting in the queue eats into the delivery window.</li>
+        <li>Deliveries above free shelf space are <b>lost</b>.</li>
+        <li>Cancelling returns <b>80 % of the unused part</b>. A contract that expires returns nothing.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Example (from the manual)</h3>
+      <p>After tick 10: 10 units/tick × price 50 × 5 ticks → <b>2,500 paid now</b>, end tick 15.</p>
+      <ul>
+        <li>Activates at tick 11 → delivers on ticks 12, 13, 14, 15 (40 units at most).</li>
+        <li>If cancelled after tick 13: remaining 3 ticks × 10 × 50 = 1,500 → refund <b>1,200</b>.</li>
+        <li>If it never activates by tick 15: expires, <b>0 refund</b>.</li>
+      </ul>
+      <h3>Default map</h3>
+      <p>7 suppliers, list prices <b>18–24</b>, total capacity 5,027 units/tick shared by everyone. Cheap suppliers fill up first.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 1 · Rules of the game · 5/7</div>
+  <h2>Customers and prices</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Rules (each tick, each zone)</h3>
+      <ol>
+        <li><b>Customers per store</b> = zone population × store rating ÷ sum of ratings of <b>owned</b> stores in that zone. Unowned stores get nobody.</li>
+        <li><b>Max demand</b> = customers × 1.5.</li>
+        <li><b>Willing demand</b> = max demand × (1 − price ÷ reservation price), where reservation price = 3 × average supplier list price (≈ 65.6 on Default). At or above it, nobody buys.</li>
+        <li><b>Sold</b> = min(willing demand, stock). A store's shelf is shared across its zones.</li>
+        <li>One price per store, set any time once owned. <b>No price set = goods given away at 0.</b></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Worked example (Default map numbers)</h3>
+      <p>Zone of 300 people, 2 owned stores, both rated 3.0 → 150 customers each → max demand 225.</p>
+      <table>
+        <tr><th>Price</th><th>Willing units</th><th>Revenue / tick</th></tr>
+        <tr><td>20</td><td>156</td><td>3,120</td></tr>
+        <tr><td>30</td><td>122</td><td>3,660</td></tr>
+        <tr class="hl"><td>43</td><td>77</td><td>3,311 (best <b>profit</b> at cost ≈ 20)</td></tr>
+        <tr><td>55</td><td>36</td><td>1,980</td></tr>
+        <tr><td>66</td><td>0</td><td>0</td></tr>
+      </table>
+      <p class="small">If ratings were 4.0 vs 2.0, the split would be 200 vs 100 customers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 1 · Rules of the game · 6/7</div>
+  <h2>Ratings (reputation)</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Rules</h3>
+      <ul>
+        <li>Every store starts at <b>3.0</b>; ratings stay between <b>0.5 and 5.0</b>.</li>
+        <li><b>Fulfilment</b>: sold ÷ willing demand compared with 80 %. Serving everyone → +0.004 per tick; selling nothing to willing customers → −0.04 per tick.</li>
+        <li><b>Price vs zone</b>: cheaper than the zone's sales-weighted average price → rating goes up; pricier → down (scale 0.05). Applies only if ≥ 2 stores sell in that zone.</li>
+        <li>No willing demand (for example, the price is at the reservation price) → <b>no stockout penalty</b>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why it matters</h3>
+      <ul>
+        <li>Rating changes are small per tick, so in a <b>50-tick</b> game they barely matter.</li>
+        <li>In a <b>long</b> game they compound: a higher rating takes a bigger share of every zone, every tick.</li>
+        <li>A rival that runs out of stock drops in rating; customers shift to the stores still selling.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 1 · Rules of the game · 7/7</div>
+  <h2>Scoring, classifications and limits</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Score of a round = net worth at the end</h3>
+      <pre>net worth = cash
+          + stock on shelves × cheapest supplier list price
+          + refund value of QUEUED/ACTIVE contracts</pre>
+      <ul>
+        <li>The store purchase price <b>never comes back</b>.</li>
+        <li>Sales revenue is already in cash.</li>
+        <li>Example (slides): 94,600 cash + 10 units × 10 + 400 refund = <b>95,100</b>.</li>
+      </ul>
+      <h3>API limits</h3>
+      <p class="small">1,000 requests/s and 100 writes/s per team; 256 live contracts; stream reconnects 12/min. Over the limit → HTTP 429, wait and retry.</p>
+    </div>
+    <div class="card">
+      <h3>Classifications</h3>
+      <table>
+        <tr><th>Code</th><th>Meaning</th></tr>
+        <tr><td><b>DNS</b></td><td>Did not start: never connected or bid</td></tr>
+        <tr><td><b>DNQ</b></td><td>Did not qualify: took part but <b>won no store</b></td></tr>
+        <tr><td><b>DSQ</b></td><td>Disqualified by the organizers</td></tr>
+      </table>
+      <p>Overall standings sort by the <b>worst classification across the 3 rounds first</b>, then by total score. One DNQ round puts us below every team that owned a store in all three rounds.</p>
+      <h3>Our extra hard rules (from you)</h3>
+      <ul>
+        <li>Cash reaching <b>0 = bankrupt</b>: no more offers, the round counts as lost.</li>
+        <li><b>At least 1 outpost</b> in every round.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Part 1 · Rules → requirements</div>
+  <h2>How our work maps to each requirement</h2>
+  <table>
+    <tr><th>Requirement</th><th>How we meet it</th><th>Evidence</th></tr>
+    <tr><td>Fully autonomous bot, survives disconnects</td><td>Live runner: REST + event stream, reconnects, resumes after a crash, honors 429</td><td>Stream-drop and restart tests passed live</td></tr>
+    <tr><td>Win ≥ 1 outpost every round</td><td>Emergency rule: when few rounds remain and we own nothing, bid up to cash minus a floor</td><td>0 % storeless in every sim suite and live game</td></tr>
+    <tr><td>Never go bankrupt (cash &gt; 0)</td><td>Cash floor; bid caps keep a supply cycle in reserve; contracts never dip below the floor</td><td>0 % bankrupt; the test gate rejects any loss</td></tr>
+    <tr><td>Unknown map</td><td>Everything discovered at runtime; Map Owner generates competition-like maps (9 suites, 90 maps)</td><td>#1 on every map suite in the sim</td></tr>
+    <tr><td>Unknown game length and settings</td><td>Probe the contract-duration cap at tick 0 (cap = 10 % of the length); <code>--playing-ticks</code> if announced</td><td>Tested at 50, 150, 300, 1000 ticks</td></tr>
+    <tr><td>Beat 20+ unknown bots</td><td>7 opponent types + copies of our own bot; 21–30-bot games; patient auction + exact pricing</td><td>Best average placing in a 240-game league; #1 in live 21-bot game</td></tr>
+    <tr><td>Maximize net worth</td><td>Cheap stores, exact demand pricing, cancel before expiry, no overflow, long-game rating play</td><td>+16.6 % vs the previous champion</td></tr>
+    <tr><td>As fast as possible</td><td>Measured: decisions take µs; bid timing tuned to the network round trip</td><td>Slide "Fastest language"</td></tr>
+    <tr><td>A team of agents that keeps improving the bot</td><td>6 Copilot agents + 7 skills; paired test gate; results log</td><td>5 promoted versions in RESULTS.md</td></tr>
+  </table>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">Part 2 · What happened · rules → strategy</div>
+  <h2>Rules that decide the game</h2>
+  <p class="lead">All verified in the server source (<code>SimulationEngine</code>, <code>AuctionService</code>, <code>ContractService</code>, <code>ScoringService</code>, <code>GameService</code>), not just the manual.</p>
+  <table>
+    <tr><th>Rule</th><th>Consequence for strategy</th></tr>
+    <tr><td>Customers are split by rating only among <b>owned</b> stores in a zone</td><td>A zone whose other stores stay unsold is a monopoly. Late, cheap stores can be the best stores.</td></tr>
+    <tr><td>Auction: bid must beat the high bid, the <b>leader can't re-bid</b>, 500 ms cooldown, fixed deadline</td><td>Effectively a sealed first-price auction at the deadline. Don't lead early; fire one final bid at your cap.</td></tr>
+    <tr><td>Contracts are prepaid; first delivery 2 ticks after submitting; overflow is lost</td><td>Order exactly what next ticks will sell. Submit at tick 0, because cheap suppliers fill up.</td></tr>
+    <tr><td>Cancel refund = 80 % of the remaining value</td><td>Cancelling the tick before expiry is cheaper than the last delivery: cost/unit 1.13p vs 1.25p (5-tick contracts).</td></tr>
+    <tr><td>Willing demand falls linearly to 0 at 3 × average supplier price</td><td>With no stock, price at the reservation price: zero demand, so no stockout penalty.</td></tr>
+    <tr><td>Rating: fulfilment + price vs zone average</td><td>Irrelevant in short games. In long games, undercutting compounds into customer share.</td></tr>
+    <tr><td>Standings sort by worst classification first</td><td>Winning at least one store every round is mandatory; then maximize the mean.</td></tr>
+  </table>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">Part 2 · What happened · what we built</div>
+  <h2>The system (Node 22, zero dependencies)</h2>
+  <div class="grid g3" style="margin-top:8px">
+    <div class="card"><h3>Live bot</h3><p><code>src/runner.mjs</code> · REST + SSE client · world model</p><ul><li>Reconnects, resumes after a restart, honors 429</li><li>Probes game length at tick 0</li><li>Bid round trip ≤ 31 ms (p95, local)</li></ul></div>
+    <div class="card"><h3>Strategies (14)</h3><p><code>src/strategies/</code> · pure functions view → actions</p><ul><li>The same code runs live and in the simulator</li><li>Champion <code>ultimate</code>, candidate <code>ultimate-v2</code></li><li>7 opponent types to test against</li></ul></div>
+    <div class="card"><h3>Simulator</h3><p><code>sim/</code> · faithful port of the Java engine</p><ul><li>~25 ms per 50-tick game</li><li>120 21-bot games in 6.6 s (9 processes)</li><li>Live vs sim within 5 % for ultimate</li></ul></div>
+    <div class="card"><h3>Test gates</h3><p><code>compare.mjs</code> · <code>league.mjs</code></p><ul><li>Paired A/B tests over 18 configurations</li><li>Rejects any candidate that ever goes bankrupt or ends without a store</li><li>League: 7 map suites × 4 opponent mixes</li></ul></div>
+    <div class="card"><h3>Map generator</h3><p><code>maps/</code> · calibrated to <code>generation.json</code></p><ul><li>Reproduces Default-map stats (8 players)</li><li>9 suites, 90 validated maps</li><li>ZIP export; uploaded to the live server</li></ul></div>
+    <div class="card"><h3>Live arena</h3><p><code>arena/live-arena.mjs</code></p><ul><li>Up to 30 bots against the real Java server</li><li>Restart and stream-drop tests</li><li>Server log analyzer</li></ul></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">Part 2 · What happened · how we worked</div>
+  <h2>An AI engineering team iterating on the bot</h2>
+  <div class="grid g3" style="margin-top:6px">
+    <div class="card"><h3>Spice Lead</h3>Plans iterations, runs the test gates, promotes the champion, records results in RESULTS.md.</div>
+    <div class="card"><h3>Strategist</h3>Economics from the engine source, literature (auctions, newsvendor, Kelly) and regret studies.</div>
+    <div class="card"><h3>Bot Engineer</h3>Implements strategies, from scaffold template to tests.</div>
+    <div class="card"><h3>Sim Engineer</h3>Keeps the simulator faithful to the Java engine, and fast.</div>
+    <div class="card"><h3>QA</h3>Live games on the real server: latency, reconnects, restarts, uploaded maps.</div>
+    <div class="card"><h3>Map Owner</h3>Generates competition-like maps so we never overfit to the Default map.</div>
+  </div>
+  <h3>The loop</h3>
+  <div class="flow">
+    <div class="step"><b>Hypothesis</b>Strategist spec with expected gain</div><div class="arrow">→</div>
+    <div class="step"><b>Build</b>new strategy file, smoke test</div><div class="arrow">→</div>
+    <div class="step"><b>Sim gate</b>paired A/B, no losses allowed</div><div class="arrow">→</div>
+    <div class="step"><b>Live check</b>QA on the real server</div><div class="arrow">→</div>
+    <div class="step"><b>Promote + log</b>RESULTS.md</div>
+  </div>
+  <p class="small">Lesson: subagents sometimes returned empty reports after long runs, so every agent now writes results to files as it goes and the lead verifies from the files.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">Part 2 · What happened · evolution</div>
+  <h2>Five versions, each proven before promotion</h2>
+  <table>
+    <tr><th>Version</th><th>Key change</th><th>Evidence</th><th>Status</th></tr>
+    <tr><td><code>economist</code> v1</td><td>Exact demand pricing, rolling contracts, cancel before expiry</td><td>+41 % in the first live game, but <span class="bad">100 % storeless</span> in 600-tick games (fixed cash reserve exceeded the balance)</td><td>retired</td></tr>
+    <tr><td><code>economist-v2</code></td><td>Last-moment single bid, emergency rule to always win a store, reserve scaled to balance, robust supply</td><td>Better in all 5 configs (short +102k, t = 4.6); storeless rate 0 %</td><td>retired</td></tr>
+    <tr><td><code>economist-v3</code></td><td>v2 + long-game price undercutting to build rating</td><td>Long games +477k (t = 6.4); identical to v2 in short games</td><td>retired</td></tr>
+    <tr class="hl"><td><code>ultimate</code></td><td>v3 + bankroll floor, patience in a surplus auction, exact late valuation, winner's-curse shading</td><td>PROMOTE: 4 configs better, none worse, +16.6 % mean; #1 in the league</td><td><span class="ok">CHAMPION</span></td></tr>
+    <tr><td><code>ultimate-v2</code></td><td>Infers how long the game is from what rivals pay in the first 6 rounds</td><td>+2.5 % mean, +64k in unknown-length 150-tick games; all ties (t &lt; 2)</td><td><span class="warn">candidate</span></td></tr>
+  </table>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">Part 2 · What happened · insights</div>
+  <h2>Why <code>ultimate</code> wins</h2>
+  <div class="grid g2">
+    <div class="card"><h3>1 · Patience beats aggression in the auction</h3><p>With 20 teams × 2 slots and ~60 stores, late rounds go for almost nothing (the declining-price anomaly). ultimate pays <b>~12k</b> for its two stores vs ~38k for v3 and 60–90k for aggressive bots, and still gets more customers per store.</p></div>
+    <div class="card"><h3>2 · Value stores the way the engine does</h3><p>Customers are shared only among <b>owned</b> stores, so a store in a zone where others stay unsold is a monopoly. ultimate values each store from the stores actually owned or being contested.</p></div>
+    <div class="card"><h3>3 · Never go broke, never end without a store</h3><p>A cash floor plus caps that keep one supply cycle in reserve. An emergency rule takes over when few rounds remain and we own nothing. Result: <b>0 bankruptcies and 0 storeless rounds</b> across all suites.</p></div>
+    <div class="card"><h3>4 · Operations squeeze the margin</h3><p>Next-tick demand is exactly predictable, so we price to clear stock. Price at the reservation price when empty (no stockout penalty). Cancel before expiry. Undercut on price in long games.</p></div>
+  </div>
+  <div class="big-quote" style="font-size:20px">Thinking outside the box: the best store is often not the one everyone fights for. Let rivals overpay early, then buy the zones they leave empty.</div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">Part 2 · What happened · simulator evidence</div>
+  <h2>League: 240 games, 21 bots, 5 map suites, 4 opponent mixes, 50 and 150 ticks</h2>
+  <table>
+    <tr><th>Strategy</th><th>Average placing</th><th>Mean score</th><th>Worst score</th><th>Bankrupt/storeless</th><th>Win %</th></tr>
+    <tr class="hl"><td>ultimate</td><td>4.27</td><td>589,022</td><td>155,275</td><td>0 %</td><td>23 %</td></tr>
+    <tr><td>economist-v3</td><td>7.83</td><td>504,182</td><td>103,797</td><td>0 %</td><td>9 %</td></tr>
+    <tr><td>economist-v2</td><td>8.03</td><td>487,428</td><td>0</td><td>1 %</td><td>7 %</td></tr>
+  </table>
+  <h3>Stress tests (21 bots, 16 seeds): ultimate had the best average placing in every row</h3>
+  <table>
+    <tr><th>Condition</th><th>ultimate placing / score</th><th>Next best</th></tr>
+    <tr><td>Network latency 60–150 ms</td><td>4.25 / 258k</td><td>v2 5.42 / 240k</td></tr>
+    <tr><td>ZONE_PARALLEL auction</td><td>4.10 / 275k</td><td>v3 6.50 / 227k</td></tr>
+    <tr><td>2-second auction rounds</td><td>4.15 / 259k</td><td>v2 5.73 / 239k</td></tr>
+    <tr><td>Scarce supply / single-store zones / 72–90-store maps (50 ticks)</td><td>3.33 · 3.40 · 4.34</td><td>5.40 · 6.40 · 7.27</td></tr>
+    <tr><td>1000 ticks, length known</td><td>4.61 / 4.85M</td><td>raider-pro 7.29 / 3.92M</td></tr>
+  </table>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">Part 2 · What happened · real server</div>
+  <h2>Live games on the real Java server</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>21 bots, 50 ticks, generated map (game 18)</h3>
+      <table>
+        <tr><th>#</th><th>Strategy</th><th>Score</th></tr>
+        <tr class="hl"><td>1</td><td>ultimate</td><td>324,452</td></tr>
+        <tr><td>2</td><td>economist-v2</td><td>307,663</td></tr>
+        <tr class="hl"><td>3</td><td>ultimate</td><td>274,230</td></tr>
+        <tr><td>4</td><td>whale</td><td>241,666</td></tr>
+        <tr><td>5</td><td>economist-v3</td><td>239,828</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Iteration 4 live games (QA)</h3>
+      <table>
+        <tr><th>Map / setup</th><th>ultimate finishes</th></tr>
+        <tr><td>scarce-01 (3 suppliers), 50 ticks</td><td class="ok">#1 (367k) and #2 (283k)</td></tr>
+        <tr><td>comp20-01, 50 ticks, game 19</td><td>#3 and #4</td></tr>
+        <tr><td>comp20-01, 50 ticks, game 20</td><td>#2 and #3</td></tr>
+        <tr><td>150 ticks, <b>length unknown</b></td><td class="warn">#2 and #4 (v3 won by about 200k)</td></tr>
+      </table>
+      <p class="small">economist-v2 won both comp20-01 games from the same seat. Averaged over those games, ultimate still leads (277k vs 265k).</p>
+    </div>
+  </div>
+  <h3>Robustness checks</h3>
+  <p><span class="pill p-ok">PASS</span> stream drop + reconnect <span class="pill p-ok">PASS</span> kill + restart mid-game <span class="pill p-ok">PASS</span> tick-0 contracts before tick 1 <span class="pill p-ok">PASS</span> 0 rate-limit errors with 20 bots <span class="pill p-ok">PASS</span> 0 late bids for ultimate <span class="pill p-ok">PASS</span> clean exit</p>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">Part 2 · What happened · speed</div>
+  <h2>"Fastest language": we measured before rewriting</h2>
+  <div class="grid g3">
+    <div class="card"><div class="num">0.001 ms</div><div class="sub">ultimate's auction decision (p50; p99 0.009 ms)</div></div>
+    <div class="card"><div class="num">0.02 ms</div><div class="sub">tick decision (p50; p99 0.21 ms)</div></div>
+    <div class="card"><div class="num">5–30 ms</div><div class="sub">network round trip per bid (local server)</div></div>
+  </div>
+  <table style="margin-top:16px">
+    <tr><th>Time budget per action</th><th>Size</th><th>Share used by our code</th></tr>
+    <tr><td>Server auction broadcast cadence</td><td>250 ms</td><td>&lt; 0.01 %</td></tr>
+    <tr><td>Tick interval (minimum)</td><td>500 ms</td><td>&lt; 0.1 %</td></tr>
+    <tr><td>Bid cooldown</td><td>500 ms</td><td>&lt; 0.01 %</td></tr>
+  </table>
+  <p class="lead" style="margin-top:14px">Decision: <b>stay on Node 22</b>. A Rust/C++/Go rewrite can't change a single outcome. Shared sim and live code is worth far more. Speed work goes to the network path (bid timing margin) and to simulator throughput (multi-process).</p>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="kicker">Part 2 · Honest view</div>
+  <h2>Known weaknesses and risks</h2>
+  <table>
+    <tr><th>Severity</th><th>Issue</th><th>Evidence</th><th>Mitigation</th></tr>
+    <tr><td><span class="pill p-high">HIGH*</span></td><td>Game length unknown during the auction, so we underpay in long games</td><td>Live 150-tick game: ultimate #2/#4, v3 won by about 200k; spend 21k vs 33k</td><td>Ask the mentors for <code>playingTicks</code> → <code>--playing-ticks N</code>; otherwise <code>ultimate-v2</code></td></tr>
+    <tr><td><span class="pill p-med">MED</span></td><td>ultimate-v2 is slightly worse on edge-case and single-store-zone maps</td><td>edge −7.4k (t = −1.3)</td><td>Fix, then re-gate with 96 seeds</td></tr>
+    <tr><td><span class="pill p-med">MED</span></td><td>Supplier contention in crowded fields</td><td>10–12 % of deliveries never arrive; 5–16 sold-out ticks</td><td>Pay a small premium after a missed activation</td></tr>
+    <tr><td><span class="pill p-med">MED</span></td><td>The real field is unknown (20+ human-written bots)</td><td>Our 7 opponent types are proxies</td><td>Robust choices: no losses anywhere, best average across all mixes</td></tr>
+    <tr><td><span class="pill p-low">LOW</span></td><td>Production network latency is unknown</td><td>Local p95 31 ms; the sim still wins at 60–150 ms</td><td>Measure RTT in the lobby; widen the bid timing margin if needed</td></tr>
+    <tr><td><span class="pill p-low">LOW</span></td><td><code>--stay</code> (one process across 3 rounds) is untested</td><td>The arena uses fresh processes per game</td><td>Test it, or restart the bot between rounds (simplest)</td></tr>
+  </table>
+  <p class="small">* HIGH only if rounds are long and the length isn't announced; for 50-tick rounds it doesn't matter.</p>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="kicker">Part 3 · What should we do</div>
+  <h2>Before Sunday</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Must do</h3>
+      <ol>
+        <li><b>Freeze the champion</b> <code>ultimate</code>. Only rule changes from the mentors trigger new work.</li>
+        <li><b>Ask the mentors</b> the questions in this deck, especially game length and auction mode.</li>
+        <li><b>Dress rehearsal:</b> 3 consecutive live rounds with the exact Sunday command (fresh lobby each time).</li>
+        <li><b>Run on an idle laptop</b> on power and a wired/stable network; re-measure tick p95 (92 ms under load).</li>
+        <li><b>Tag a release</b> in git (<code>v-sunday</code>) so we can roll back in seconds.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Should do (if time allows)</h3>
+      <ol start="6">
+        <li>Fix ultimate-v2's edge-map regression; re-gate with 96 seeds on the long-game setups.</li>
+        <li>Adaptive supplier premium after a missed activation (crowded fields).</li>
+        <li>Once the competition configuration is known: generate a matching suite and re-run the league.</li>
+        <li>Prepare the pitch (top 7 → 30 % of the final score): story, live data, why we're robust.</li>
+      </ol>
+      <h3>Don't</h3>
+      <ul><li>Change strategy code between rounds without a sim test passing.</li><li>Hand-trade during a round. The bot must be autonomous.</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="kicker">Part 3 · What should we do</div>
+  <h2>Competition-day runbook</h2>
+  <pre>cd spice-agent
+# per round (LOBBY open; organizers give URL + key):
+node src/runner.mjs --server https://&lt;PROD_URL&gt; --api-key &lt;OUR_KEY&gt; --strategy champion \
+     [--playing-ticks &lt;N&gt;]            # only if announced
+# long game (≥ 150 ticks) with UNKNOWN length:
+node src/runner.mjs --server https://&lt;PROD_URL&gt; --api-key &lt;OUR_KEY&gt; --strategy ultimate-v2</pre>
+  <div class="grid g3">
+    <div class="card"><h3>Before the round</h3><ul><li>Start the bot in LOBBY; check "stream connected" in the log</li><li>Note the RTT on the first requests</li><li>Laptop on power; sleep disabled</li></ul></div>
+    <div class="card"><h3>During the round</h3><ul><li>Hands off; watch the log for WARN/ERROR</li><li>If the process dies: restart the same command (resume is tested)</li><li>Check we won ≥ 1 store when the auction ends</li></ul></div>
+    <div class="card"><h3>Between rounds</h3><ul><li>Save the bot log and leaderboard</li><li>Change only parameters backed by sim evidence</li><li>Restart the bot for the next lobby</li></ul></div>
+  </div>
+  <h3>Decision matrix</h3>
+  <table>
+    <tr><th>Organizers announce…</th><th>We run…</th></tr>
+    <tr><td>Round length known (any)</td><td><code>--strategy champion --playing-ticks N</code></td></tr>
+    <tr><td>Short rounds (≤ 60 ticks), length unknown</td><td><code>--strategy champion</code></td></tr>
+    <tr><td>Long rounds (≥ 150 ticks), length unknown</td><td><code>--strategy ultimate-v2</code></td></tr>
+    <tr><td>ZONE_PARALLEL auction / short auction rounds</td><td>champion; tested and best in both</td></tr>
+    <tr><td>High latency (RTT &gt; 100 ms)</td><td>champion + widen the bid timing margin (e.g. <code>--param snipeBaseMs=300</code>)</td></tr>
+  </table>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="kicker">Part 4 · Questions for the mentors · 1/3</div>
+  <h2>Game configuration (highest impact)</h2>
+  <div class="q"><b>1. How many playing ticks per round, and at what tick interval? The same for all 3 rounds?</b><div class="why">Our auction valuation depends on game length. If we know it, we pass it to the bot; if not, we pick between two strategies.</div></div>
+  <div class="q"><b>2. Auction mode (SEQUENTIAL or ZONE_PARALLEL), round duration, max stores per team, starting balance?</b><div class="why">Bid timing and cash reserve depend on these. They're readable via <code>auctionSettings</code>, but only once the game is published.</div></div>
+  <div class="q"><b>3. Will demand and rating settings stay at server defaults?</b> (demand per customer 1.5 vs 1.66 in generation.json, elasticity K = 3, cancel penalty 20 %, max contract = 10 % of the game)<div class="why">These set the profit-maximizing price and the contract cost per unit.</div></div>
+  <div class="q"><b>4. Which visibility flags will be on?</b> (public store prices, queued demand per supplier, supplier associations, store revenue)<div class="why">Each one is extra information our bot could use to price against rivals or avoid crowded suppliers.</div></div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="kicker">Part 4 · Questions for the mentors · 2/3</div>
+  <h2>Map and field</h2>
+  <div class="q"><b>5. Is the competition map generated with the bundled <code>generation.json</code>, scaled to the number of players (3 stores per player)?</b><div class="why">Our map generator is calibrated to it. If the supplier count also scales (7 vs more), supply contention changes a lot.</div></div>
+  <div class="q"><b>6. Same map for all 3 rounds, or a new map each round?</b><div class="why">If it's the same, we can retune between rounds using round-1 data.</div></div>
+  <div class="q"><b>7. How many teams exactly, and will every team be in all 3 rounds?</b><div class="why">Fewer teams than store slots means late stores are almost free, and our patience logic depends on that count.</div></div>
+  <div class="q"><b>8. Can a zone have only one store (a monopoly), or very crowded zones?</b><div class="why">We tested both. Knowing helps us choose between the champion and the candidate.</div></div>
+  <h2 style="margin-top:18px">Infrastructure</h2>
+  <div class="q"><b>9. Where is the production server hosted, and roughly what latency should we expect? Is there a warm-up game on production Sunday morning?</b><div class="why">Last-moment bids need a timing margin larger than the round trip. A warm-up lets us measure it.</div></div>
+  <div class="q"><b>10. Must the bot run on our laptop, or may we run it on a cloud VM near the server?</b><div class="why">A VM removes Wi-Fi and laptop-sleep risk and lowers latency.</div></div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <div class="kicker">Part 4 · Questions for the mentors · 3/3</div>
+  <h2>Rules, fair play and the pitch</h2>
+  <div class="q"><b>11. At tick 0 our bot sends one deliberately invalid contract request to learn the max contract duration (rejected, nothing charged). Is that acceptable?</b><div class="why">The duration cap reveals the game length. If it's not allowed, we remove the probe and rely on announced settings.</div></div>
+  <div class="q"><b>12. What exactly leads to a DSQ? Do rejected requests (bid too low, round expired) count against us?</b><div class="why">With 20 bots bidding at the deadline, some rejections are unavoidable.</div></div>
+  <div class="q"><b>13. Can you confirm the standings: worst classification first (DNQ ranks below all store owners), then total score?</b><div class="why">This is why our bot's top priority is winning at least one store every round.</div></div>
+  <div class="q"><b>14. How long between rounds, and how much notice before each lobby opens and each auction starts? Same API key all day?</b><div class="why">This decides whether we can change parameters between rounds and how we schedule restarts.</div></div>
+  <div class="q"><b>15. If our bot disconnects mid-round, is there any penalty, or do we just reconnect?</b><div class="why">Our bot resumes cleanly after a restart. We want to know whether a manual restart is allowed.</div></div>
+  <div class="q"><b>16. Pitch: rubric weights, slides allowed, can we show simulator and live data?</b><div class="why">Pitch is 30 % of the final score for the top 7.</div></div>
+</section>
+
+<!-- 17 -->
+<section class="slide">
+  <div class="kicker">Part 5 · The pitch story</div>
+  <h2>What we'd tell the jury</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Strategy and reasoning</h3><ul><li>Read the server source and turned rules into economics.</li><li>Key insight: customers split among owned stores, so patience in a surplus auction wins.</li><li>Bankroll floor and storeless rule: a bot that never loses a round.</li></ul></div>
+    <div class="card"><h3>Technical depth</h3><ul><li>Faithful simulator; same strategy code live and in the sim.</li><li>Paired A/B gate, 18 configurations, 9 map suites, 7 opponent types.</li><li>A 6-agent AI team with skills and promotion rules.</li></ul></div>
+    <div class="card"><h3>Results and interpretation</h3><ul><li>Each version's gain with t-statistics, including what didn't work (v1 storeless bug, ultimate-v2 ties).</li><li>Live vs sim within 5 %.</li></ul></div>
+    <div class="card"><h3>Q&amp;A prep</h3><ul><li>Why Node, not C++? We measured: decisions take µs, the network takes ms.</li><li>What if the field is all clever bots? We tested a field of copies of our own champion.</li><li>Why not bid more? DNQ and bankruptcy math.</li></ul></div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide title-slide">
+  <div class="kicker">Summary</div>
+  <h1>Next steps</h1>
+  <ol style="font-size:24px;max-width:1100px">
+    <li>Ask the mentors the 16 questions, especially game length, auction mode and the length-probe request.</li>
+    <li>Dress rehearsal: 3 live rounds with the Sunday command on an idle laptop.</li>
+    <li>Freeze <code>ultimate</code>; keep <code>ultimate-v2</code> ready for long rounds of unknown length.</li>
+    <li>Prepare the pitch from this deck and <code>spice-agent/RESULTS.md</code>.</li>
+  </ol>
+  <p class="small" style="margin-top:30px">Sources: spice-agent/RESULTS.md · .github/skills/spice-economics/references/{formulas,research}.md · live arena JSON outputs · repo github.com/anacicoare/SpiceRush (private)</p>
+</section>
+
+</main>
+<div class="footer">
+  <span>The Spice Rush · team briefing</span>
+  <span><button id="prev" aria-label="Previous slide">←</button> <span id="counter"></span> <button id="next" aria-label="Next slide">→</button></span>
+</div>
+<script>
+  (() => {
+    const slides = [...document.querySelectorAll('.slide')];
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    let i = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+    const show = (n) => {
+      i = Math.min(slides.length - 1, Math.max(0, n));
+      slides.forEach((s, k) => s.classList.toggle('active', k === i));
+      counter.textContent = `${i + 1} / ${slides.length}`;
+      progress.style.width = `${((i + 1) / slides.length) * 100}%`;
+      history.replaceState(null, '', `#${i + 1}`);
+    };
+    document.addEventListener('keydown', (e) => {
+      if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+      else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+      else if (e.key === 'Home') show(0);
+      else if (e.key === 'End') show(slides.length - 1);
+      else if (e.key === 'p' || e.key === 'P') window.print();
+    });
+    document.getElementById('prev').onclick = () => show(i - 1);
+    document.getElementById('next').onclick = () => show(i + 1);
+    let x0 = null;
+    document.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    show(i);
+  })();
+</script>
+</body>
+</html>

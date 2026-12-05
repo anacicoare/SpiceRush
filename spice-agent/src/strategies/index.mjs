@@ -13,8 +13,18 @@ import RaiderPro from './raider-pro.mjs';
 import EconomistV3 from './economist-v3.mjs';
 import Ultimate from './ultimate.mjs';
 import UltimateV2 from './ultimate-v2.mjs';
+import EconomistV4 from './economist-v4.mjs';
+import EconomistV5 from './economist-v5.mjs';
+import Saboteur from './saboteur.mjs';
+import EconomistV6 from './economist-v6.mjs';
+import EconomistV7 from './economist-v7.mjs';
 
 export const STRATEGIES = {
+  'economist-v7': EconomistV7,
+  'economist-v6': EconomistV6,
+  'saboteur': Saboteur,
+  'economist-v5': EconomistV5,
+  'economist-v4': EconomistV4,
   'ultimate-v2': UltimateV2,
   'ultimate': Ultimate,
   'economist-v3': EconomistV3,
@@ -31,7 +41,7 @@ export const STRATEGIES = {
   economist: Economist,
 };
 
-export const CHAMPION = 'ultimate';
+export const CHAMPION = 'economist-v4';
 
 export function createStrategy(name, params = {}) {
   const key = name === 'champion' ? CHAMPION : name;

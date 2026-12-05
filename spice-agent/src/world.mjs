@@ -82,6 +82,16 @@ export class World {
       const myPrice = s.pricing?.find?.((p) => p.productCategory === 'PRODUCE')?.price;
       if (s.owner === this.me.name && myPrice != null && !this.prices.has(s.id)) this.prices.set(s.id, myPrice);
     }
+    // Server ≥ 2026-12-04: zones[].storeIds gives the full zone↔store map before the auction
+    // (older servers only reveal it through auction zoneNames and zone-stats).
+    for (const z of gs.zones ?? []) {
+      if (!Array.isArray(z.storeIds)) continue;
+      const zone = this.zones.get(z.id);
+      for (const sid of z.storeIds) {
+        zone.storeIds.add(sid);
+        this.ensureStore(sid).zoneIds.add(z.id);
+      }
+    }
   }
 
   ensureStore(id, name) {

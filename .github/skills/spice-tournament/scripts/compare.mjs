@@ -44,6 +44,12 @@ const CONFIGS = {
   monolong:   { ticks: 150, bots: 21, map: ['suite:mono', 'gen:20', 'random'], knownTicks: false, opponents: 'field', desc: '150 ticks, 21 bots, lone/crowded-zone maps, ticks unknown' },
   big:        { ticks: 50,  bots: 30, map: ['suite:big', 'gen:27', 'random'], knownTicks: false, opponents: 'field', desc: '50 ticks, 30 bots, 72–90 store maps (long auction)' },
   mirrorlong: { ticks: 150, bots: 21, map: ['suite:comp20', 'gen:20', 'random'], knownTicks: false, presets: ['mirror'], desc: '150 ticks, 21 bots, field of champion copies, ticks unknown' },
+  // Announced competition shape (2026-12-05): 40 stores, ~500 ticks, 20+ teams.
+  s40a:     { ticks: 500, bots: 21, map: ['suite:s40a'], knownTicks: true,  opponents: 'field', desc: '500 ticks known, 21 bots, 40 stores, pop 6,700' },
+  s40b:     { ticks: 500, bots: 21, map: ['suite:s40b'], knownTicks: true,  opponents: 'field', desc: '500 ticks known, 21 bots, 40 stores, pop 4,355' },
+  s40smart: { ticks: 500, bots: 21, map: ['suite:s40a'], knownTicks: true,  presets: ['smart', 'mirror'], desc: '500 ticks known, 21 bots, 40 stores, competent/mirror fields' },
+  s40crowd: { ticks: 500, bots: 25, map: ['suite:s40b'], knownTicks: true,  opponents: 'field', desc: '500 ticks known, 25 bots for 40 stores (slots < demand)' },
+  s40u:     { ticks: 480, bots: 21, map: ['suite:s40a'], knownTicks: false, opponents: 'field', desc: '480 ticks NOT passed to bots, 21 bots, 40 stores' },
 };
 const DEFAULT_CONFIGS = 'short,long,crowded,random,gen20,gen24,edge';
 

@@ -331,3 +331,70 @@ All TIE → **REJECT** under the promotion rules. Grand league (336 games, 7 sui
 Decision: **champion stays `ultimate`**. `ultimate-v2` is the leading candidate (+2.5 % mean score, better on comp20/24 and in mirror fields, slightly worse on edge/mono). Switch to it with `--strategy ultimate-v2` if the organizers confirm a long game (≥ 150 ticks) with unknown length. Next: find the edge/mono regression (likely the length multiplier inflating caps on small-surplus maps), then re-gate with 96 seeds.
 
 Live (QA, iteration 4): ultimate took #1 and #2 on uploaded map 11 (scarce-01); #3/#4 and #2/#3 on map 2 (comp20-01; econ-v2 won both from the same seat); #2/#4 in the 150-tick unknown-length game (econ-v3 won, confirming the open item ultimate-v2 targets). 0 bankruptcies or DNQs for ultimate, 0 ROUND_EXPIRED, bid RTT p95 ≤ 31 ms.
+
+## 2026-12-05 — announced setting: 40 stores, ~500 ticks, 20+ teams (lead)
+
+**New info (user):** competition map has 40 stores and ~500 playing ticks. Discord channel could not be read (login wall).
+
+**Verified bid rules (server source):** a bid is NOT charged when placed. The balance is only checked against the amount; the winner pays at round close and losers pay nothing. The leader cannot re-bid on that store (`ALREADY_LEADING`). The 500 ms cooldown is per team across all rounds. Deadlines are fixed, so a last-moment bid at the cap cannot be answered by rivals who see it ≥ 250 ms later (broadcast cadence) plus their RTT and cooldown. This "blocking" window is what our final-shot bid already exploits.
+
+**Map suites:** `s40a` (20-player population 6,700, 40 stores, 12 zones) and `s40b` (population 4,355). Gate configs `s40a`, `s40b`, `s40smart`, `s40crowd` (25 bots), `s40u` (480 ticks NOT passed to bots).
+
+**economist-v3 vs ultimate, paired, 16 seeds:**
+
+| config | Δ (v3 − ultimate) ±SE | t |
+|---|---|---|
+| s40a | +237,020 ±80,347 | 2.95 |
+| s40b | +144,448 ±81,236 | 1.78 |
+| s40smart | +288,149 ±129,256 | 2.23 |
+| s40crowd | +29,661 ±40,171 | 0.74 |
+| s40u | +446,602 ±189,835 | 2.35 |
+
+→ PROMOTE: **CHAMPION = economist-v3** for this setting. Ultimate's patience assumes surplus stores; with 40 stores and ≈ 20 teams × 2 slots there is no surplus. Ultimate tweaks (scarceMode off, smaller floor, supplyBuffer 1.05, snipe timing ±) did not close the gap.
+
+**Runner:** `--playing-ticks N` is now cross-checked against the server's contract-duration limit (T ∈ [limit/0.1, (limit+1)/0.1 − 1]). A contradicting hint is clamped and logged.
+
+**Live API simulation** (real server, uploaded map s40a-01 = map 12, 21 bots, 500 ticks × 500 ms, 299 s):
+
+| rank | strategy | score |
+|---|---|---|
+| **1** | **economist-v3** | **4,001,676** |
+| 2 | ultimate-v2 | 2,891,116 |
+| **3** | **economist-v3** | **2,688,493** |
+| 4 | raider-pro | 2,481,698 |
+| 5 | ultimate | 2,262,056 |
+
+economist-v3: 0 overflow, tick p95 25–32 ms. Probe read limit 50 → T window 500–509. 98.6 % of ordered units were delivered field-wide.
+
+## 2026-12-05 — organizer Discord answers + API update + economist-v4 (lead)
+
+**Organizer answers (Discord):** SEQUENTIAL auction; ~10 s per round; ticks 2 s; exactly 40 stores, max 2 per team; ~500 ticks per round ("do not rely on it", may differ between rounds); 3 different maps (one per round); other teams' prices are NOT visible (only ratings); supplier capacity/population ratio differs per map; keep ticks, API key and base URL configurable.
+
+**Organizer code update (github.com/lmarsanu/SpiceRush, commit 82f6e7e + docs 1144c9b):** `GET /game/state` zones now include `storeIds`. Synced GameController.java, GAME_MANUAL.md, README.md; our copy is identical to upstream. The bot (`world.applyGameState`) and the simulator (`sim/server.mjs`) both use `storeIds`, so the full zone↔store map is known in the LOBBY, before any auction round.
+
+**economist-v3 bankruptcy (found after the API update):** in 6–9 % of s40b/s40smart games, v3 won two stores for ≈ 82k and then spent the remaining cash on contracts down to exactly 0 (bankrupt at tick 2–4).
+
+**economist-v4 = v3 + contract cash floor** (max(500, 1 % of start) = the live runner's min-cash guard; bid floor has no measured effect and is off). Paired vs v3, 32 seeds:
+
+| config | Δ (v4 − v3) ±SE | t | bankrupt v4 / v3 |
+|---|---|---|---|
+| s40a | −47,324 ±37,715 | −1.25 | 0 % / 0 % |
+| s40b | +219,070 ±182,202 | 1.20 | 0 % / 6 % |
+| s40smart | +355,591 ±197,940 | 1.80 | 0 % / 9 % |
+| s40crowd | +9,003 ±12,811 | 0.70 | 0 % / 0 % |
+| s40u | +11,764 ±26,612 | 0.44 | 0 % / 0 % |
+
+All TIE on score (mean +6.2 %), but v3 violates the hard no-bankruptcy rule. **CHAMPION = economist-v4.** Floor sweep: 3 % floor −153k on s40a (t −2.3, WORSE); 50/200/500–1,000 all TIE.
+
+**Live check (real server with organizer storeIds change, 40-store map s40a-01, 21 bots, competition timings: 2 s ticks, 10 s auction rounds, 150 ticks NOT passed to bots, 709 s):**
+
+| rank | strategy | score |
+|---|---|---|
+| **1** | **economist-v4** | **1,294,214** |
+| 2 | economist-v2 | 869,755 |
+| 3 | ultimate | 674,191 |
+| 4 | whale | 653,098 |
+| 5 | economist-v3 | 639,454 |
+| 6 | economist-v4 | 619,227 |
+
+0 bankrupt / 0 DNQ in the whole field; v4 tick p95 ≈ 17 ms, 0 overflow; duration probe read limit 15 → T window 150–159 (correct). v4 places its single final bid ≈ 9.76 s into the 10 s round (snipe).

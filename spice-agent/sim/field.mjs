@@ -19,6 +19,9 @@ export const FIELD_PRESETS = Object.freeze({
   mirror: [[1, ['ultimate']]],
   aggressive: [[0.6, ['whale', 'early-jumper', 'hoarder']], [0.4, FIELD_POOL]],
   weak: [[0.6, ['baseline', 'sloppy', 'sniper']], [0.4, FIELD_POOL]],
+  // Stress: rivals that ALSO value stores by exact zone share and bid near all-in on the top ones.
+  targeters: [[0.3, ['economist-v5', 'saboteur']], [0.7, FIELD_POOL]],
+  mirror5: [[1, ['economist-v5']]],
 });
 
 export const isFieldPreset = (name) => Object.hasOwn(FIELD_PRESETS, name);

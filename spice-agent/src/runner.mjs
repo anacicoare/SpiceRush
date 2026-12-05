@@ -471,11 +471,20 @@ async function probeMaxDuration() {
     if (m) {
       const maxDur = Number(m[1]);
       world.config.maxContractDuration = maxDur;
-      if (!world.config.playingTicks) {
-        world.config.playingTicks = Math.max(maxDur, Math.round(maxDur / world.config.maxContractDurationFraction));
+      const frac = world.config.maxContractDurationFraction;
+      // floor(T·frac) = maxDur ⇒ T ∈ [maxDur/frac, (maxDur+1)/frac). A --playing-ticks hint ("~500") outside that
+      // window is wrong; the server limit is authoritative, so clamp the hint into the window.
+      const lo = Math.max(maxDur, Math.round(maxDur / frac));
+      const hi = Math.max(lo, Math.ceil((maxDur + 1) / frac) - 1);
+      const given = world.config.playingTicks;
+      if (!given) {
+        world.config.playingTicks = lo;
         world.config.playingTicksEstimated = true;
+      } else if (given < lo || given > hi) {
+        world.config.playingTicks = Math.min(hi, Math.max(lo, given));
+        log('warn', `--playing-ticks ${given} contradicts server duration limit ${maxDur} (T in [${lo}, ${hi}]); using ${world.config.playingTicks}`);
       }
-      log('info', `max contract duration=${maxDur} playingTicks≈${world.config.playingTicks}`);
+      log('info', `max contract duration=${maxDur} playingTicks≈${world.config.playingTicks} (window ${lo}-${hi})`);
     } else {
       log('warn', `duration probe: ${e.message}`);
     }

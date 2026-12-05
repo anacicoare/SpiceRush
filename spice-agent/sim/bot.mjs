@@ -71,6 +71,8 @@ export class SimBot {
     w.applyGameState(gs);
     w.applySuppliers(server.suppliers());
     for (const s of gs.stores) w.applyStoreDetail(server.storeDetail(s.id));
+    // Live: SnapshotService sends a `tick` event (tick 0, phase, leaderboard of ALL participants) on stream connect.
+    w.onTick(server.tickEvent(server.engine.leaderboard()), 0);
   }
 
   // ---------------------------------------------------------------- view

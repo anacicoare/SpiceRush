@@ -1,0 +1,405 @@
+{
+  "name": "s40b-07",
+  "zones": [
+    {
+      "id": 1,
+      "name": "Frankincense Refuge",
+      "population": 370,
+      "storeIds": [
+        2,
+        23,
+        27,
+        19
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Turmeric Cistern",
+      "population": 430,
+      "storeIds": [
+        6,
+        28,
+        17,
+        13
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Dromedary Basin",
+      "population": 230,
+      "storeIds": [
+        4,
+        8,
+        22,
+        14
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Kestrel Plateau",
+      "population": 405,
+      "storeIds": [
+        3,
+        8,
+        11,
+        9
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Black Rock Plateau",
+      "population": 250,
+      "storeIds": [
+        1,
+        24,
+        15,
+        29
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Moonridge Reach",
+      "population": 450,
+      "storeIds": [
+        6,
+        16,
+        30,
+        40
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Sumac Cistern",
+      "population": 360,
+      "storeIds": [
+        5,
+        34,
+        12,
+        26
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Garnet Hollow",
+      "population": 410,
+      "storeIds": [
+        4,
+        7,
+        32,
+        38
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Solstice Ridge",
+      "population": 270,
+      "storeIds": [
+        2,
+        7,
+        20,
+        21
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Ashfall Pass",
+      "population": 460,
+      "storeIds": [
+        5,
+        36,
+        31,
+        33
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Pepper Ridge",
+      "population": 400,
+      "storeIds": [
+        1,
+        35,
+        18,
+        37
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Sandbloom Hollow",
+      "population": 320,
+      "storeIds": [
+        3,
+        39,
+        10,
+        25
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "id": 1,
+      "name": "Duneheart Spice Stall",
+      "shelfCapacity": 410
+    },
+    {
+      "id": 2,
+      "name": "Date Palm Waystation",
+      "shelfCapacity": 400
+    },
+    {
+      "id": 3,
+      "name": "Addax Exchange",
+      "shelfCapacity": 420
+    },
+    {
+      "id": 4,
+      "name": "Jackal Caravan Market",
+      "shelfCapacity": 440
+    },
+    {
+      "id": 5,
+      "name": "Agate Caravan Market",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 6,
+      "name": "Yucca Bazaar",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 7,
+      "name": "Cinnamon Supply Counter",
+      "shelfCapacity": 440
+    },
+    {
+      "id": 8,
+      "name": "Sandgrouse Trade Depot",
+      "shelfCapacity": 420
+    },
+    {
+      "id": 9,
+      "name": "Kestrel Outfitter",
+      "shelfCapacity": 420
+    },
+    {
+      "id": 10,
+      "name": "Starlight Trading Post",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 11,
+      "name": "Moonridge Market Hall",
+      "shelfCapacity": 420
+    },
+    {
+      "id": 12,
+      "name": "Horizon Provision House",
+      "shelfCapacity": 400
+    },
+    {
+      "id": 13,
+      "name": "Gypsum Dry Goods",
+      "shelfCapacity": 430
+    },
+    {
+      "id": 14,
+      "name": "Oasis Trading Post",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 15,
+      "name": "Ochre Trade Depot",
+      "shelfCapacity": 270
+    },
+    {
+      "id": 16,
+      "name": "Jerboa Supply Counter",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 17,
+      "name": "Mesa Outfitter",
+      "shelfCapacity": 430
+    },
+    {
+      "id": 18,
+      "name": "Henna Provision House",
+      "shelfCapacity": 410
+    },
+    {
+      "id": 19,
+      "name": "Sandfire Provision House",
+      "shelfCapacity": 400
+    },
+    {
+      "id": 20,
+      "name": "Hoopoe Supply Counter",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 21,
+      "name": "Suncrest Dry Goods",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 22,
+      "name": "Coriander Night Market",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 23,
+      "name": "Hoopoe Salt Shop",
+      "shelfCapacity": 400
+    },
+    {
+      "id": 24,
+      "name": "Camel Bazaar",
+      "shelfCapacity": 270
+    },
+    {
+      "id": 25,
+      "name": "Viper Outfitter",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 26,
+      "name": "Turmeric Night Market",
+      "shelfCapacity": 400
+    },
+    {
+      "id": 27,
+      "name": "Mesquite Salt Shop",
+      "shelfCapacity": 400
+    },
+    {
+      "id": 28,
+      "name": "Horizon Dry Goods",
+      "shelfCapacity": 430
+    },
+    {
+      "id": 29,
+      "name": "Fennec Spice Vault",
+      "shelfCapacity": 270
+    },
+    {
+      "id": 30,
+      "name": "Sandbloom Outfitter",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 31,
+      "name": "Sandrift Spice Stall",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 32,
+      "name": "Wadi Dry Goods",
+      "shelfCapacity": 440
+    },
+    {
+      "id": 33,
+      "name": "Duneheart Salt Shop",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 34,
+      "name": "Sunwake Spice Stall",
+      "shelfCapacity": 400
+    },
+    {
+      "id": 35,
+      "name": "Onyx Spice Vault",
+      "shelfCapacity": 410
+    },
+    {
+      "id": 36,
+      "name": "Ochre Spice Vault",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 37,
+      "name": "Falcon Supply Counter",
+      "shelfCapacity": 410
+    },
+    {
+      "id": 38,
+      "name": "Cactus Provision House",
+      "shelfCapacity": 440
+    },
+    {
+      "id": 39,
+      "name": "Clove Exchange",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 40,
+      "name": "Ember Night Market",
+      "shelfCapacity": 470
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Caraway Spice Company",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 25,
+      "capacity": 1344
+    },
+    {
+      "id": 2,
+      "name": "Cardamom Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 19,
+      "capacity": 983
+    },
+    {
+      "id": 3,
+      "name": "Wadi Freight",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 23,
+      "capacity": 1246
+    },
+    {
+      "id": 4,
+      "name": "Aloe Spice Company",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 1153
+    },
+    {
+      "id": 5,
+      "name": "Arroyo Carriers",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 19,
+      "capacity": 1022
+    },
+    {
+      "id": 6,
+      "name": "Mesa Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 19,
+      "capacity": 1004
+    },
+    {
+      "id": 7,
+      "name": "Starlight Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 27,
+      "capacity": 1417
+    }
+  ],
+  "meta": {
+    "generator": "spice-agent/maps/generate.mjs",
+    "players": 13,
+    "seed": 7,
+    "overrides": {
+      "storesPerPlayer": 3.077
+    }
+  }
+}
