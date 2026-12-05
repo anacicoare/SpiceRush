@@ -1,0 +1,803 @@
+{
+  "name": "mono",
+  "players": 20,
+  "count": 10,
+  "seedStart": 1,
+  "preset": "mono",
+  "set": {},
+  "generatedAt": "2026-12-05T00:10:49.958Z",
+  "summary": {
+    "stores": {
+      "mean": 60,
+      "min": 60,
+      "max": 60
+    },
+    "zones": {
+      "mean": 22.5,
+      "min": 21,
+      "max": 24
+    },
+    "suppliers": {
+      "mean": 7,
+      "min": 7,
+      "max": 7
+    },
+    "multiZoneStores": {
+      "mean": 24.6,
+      "min": 22,
+      "max": 28
+    },
+    "threeZoneStores": {
+      "mean": 3.7,
+      "min": 2,
+      "max": 5
+    },
+    "monopolyZones": {
+      "mean": 2.9,
+      "min": 2,
+      "max": 4
+    },
+    "duopolyZones": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+    },
+    "crowdedZones": {
+      "mean": 2.9,
+      "min": 2,
+      "max": 4
+    },
+    "maxZoneSize": {
+      "mean": 7.6,
+      "min": 6,
+      "max": 8
+    },
+    "population": {
+      "mean": 6700,
+      "min": 6700,
+      "max": 6700
+    },
+    "zonePopMin": {
+      "mean": 131,
+      "min": 110,
+      "max": 180
+    },
+    "zonePopMax": {
+      "mean": 467,
+      "min": 380,
+      "max": 580
+    },
+    "shelfMean": {
+      "mean": 331.2,
+      "min": 303.33,
+      "max": 379.17
+    },
+    "priceMean": {
+      "mean": 22.04,
+      "min": 21.86,
+      "max": 22.29
+    },
+    "priceMin": {
+      "mean": 19,
+      "min": 18,
+      "max": 20
+    },
+    "priceMax": {
+      "mean": 25.2,
+      "min": 24,
+      "max": 27
+    },
+    "capacityPerPop": {
+      "mean": 1.88,
+      "min": 1.876,
+      "max": 1.876
+    },
+    "supplyRatio": {
+      "mean": 2.5,
+      "min": 2.501,
+      "max": 2.501
+    }
+  },
+  "maps": [
+    {
+      "file": "map-01.json",
+      "seed": 1,
+      "players": 20,
+      "profile": "mono2-crowd2-z2_33-z3_3-pe0.67",
+      "overrides": {
+        "allowZoneMonopoly": true,
+        "monopolyZones": 2,
+        "crowdedZones": 2,
+        "crowdedZoneSize": [
+          6,
+          8
+        ],
+        "popStoreExponent": 0.67,
+        "zonesPerStoreDistribution": {
+          "1": 64,
+          "2": 33,
+          "3": 3
+        }
+      },
+      "stats": {
+        "stores": 60,
+        "zones": 21,
+        "suppliers": 7,
+        "multiZoneStores": 22,
+        "threeZoneStores": 2,
+        "monopolyZones": 2,
+        "duopolyZones": 0,
+        "crowdedZones": 2,
+        "storesPerZone": {
+          "n": 21,
+          "mean": 4,
+          "min": 1,
+          "max": 8,
+          "sum": 84
+        },
+        "population": {
+          "n": 21,
+          "mean": 319.05,
+          "min": 120,
+          "max": 470,
+          "sum": 6700
+        },
+        "shelf": {
+          "n": 60,
+          "mean": 379.17,
+          "min": 120,
+          "max": 510,
+          "sum": 22750
+        },
+        "price": {
+          "n": 7,
+          "mean": 22,
+          "min": 19,
+          "max": 26,
+          "sum": 154
+        },
+        "capacity": {
+          "n": 7,
+          "mean": 1795.43,
+          "min": 1514,
+          "max": 2120,
+          "sum": 12568
+        },
+        "capacityPerPop": 1.876,
+        "shelfPerPop": 3.396,
+        "supplyRatio": 2.501,
+        "reservationPrice": 66
+      }
+    },
+    {
+      "file": "map-02.json",
+      "seed": 2,
+      "players": 20,
+      "profile": "mono3-crowd2-z2_40-z3_6-pe0.41",
+      "overrides": {
+        "allowZoneMonopoly": true,
+        "monopolyZones": 3,
+        "crowdedZones": 2,
+        "crowdedZoneSize": [
+          6,
+          8
+        ],
+        "popStoreExponent": 0.41,
+        "zonesPerStoreDistribution": {
+          "1": 54,
+          "2": 40,
+          "3": 6
+        }
+      },
+      "stats": {
+        "stores": 60,
+        "zones": 24,
+        "suppliers": 7,
+        "multiZoneStores": 28,
+        "threeZoneStores": 4,
+        "monopolyZones": 3,
+        "duopolyZones": 0,
+        "crowdedZones": 2,
+        "storesPerZone": {
+          "n": 24,
+          "mean": 3.83,
+          "min": 1,
+          "max": 7,
+          "sum": 92
+        },
+        "population": {
+          "n": 24,
+          "mean": 279.17,
+          "min": 110,
+          "max": 400,
+          "sum": 6700
+        },
+        "shelf": {
+          "n": 60,
+          "mean": 335.5,
+          "min": 130,
+          "max": 420,
+          "sum": 20130
+        },
+        "price": {
+          "n": 7,
+          "mean": 21.86,
+          "min": 18,
+          "max": 27,
+          "sum": 153
+        },
+        "capacity": {
+          "n": 7,
+          "mean": 1795.43,
+          "min": 1506,
+          "max": 2242,
+          "sum": 12568
+        },
+        "capacityPerPop": 1.876,
+        "shelfPerPop": 3.004,
+        "supplyRatio": 2.501,
+        "reservationPrice": 65.57
+      }
+    },
+    {
+      "file": "map-03.json",
+      "seed": 3,
+      "players": 20,
+      "profile": "mono4-crowd2-z2_35-z3_7-pe0.32",
+      "overrides": {
+        "allowZoneMonopoly": true,
+        "monopolyZones": 4,
+        "crowdedZones": 2,
+        "crowdedZoneSize": [
+          6,
+          8
+        ],
+        "popStoreExponent": 0.32,
+        "zonesPerStoreDistribution": {
+          "1": 58,
+          "2": 35,
+          "3": 7
+        }
+      },
+      "stats": {
+        "stores": 60,
+        "zones": 24,
+        "suppliers": 7,
+        "multiZoneStores": 25,
+        "threeZoneStores": 4,
+        "monopolyZones": 4,
+        "duopolyZones": 0,
+        "crowdedZones": 2,
+        "storesPerZone": {
+          "n": 24,
+          "mean": 3.71,
+          "min": 1,
+          "max": 8,
+          "sum": 89
+        },
+        "population": {
+          "n": 24,
+          "mean": 279.17,
+          "min": 130,
+          "max": 480,
+          "sum": 6700
+        },
+        "shelf": {
+          "n": 60,
+          "mean": 303.33,
+          "min": 120,
+          "max": 470,
+          "sum": 18200
+        },
+        "price": {
+          "n": 7,
+          "mean": 22.29,
+          "min": 19,
+          "max": 27,
+          "sum": 156
+        },
+        "capacity": {
+          "n": 7,
+          "mean": 1795.43,
+          "min": 1512,
+          "max": 2175,
+          "sum": 12568
+        },
+        "capacityPerPop": 1.876,
+        "shelfPerPop": 2.716,
+        "supplyRatio": 2.501,
+        "reservationPrice": 66.86
+      }
+    },
+    {
+      "file": "map-04.json",
+      "seed": 4,
+      "players": 20,
+      "profile": "mono2-crowd3-z2_34-z3_7-pe0.57",
+      "overrides": {
+        "allowZoneMonopoly": true,
+        "monopolyZones": 2,
+        "crowdedZones": 3,
+        "crowdedZoneSize": [
+          6,
+          8
+        ],
+        "popStoreExponent": 0.57,
+        "zonesPerStoreDistribution": {
+          "1": 59,
+          "2": 34,
+          "3": 7
+        }
+      },
+      "stats": {
+        "stores": 60,
+        "zones": 21,
+        "suppliers": 7,
+        "multiZoneStores": 24,
+        "threeZoneStores": 4,
+        "monopolyZones": 2,
+        "duopolyZones": 0,
+        "crowdedZones": 3,
+        "storesPerZone": {
+          "n": 21,
+          "mean": 4.19,
+          "min": 1,
+          "max": 8,
+          "sum": 88
+        },
+        "population": {
+          "n": 21,
+          "mean": 319.05,
+          "min": 180,
+          "max": 550,
+          "sum": 6700
+        },
+        "shelf": {
+          "n": 60,
+          "mean": 333.5,
+          "min": 170,
+          "max": 500,
+          "sum": 20010
+        },
+        "price": {
+          "n": 7,
+          "mean": 22.14,
+          "min": 20,
+          "max": 25,
+          "sum": 155
+        },
+        "capacity": {
+          "n": 7,
+          "mean": 1795.43,
+          "min": 1615,
+          "max": 2000,
+          "sum": 12568
+        },
+        "capacityPerPop": 1.876,
+        "shelfPerPop": 2.987,
+        "supplyRatio": 2.501,
+        "reservationPrice": 66.43
+      }
+    },
+    {
+      "file": "map-05.json",
+      "seed": 5,
+      "players": 20,
+      "profile": "mono3-crowd3-z2_34-z3_5-pe0.6",
+      "overrides": {
+        "allowZoneMonopoly": true,
+        "monopolyZones": 3,
+        "crowdedZones": 3,
+        "crowdedZoneSize": [
+          6,
+          8
+        ],
+        "popStoreExponent": 0.6,
+        "zonesPerStoreDistribution": {
+          "1": 61,
+          "2": 34,
+          "3": 5
+        }
+      },
+      "stats": {
+        "stores": 60,
+        "zones": 22,
+        "suppliers": 7,
+        "multiZoneStores": 23,
+        "threeZoneStores": 3,
+        "monopolyZones": 3,
+        "duopolyZones": 0,
+        "crowdedZones": 3,
+        "storesPerZone": {
+          "n": 22,
+          "mean": 3.91,
+          "min": 1,
+          "max": 7,
+          "sum": 86
+        },
+        "population": {
+          "n": 22,
+          "mean": 304.55,
+          "min": 110,
+          "max": 580,
+          "sum": 6700
+        },
+        "shelf": {
+          "n": 60,
+          "mean": 341.67,
+          "min": 100,
+          "max": 580,
+          "sum": 20500
+        },
+        "price": {
+          "n": 7,
+          "mean": 22,
+          "min": 19,
+          "max": 24,
+          "sum": 154
+        },
+        "capacity": {
+          "n": 7,
+          "mean": 1795.43,
+          "min": 1515,
+          "max": 1948,
+          "sum": 12568
+        },
+        "capacityPerPop": 1.876,
+        "shelfPerPop": 3.06,
+        "supplyRatio": 2.501,
+        "reservationPrice": 66
+      }
+    },
+    {
+      "file": "map-06.json",
+      "seed": 6,
+      "players": 20,
+      "profile": "mono4-crowd3-z2_33-z3_8-pe0.33",
+      "overrides": {
+        "allowZoneMonopoly": true,
+        "monopolyZones": 4,
+        "crowdedZones": 3,
+        "crowdedZoneSize": [
+          6,
+          8
+        ],
+        "popStoreExponent": 0.33,
+        "zonesPerStoreDistribution": {
+          "1": 59,
+          "2": 33,
+          "3": 8
+        }
+      },
+      "stats": {
+        "stores": 60,
+        "zones": 24,
+        "suppliers": 7,
+        "multiZoneStores": 25,
+        "threeZoneStores": 5,
+        "monopolyZones": 4,
+        "duopolyZones": 0,
+        "crowdedZones": 3,
+        "storesPerZone": {
+          "n": 24,
+          "mean": 3.75,
+          "min": 1,
+          "max": 8,
+          "sum": 90
+        },
+        "population": {
+          "n": 24,
+          "mean": 279.17,
+          "min": 140,
+          "max": 380,
+          "sum": 6700
+        },
+        "shelf": {
+          "n": 60,
+          "mean": 311,
+          "min": 150,
+          "max": 390,
+          "sum": 18660
+        },
+        "price": {
+          "n": 7,
+          "mean": 22,
+          "min": 20,
+          "max": 24,
+          "sum": 154
+        },
+        "capacity": {
+          "n": 7,
+          "mean": 1795.43,
+          "min": 1667,
+          "max": 1984,
+          "sum": 12568
+        },
+        "capacityPerPop": 1.876,
+        "shelfPerPop": 2.785,
+        "supplyRatio": 2.501,
+        "reservationPrice": 66
+      }
+    },
+    {
+      "file": "map-07.json",
+      "seed": 7,
+      "players": 20,
+      "profile": "mono2-crowd4-z2_32-z3_7-pe0.48",
+      "overrides": {
+        "allowZoneMonopoly": true,
+        "monopolyZones": 2,
+        "crowdedZones": 4,
+        "crowdedZoneSize": [
+          6,
+          8
+        ],
+        "popStoreExponent": 0.48,
+        "zonesPerStoreDistribution": {
+          "1": 61,
+          "2": 32,
+          "3": 7
+        }
+      },
+      "stats": {
+        "stores": 60,
+        "zones": 21,
+        "suppliers": 7,
+        "multiZoneStores": 23,
+        "threeZoneStores": 4,
+        "monopolyZones": 2,
+        "duopolyZones": 0,
+        "crowdedZones": 4,
+        "storesPerZone": {
+          "n": 21,
+          "mean": 4.14,
+          "min": 1,
+          "max": 8,
+          "sum": 87
+        },
+        "population": {
+          "n": 21,
+          "mean": 319.05,
+          "min": 140,
+          "max": 510,
+          "sum": 6700
+        },
+        "shelf": {
+          "n": 60,
+          "mean": 345.83,
+          "min": 140,
+          "max": 490,
+          "sum": 20750
+        },
+        "price": {
+          "n": 7,
+          "mean": 21.86,
+          "min": 18,
+          "max": 25,
+          "sum": 153
+        },
+        "capacity": {
+          "n": 7,
+          "mean": 1795.43,
+          "min": 1499,
+          "max": 2055,
+          "sum": 12568
+        },
+        "capacityPerPop": 1.876,
+        "shelfPerPop": 3.097,
+        "supplyRatio": 2.501,
+        "reservationPrice": 65.57
+      }
+    },
+    {
+      "file": "map-08.json",
+      "seed": 8,
+      "players": 20,
+      "profile": "mono3-crowd4-z2_37-z3_7-pe0.48",
+      "overrides": {
+        "allowZoneMonopoly": true,
+        "monopolyZones": 3,
+        "crowdedZones": 4,
+        "crowdedZoneSize": [
+          6,
+          8
+        ],
+        "popStoreExponent": 0.48,
+        "zonesPerStoreDistribution": {
+          "1": 56,
+          "2": 37,
+          "3": 7
+        }
+      },
+      "stats": {
+        "stores": 60,
+        "zones": 22,
+        "suppliers": 7,
+        "multiZoneStores": 26,
+        "threeZoneStores": 4,
+        "monopolyZones": 3,
+        "duopolyZones": 0,
+        "crowdedZones": 4,
+        "storesPerZone": {
+          "n": 22,
+          "mean": 4.09,
+          "min": 1,
+          "max": 8,
+          "sum": 90
+        },
+        "population": {
+          "n": 22,
+          "mean": 304.55,
+          "min": 120,
+          "max": 460,
+          "sum": 6700
+        },
+        "shelf": {
+          "n": 60,
+          "mean": 331.67,
+          "min": 110,
+          "max": 450,
+          "sum": 19900
+        },
+        "price": {
+          "n": 7,
+          "mean": 22.14,
+          "min": 18,
+          "max": 25,
+          "sum": 155
+        },
+        "capacity": {
+          "n": 7,
+          "mean": 1795.43,
+          "min": 1483,
+          "max": 2006,
+          "sum": 12568
+        },
+        "capacityPerPop": 1.876,
+        "shelfPerPop": 2.97,
+        "supplyRatio": 2.501,
+        "reservationPrice": 66.43
+      }
+    },
+    {
+      "file": "map-09.json",
+      "seed": 9,
+      "players": 20,
+      "profile": "mono4-crowd4-z2_32-z3_8-pe0.43",
+      "overrides": {
+        "allowZoneMonopoly": true,
+        "monopolyZones": 4,
+        "crowdedZones": 4,
+        "crowdedZoneSize": [
+          6,
+          8
+        ],
+        "popStoreExponent": 0.43,
+        "zonesPerStoreDistribution": {
+          "1": 60,
+          "2": 32,
+          "3": 8
+        }
+      },
+      "stats": {
+        "stores": 60,
+        "zones": 24,
+        "suppliers": 7,
+        "multiZoneStores": 24,
+        "threeZoneStores": 5,
+        "monopolyZones": 4,
+        "duopolyZones": 0,
+        "crowdedZones": 4,
+        "storesPerZone": {
+          "n": 24,
+          "mean": 3.71,
+          "min": 1,
+          "max": 6,
+          "sum": 89
+        },
+        "population": {
+          "n": 24,
+          "mean": 279.17,
+          "min": 120,
+          "max": 430,
+          "sum": 6700
+        },
+        "shelf": {
+          "n": 60,
+          "mean": 304.5,
+          "min": 120,
+          "max": 410,
+          "sum": 18270
+        },
+        "price": {
+          "n": 7,
+          "mean": 22.14,
+          "min": 19,
+          "max": 24,
+          "sum": 155
+        },
+        "capacity": {
+          "n": 7,
+          "mean": 1795.43,
+          "min": 1586,
+          "max": 1947,
+          "sum": 12568
+        },
+        "capacityPerPop": 1.876,
+        "shelfPerPop": 2.727,
+        "supplyRatio": 2.501,
+        "reservationPrice": 66.43
+      }
+    },
+    {
+      "file": "map-10.json",
+      "seed": 10,
+      "players": 20,
+      "profile": "mono2-crowd2-z2_40-z3_4-pe0.59",
+      "overrides": {
+        "allowZoneMonopoly": true,
+        "monopolyZones": 2,
+        "crowdedZones": 2,
+        "crowdedZoneSize": [
+          6,
+          8
+        ],
+        "popStoreExponent": 0.59,
+        "zonesPerStoreDistribution": {
+          "1": 56,
+          "2": 40,
+          "3": 4
+        }
+      },
+      "stats": {
+        "stores": 60,
+        "zones": 22,
+        "suppliers": 7,
+        "multiZoneStores": 26,
+        "threeZoneStores": 2,
+        "monopolyZones": 2,
+        "duopolyZones": 0,
+        "crowdedZones": 2,
+        "storesPerZone": {
+          "n": 22,
+          "mean": 4,
+          "min": 1,
+          "max": 8,
+          "sum": 88
+        },
+        "population": {
+          "n": 22,
+          "mean": 304.55,
+          "min": 140,
+          "max": 410,
+          "sum": 6700
+        },
+        "shelf": {
+          "n": 60,
+          "mean": 325.83,
+          "min": 140,
+          "max": 420,
+          "sum": 19550
+        },
+        "price": {
+          "n": 7,
+          "mean": 22,
+          "min": 20,
+          "max": 25,
+          "sum": 154
+        },
+        "capacity": {
+          "n": 7,
+          "mean": 1795.43,
+          "min": 1649,
+          "max": 2062,
+          "sum": 12568
+        },
+        "capacityPerPop": 1.876,
+        "shelfPerPop": 2.918,
+        "supplyRatio": 2.501,
+        "reservationPrice": 66
+      }
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "name": "comp8-05",
+  "zones": [
+    {
+      "id": 1,
+      "name": "Pepper Refuge",
+      "population": 390,
+      "storeIds": [
+        2,
+        8,
+        10,
+        16
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Clove Plateau",
+      "population": 430,
+      "storeIds": [
+        3,
+        6,
+        24,
+        9
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Jerboa Plateau",
+      "population": 340,
+      "storeIds": [
+        3,
+        1,
+        11,
+        22
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Mirage Pass",
+      "population": 320,
+      "storeIds": [
+        5,
+        12,
+        14
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Kestrel Hollow",
+      "population": 400,
+      "storeIds": [
+        4,
+        1,
+        17,
+        21
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Sundial Ridge",
+      "population": 350,
+      "storeIds": [
+        2,
+        19,
+        23,
+        13
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Sandstorm Cistern",
+      "population": 200,
+      "storeIds": [
+        5,
+        20,
+        18
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Fenugreek Refuge",
+      "population": 250,
+      "storeIds": [
+        4,
+        15,
+        7
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "id": 1,
+      "name": "Mesa Spice Vault",
+      "shelfCapacity": 440
+    },
+    {
+      "id": 2,
+      "name": "Dunecrest Supply Counter",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 3,
+      "name": "Ibex Trade Depot",
+      "shelfCapacity": 510
+    },
+    {
+      "id": 4,
+      "name": "White Cliff Water Market",
+      "shelfCapacity": 440
+    },
+    {
+      "id": 5,
+      "name": "Ashfall Exchange",
+      "shelfCapacity": 360
+    },
+    {
+      "id": 6,
+      "name": "Moontrail Provision House",
+      "shelfCapacity": 510
+    },
+    {
+      "id": 7,
+      "name": "Acacia Spice Vault",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 8,
+      "name": "Onyx Spice Vault",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 9,
+      "name": "Gazelle Spice Stall",
+      "shelfCapacity": 510
+    },
+    {
+      "id": 10,
+      "name": "Paprika Water Market",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 11,
+      "name": "Henna Outfitter",
+      "shelfCapacity": 380
+    },
+    {
+      "id": 12,
+      "name": "Quartz Market Hall",
+      "shelfCapacity": 360
+    },
+    {
+      "id": 13,
+      "name": "Wayfarer Trading Post",
+      "shelfCapacity": 390
+    },
+    {
+      "id": 14,
+      "name": "Nightwell Market Hall",
+      "shelfCapacity": 360
+    },
+    {
+      "id": 15,
+      "name": "Starlight Salt Shop",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 16,
+      "name": "Travertine Spice Vault",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 17,
+      "name": "Moonridge Water Market",
+      "shelfCapacity": 440
+    },
+    {
+      "id": 18,
+      "name": "Black Rock Trade Depot",
+      "shelfCapacity": 250
+    },
+    {
+      "id": 19,
+      "name": "Sunstone Exchange",
+      "shelfCapacity": 390
+    },
+    {
+      "id": 20,
+      "name": "Scorpion Supply Counter",
+      "shelfCapacity": 250
+    },
+    {
+      "id": 21,
+      "name": "Saltglass Exchange",
+      "shelfCapacity": 440
+    },
+    {
+      "id": 22,
+      "name": "Saltbush Trade Depot",
+      "shelfCapacity": 380
+    },
+    {
+      "id": 23,
+      "name": "Travertine Waystation",
+      "shelfCapacity": 390
+    },
+    {
+      "id": 24,
+      "name": "Twilight Dry Goods",
+      "shelfCapacity": 510
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Salt Flat Caravan",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 708
+    },
+    {
+      "id": 2,
+      "name": "Siltstone Trade Combine",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 24,
+      "capacity": 797
+    },
+    {
+      "id": 3,
+      "name": "Black Rock Freight",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 25,
+      "capacity": 800
+    },
+    {
+      "id": 4,
+      "name": "Sandalwood Provisioners",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 20,
+      "capacity": 646
+    },
+    {
+      "id": 5,
+      "name": "Moonridge Freight",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 21,
+      "capacity": 690
+    },
+    {
+      "id": 6,
+      "name": "Juniper Trade Combine",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 19,
+      "capacity": 615
+    },
+    {
+      "id": 7,
+      "name": "Equinox Spice Company",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 24,
+      "capacity": 771
+    }
+  ],
+  "meta": {
+    "generator": "spice-agent/maps/generate.mjs",
+    "players": 8,
+    "seed": 5,
+    "overrides": {}
+  }
+}

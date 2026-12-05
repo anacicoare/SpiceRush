@@ -1,0 +1,661 @@
+{
+  "name": "edge-10",
+  "zones": [
+    {
+      "id": 1,
+      "name": "Mirage Cistern",
+      "population": 260,
+      "storeIds": [
+        12,
+        58,
+        41
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Heat Haze Cistern",
+      "population": 120,
+      "storeIds": [
+        4,
+        15,
+        46
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Fenugreek Plateau",
+      "population": 330,
+      "storeIds": [
+        22,
+        24,
+        42
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Aloe Ridge",
+      "population": 390,
+      "storeIds": [
+        10,
+        16,
+        35
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Sandalwood Cistern",
+      "population": 190,
+      "storeIds": [
+        17,
+        8,
+        44
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Pepper Pass",
+      "population": 290,
+      "storeIds": [
+        14,
+        3,
+        32
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Amber Plateau",
+      "population": 180,
+      "storeIds": [
+        23,
+        9,
+        51
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Coriander Hollow",
+      "population": 140,
+      "storeIds": [
+        22,
+        7,
+        57
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Flint Basin",
+      "population": 340,
+      "storeIds": [
+        20,
+        38,
+        45
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Gazelle Ridge",
+      "population": 340,
+      "storeIds": [
+        18,
+        52,
+        36
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Agate Ridge",
+      "population": 160,
+      "storeIds": [
+        12,
+        15,
+        25
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Black Rock Reach",
+      "population": 180,
+      "storeIds": [
+        5,
+        9,
+        60
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Moontrail Ridge",
+      "population": 390,
+      "storeIds": [
+        21,
+        16,
+        53
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Dune Pass",
+      "population": 170,
+      "storeIds": [
+        17,
+        26,
+        50
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Cinder Refuge",
+      "population": 260,
+      "storeIds": [
+        21,
+        29,
+        40
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Flint Pass",
+      "population": 170,
+      "storeIds": [
+        13,
+        24,
+        43
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Cactus Basin",
+      "population": 300,
+      "storeIds": [
+        14,
+        19,
+        49
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Onyx Ridge",
+      "population": 340,
+      "storeIds": [
+        11,
+        2,
+        31
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Starfall Ridge",
+      "population": 150,
+      "storeIds": [
+        4,
+        19,
+        54
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Topaz Pass",
+      "population": 220,
+      "storeIds": [
+        1,
+        6,
+        37
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Ashfall Cistern",
+      "population": 200,
+      "storeIds": [
+        18,
+        8,
+        55
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Sunwake Ridge",
+      "population": 140,
+      "storeIds": [
+        20,
+        7,
+        39
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Dune Refuge",
+      "population": 200,
+      "storeIds": [
+        11,
+        27,
+        48
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Date Palm Reach",
+      "population": 340,
+      "storeIds": [
+        10,
+        33,
+        59
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Juniper Basin",
+      "population": 300,
+      "storeIds": [
+        5,
+        2,
+        28
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Badlands Basin",
+      "population": 200,
+      "storeIds": [
+        13,
+        47,
+        34
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Amber Reach",
+      "population": 140,
+      "storeIds": [
+        1,
+        3,
+        30
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Dromedary Hollow",
+      "population": 260,
+      "storeIds": [
+        23,
+        6,
+        56
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "id": 1,
+      "name": "Date Palm Provision House",
+      "shelfCapacity": 140
+    },
+    {
+      "id": 2,
+      "name": "Dawnfire Spice Stall",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 3,
+      "name": "Pepper Supply Counter",
+      "shelfCapacity": 180
+    },
+    {
+      "id": 4,
+      "name": "Saltglass Water Market",
+      "shelfCapacity": 100
+    },
+    {
+      "id": 5,
+      "name": "Basalt Bazaar",
+      "shelfCapacity": 200
+    },
+    {
+      "id": 6,
+      "name": "Cardamom Spice Stall",
+      "shelfCapacity": 160
+    },
+    {
+      "id": 7,
+      "name": "Paprika Waystation",
+      "shelfCapacity": 100
+    },
+    {
+      "id": 8,
+      "name": "Black Rock Dry Goods",
+      "shelfCapacity": 130
+    },
+    {
+      "id": 9,
+      "name": "Date Palm Market Hall",
+      "shelfCapacity": 110
+    },
+    {
+      "id": 10,
+      "name": "Goldsand Trade Depot",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 11,
+      "name": "Garnet Provision House",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 12,
+      "name": "Fenugreek Spice Stall",
+      "shelfCapacity": 160
+    },
+    {
+      "id": 13,
+      "name": "Wadi Bazaar",
+      "shelfCapacity": 130
+    },
+    {
+      "id": 14,
+      "name": "Windscar Bazaar",
+      "shelfCapacity": 190
+    },
+    {
+      "id": 15,
+      "name": "Ibex Water Market",
+      "shelfCapacity": 100
+    },
+    {
+      "id": 16,
+      "name": "Nutmeg Provision House",
+      "shelfCapacity": 260
+    },
+    {
+      "id": 17,
+      "name": "Sandstorm Trading Post",
+      "shelfCapacity": 120
+    },
+    {
+      "id": 18,
+      "name": "Sandveil Bazaar",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 19,
+      "name": "Afterglow Spice Vault",
+      "shelfCapacity": 190
+    },
+    {
+      "id": 20,
+      "name": "Sandstone Spice Vault",
+      "shelfCapacity": 210
+    },
+    {
+      "id": 21,
+      "name": "Redstone Trading Post",
+      "shelfCapacity": 260
+    },
+    {
+      "id": 22,
+      "name": "Flint Salt Shop",
+      "shelfCapacity": 220
+    },
+    {
+      "id": 23,
+      "name": "Copper Trade Depot",
+      "shelfCapacity": 160
+    },
+    {
+      "id": 24,
+      "name": "Caraway Spice Vault",
+      "shelfCapacity": 220
+    },
+    {
+      "id": 25,
+      "name": "Arroyo Night Market",
+      "shelfCapacity": 100
+    },
+    {
+      "id": 26,
+      "name": "Siltstone Trade Depot",
+      "shelfCapacity": 100
+    },
+    {
+      "id": 27,
+      "name": "Moonstone Supply Counter",
+      "shelfCapacity": 130
+    },
+    {
+      "id": 28,
+      "name": "Jerboa Bazaar",
+      "shelfCapacity": 200
+    },
+    {
+      "id": 29,
+      "name": "Oasis Spice Stall",
+      "shelfCapacity": 160
+    },
+    {
+      "id": 30,
+      "name": "Sandstone Salt Shop",
+      "shelfCapacity": 90
+    },
+    {
+      "id": 31,
+      "name": "Copper Water Market",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 32,
+      "name": "Hoopoe Outfitter",
+      "shelfCapacity": 180
+    },
+    {
+      "id": 33,
+      "name": "Suncrest Caravan Market",
+      "shelfCapacity": 210
+    },
+    {
+      "id": 34,
+      "name": "Escarpment Bazaar",
+      "shelfCapacity": 130
+    },
+    {
+      "id": 35,
+      "name": "Dustrose Spice Vault",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 36,
+      "name": "Jackal Night Market",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 37,
+      "name": "Caraway Water Market",
+      "shelfCapacity": 140
+    },
+    {
+      "id": 38,
+      "name": "Copper Provision House",
+      "shelfCapacity": 210
+    },
+    {
+      "id": 39,
+      "name": "Flint Bazaar",
+      "shelfCapacity": 100
+    },
+    {
+      "id": 40,
+      "name": "Aloe Provision House",
+      "shelfCapacity": 160
+    },
+    {
+      "id": 41,
+      "name": "Nightwell Exchange",
+      "shelfCapacity": 160
+    },
+    {
+      "id": 42,
+      "name": "Topaz Waystation",
+      "shelfCapacity": 220
+    },
+    {
+      "id": 43,
+      "name": "Escarpment Trade Depot",
+      "shelfCapacity": 110
+    },
+    {
+      "id": 44,
+      "name": "Crescent Market Hall",
+      "shelfCapacity": 120
+    },
+    {
+      "id": 45,
+      "name": "Fennec Outfitter",
+      "shelfCapacity": 210
+    },
+    {
+      "id": 46,
+      "name": "Fenugreek Waystation",
+      "shelfCapacity": 70
+    },
+    {
+      "id": 47,
+      "name": "Nomad Spice Stall",
+      "shelfCapacity": 130
+    },
+    {
+      "id": 48,
+      "name": "Mesa Water Market",
+      "shelfCapacity": 130
+    },
+    {
+      "id": 49,
+      "name": "Agate Salt Shop",
+      "shelfCapacity": 190
+    },
+    {
+      "id": 50,
+      "name": "Coriander Night Market",
+      "shelfCapacity": 100
+    },
+    {
+      "id": 51,
+      "name": "Badlands Bazaar",
+      "shelfCapacity": 110
+    },
+    {
+      "id": 52,
+      "name": "Obsidian Market Hall",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 53,
+      "name": "Cinnamon Trade Depot",
+      "shelfCapacity": 260
+    },
+    {
+      "id": 54,
+      "name": "Sandstorm Trade Depot",
+      "shelfCapacity": 100
+    },
+    {
+      "id": 55,
+      "name": "Travertine Provision House",
+      "shelfCapacity": 130
+    },
+    {
+      "id": 56,
+      "name": "Cardamom Supply Counter",
+      "shelfCapacity": 160
+    },
+    {
+      "id": 57,
+      "name": "Suncrest Trading Post",
+      "shelfCapacity": 90
+    },
+    {
+      "id": 58,
+      "name": "Wayfarer Caravan Market",
+      "shelfCapacity": 160
+    },
+    {
+      "id": 59,
+      "name": "Kestrel Night Market",
+      "shelfCapacity": 210
+    },
+    {
+      "id": 60,
+      "name": "Daybreak Salt Shop",
+      "shelfCapacity": 110
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Ashfall Harvesters",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 28,
+      "capacity": 1794
+    },
+    {
+      "id": 2,
+      "name": "Oryx Caravan",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 17,
+      "capacity": 1075
+    },
+    {
+      "id": 3,
+      "name": "Sumac Trade Combine",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 26,
+      "capacity": 1717
+    },
+    {
+      "id": 4,
+      "name": "Stonewind Harvesters",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 18,
+      "capacity": 1140
+    },
+    {
+      "id": 5,
+      "name": "Suncrest Spice Company",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 18,
+      "capacity": 1153
+    },
+    {
+      "id": 6,
+      "name": "Alabaster Harvesters",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 26,
+      "capacity": 1710
+    },
+    {
+      "id": 7,
+      "name": "Nomad Harvesters",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 1421
+    }
+  ],
+  "meta": {
+    "generator": "spice-agent/maps/generate.mjs",
+    "players": 20,
+    "seed": 10,
+    "overrides": {
+      "supplierCapacityMultiplier": 0.9,
+      "shelfCapacityRemainingDemandPercent": 30,
+      "targetStoresPerZone": 3,
+      "zonesPerStoreDistribution": {
+        "1": 60,
+        "2": 40
+      },
+      "populationVariationLimitPercent": 60,
+      "supplierVariationLimitPercent": 35
+    }
+  }
+}

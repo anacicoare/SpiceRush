@@ -1,0 +1,474 @@
+{
+  "name": "comp16-07",
+  "zones": [
+    {
+      "id": 1,
+      "name": "Quartz Pass",
+      "population": 380,
+      "storeIds": [
+        5,
+        8,
+        12,
+        46
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Dustrose Ridge",
+      "population": 410,
+      "storeIds": [
+        10,
+        40,
+        38,
+        14
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Agave Cistern",
+      "population": 420,
+      "storeIds": [
+        5,
+        29,
+        34,
+        21
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Escarpment Hollow",
+      "population": 400,
+      "storeIds": [
+        3,
+        19,
+        41,
+        30
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Anise Hollow",
+      "population": 410,
+      "storeIds": [
+        6,
+        4,
+        32,
+        33
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Starlight Refuge",
+      "population": 400,
+      "storeIds": [
+        1,
+        26,
+        22,
+        31
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Cassia Refuge",
+      "population": 410,
+      "storeIds": [
+        3,
+        4,
+        43,
+        25
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Caracal Refuge",
+      "population": 170,
+      "storeIds": [
+        24,
+        35,
+        20
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Pepper Hollow",
+      "population": 270,
+      "storeIds": [
+        37,
+        23,
+        13
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Date Palm Pass",
+      "population": 350,
+      "storeIds": [
+        2,
+        45,
+        16,
+        47
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Suntrail Reach",
+      "population": 300,
+      "storeIds": [
+        9,
+        8,
+        44,
+        17
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Mesquite Hollow",
+      "population": 450,
+      "storeIds": [
+        10,
+        7,
+        15,
+        48
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Red Cliff Pass",
+      "population": 350,
+      "storeIds": [
+        2,
+        1,
+        36,
+        39
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Fennec Ridge",
+      "population": 420,
+      "storeIds": [
+        6,
+        7,
+        18,
+        42
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Agate Hollow",
+      "population": 220,
+      "storeIds": [
+        9,
+        28,
+        27,
+        11
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "id": 1,
+      "name": "White Cliff Outfitter",
+      "shelfCapacity": 440
+    },
+    {
+      "id": 2,
+      "name": "Sandalwood Water Market",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 3,
+      "name": "Agate Trading Post",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 4,
+      "name": "Equinox Dry Goods",
+      "shelfCapacity": 430
+    },
+    {
+      "id": 5,
+      "name": "Sandgrouse Supply Counter",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 6,
+      "name": "Scorpion Dry Goods",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 7,
+      "name": "Ashfall Market Hall",
+      "shelfCapacity": 520
+    },
+    {
+      "id": 8,
+      "name": "Fenugreek Spice Stall",
+      "shelfCapacity": 420
+    },
+    {
+      "id": 9,
+      "name": "Goldsand Caravan Market",
+      "shelfCapacity": 340
+    },
+    {
+      "id": 10,
+      "name": "Lantern Water Market",
+      "shelfCapacity": 520
+    },
+    {
+      "id": 11,
+      "name": "Obsidian Water Market",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 12,
+      "name": "Malachite Salt Shop",
+      "shelfCapacity": 420
+    },
+    {
+      "id": 13,
+      "name": "Dustveil Supply Counter",
+      "shelfCapacity": 300
+    },
+    {
+      "id": 14,
+      "name": "Pathfinder Dry Goods",
+      "shelfCapacity": 450
+    },
+    {
+      "id": 15,
+      "name": "Scorpion Night Market",
+      "shelfCapacity": 520
+    },
+    {
+      "id": 16,
+      "name": "Gazelle Salt Shop",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 17,
+      "name": "Cinnamon Dry Goods",
+      "shelfCapacity": 340
+    },
+    {
+      "id": 18,
+      "name": "Yucca Water Market",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 19,
+      "name": "Sunstone Dry Goods",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 20,
+      "name": "Creosote Trade Depot",
+      "shelfCapacity": 190
+    },
+    {
+      "id": 21,
+      "name": "Duneshade Waystation",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 22,
+      "name": "Hoopoe Night Market",
+      "shelfCapacity": 440
+    },
+    {
+      "id": 23,
+      "name": "Jackal Water Market",
+      "shelfCapacity": 300
+    },
+    {
+      "id": 24,
+      "name": "Agate Trade Depot",
+      "shelfCapacity": 190
+    },
+    {
+      "id": 25,
+      "name": "Ashfall Supply Counter",
+      "shelfCapacity": 430
+    },
+    {
+      "id": 26,
+      "name": "Travertine Outfitter",
+      "shelfCapacity": 440
+    },
+    {
+      "id": 27,
+      "name": "Tamarind Dry Goods",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 28,
+      "name": "Solstice Spice Vault",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 29,
+      "name": "Topaz Provision House",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 30,
+      "name": "Jerboa Spice Vault",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 31,
+      "name": "Turmeric Bazaar",
+      "shelfCapacity": 440
+    },
+    {
+      "id": 32,
+      "name": "Ashfall Night Market",
+      "shelfCapacity": 430
+    },
+    {
+      "id": 33,
+      "name": "Starfall Caravan Market",
+      "shelfCapacity": 430
+    },
+    {
+      "id": 34,
+      "name": "Suntrail Water Market",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 35,
+      "name": "Saltbush Provision House",
+      "shelfCapacity": 190
+    },
+    {
+      "id": 36,
+      "name": "Gazelle Trading Post",
+      "shelfCapacity": 360
+    },
+    {
+      "id": 37,
+      "name": "Starfall Night Market",
+      "shelfCapacity": 300
+    },
+    {
+      "id": 38,
+      "name": "Camel Waystation",
+      "shelfCapacity": 450
+    },
+    {
+      "id": 39,
+      "name": "Saffron Night Market",
+      "shelfCapacity": 360
+    },
+    {
+      "id": 40,
+      "name": "Daybreak Supply Counter",
+      "shelfCapacity": 450
+    },
+    {
+      "id": 41,
+      "name": "Ginger Caravan Market",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 42,
+      "name": "Wayfarer Salt Shop",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 43,
+      "name": "Starlight Market Hall",
+      "shelfCapacity": 430
+    },
+    {
+      "id": 44,
+      "name": "Gypsum Trading Post",
+      "shelfCapacity": 340
+    },
+    {
+      "id": 45,
+      "name": "Basalt Waystation",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 46,
+      "name": "Brass Trade Depot",
+      "shelfCapacity": 420
+    },
+    {
+      "id": 47,
+      "name": "Amber Market Hall",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 48,
+      "name": "Saffron Dry Goods",
+      "shelfCapacity": 520
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Sandveil Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 23,
+      "capacity": 1506
+    },
+    {
+      "id": 2,
+      "name": "Pathfinder Harvesters",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 26,
+      "capacity": 1711
+    },
+    {
+      "id": 3,
+      "name": "Coriander Provisioners",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 26,
+      "capacity": 1676
+    },
+    {
+      "id": 4,
+      "name": "Ginger Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 19,
+      "capacity": 1211
+    },
+    {
+      "id": 5,
+      "name": "Twilight Carriers",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 19,
+      "capacity": 1208
+    },
+    {
+      "id": 6,
+      "name": "Siltstone Freight",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 24,
+      "capacity": 1591
+    },
+    {
+      "id": 7,
+      "name": "Horizon Caravan",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 18,
+      "capacity": 1151
+    }
+  ],
+  "meta": {
+    "generator": "spice-agent/maps/generate.mjs",
+    "players": 16,
+    "seed": 7,
+    "overrides": {}
+  }
+}

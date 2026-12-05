@@ -1,0 +1,276 @@
+{
+  "name": "comp8-04",
+  "zones": [
+    {
+      "id": 1,
+      "name": "Solstice Cistern",
+      "population": 420,
+      "storeIds": [
+        4,
+        23,
+        21,
+        20
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Dustrose Hollow",
+      "population": 280,
+      "storeIds": [
+        5,
+        8,
+        13
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Sandbloom Reach",
+      "population": 460,
+      "storeIds": [
+        3,
+        5,
+        9,
+        17
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Jerboa Basin",
+      "population": 410,
+      "storeIds": [
+        4,
+        2,
+        6,
+        24
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Ibex Refuge",
+      "population": 220,
+      "storeIds": [
+        1,
+        2,
+        7,
+        22
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Creosote Basin",
+      "population": 200,
+      "storeIds": [
+        1,
+        15,
+        12
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Scorpion Hollow",
+      "population": 260,
+      "storeIds": [
+        11,
+        18,
+        19
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Caracal Plateau",
+      "population": 430,
+      "storeIds": [
+        3,
+        10,
+        16,
+        14
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "id": 1,
+      "name": "Drywell Waystation",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 2,
+      "name": "Sandalwood Supply Counter",
+      "shelfCapacity": 410
+    },
+    {
+      "id": 3,
+      "name": "Firelight Market Hall",
+      "shelfCapacity": 500
+    },
+    {
+      "id": 4,
+      "name": "Malachite Waystation",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 5,
+      "name": "Badlands Exchange",
+      "shelfCapacity": 500
+    },
+    {
+      "id": 6,
+      "name": "Saffron Exchange",
+      "shelfCapacity": 410
+    },
+    {
+      "id": 7,
+      "name": "Jerboa Spice Stall",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 8,
+      "name": "Saltbush Waystation",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 9,
+      "name": "Solstice Exchange",
+      "shelfCapacity": 500
+    },
+    {
+      "id": 10,
+      "name": "Sunwake Exchange",
+      "shelfCapacity": 450
+    },
+    {
+      "id": 11,
+      "name": "Basalt Supply Counter",
+      "shelfCapacity": 270
+    },
+    {
+      "id": 12,
+      "name": "Sandveil Provision House",
+      "shelfCapacity": 200
+    },
+    {
+      "id": 13,
+      "name": "Salt Flat Salt Shop",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 14,
+      "name": "Saltglass Trade Depot",
+      "shelfCapacity": 450
+    },
+    {
+      "id": 15,
+      "name": "Oryx Exchange",
+      "shelfCapacity": 200
+    },
+    {
+      "id": 16,
+      "name": "Ibex Bazaar",
+      "shelfCapacity": 450
+    },
+    {
+      "id": 17,
+      "name": "Firelight Night Market",
+      "shelfCapacity": 500
+    },
+    {
+      "id": 18,
+      "name": "Duneshade Waystation",
+      "shelfCapacity": 270
+    },
+    {
+      "id": 19,
+      "name": "Dune Market Hall",
+      "shelfCapacity": 270
+    },
+    {
+      "id": 20,
+      "name": "Solstice Dry Goods",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 21,
+      "name": "Heat Haze Trading Post",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 22,
+      "name": "Nutmeg Trade Depot",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 23,
+      "name": "Oasis Water Market",
+      "shelfCapacity": 460
+    },
+    {
+      "id": 24,
+      "name": "Afterglow Trade Depot",
+      "shelfCapacity": 410
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Sandgrouse Caravan",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 706
+    },
+    {
+      "id": 2,
+      "name": "Dunecrest Carriers",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 21,
+      "capacity": 684
+    },
+    {
+      "id": 3,
+      "name": "Sandveil Trade Combine",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 20,
+      "capacity": 652
+    },
+    {
+      "id": 4,
+      "name": "Sagebrush Spice Company",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 25,
+      "capacity": 815
+    },
+    {
+      "id": 5,
+      "name": "Caraway Provisioners",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 18,
+      "capacity": 577
+    },
+    {
+      "id": 6,
+      "name": "Sandglass Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 24,
+      "capacity": 797
+    },
+    {
+      "id": 7,
+      "name": "Sand Sea Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 24,
+      "capacity": 796
+    }
+  ],
+  "meta": {
+    "generator": "spice-agent/maps/generate.mjs",
+    "players": 8,
+    "seed": 4,
+    "overrides": {}
+  }
+}

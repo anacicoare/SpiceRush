@@ -1,0 +1,276 @@
+{
+  "name": "comp8-08",
+  "zones": [
+    {
+      "id": 1,
+      "name": "Sandstone Reach",
+      "population": 390,
+      "storeIds": [
+        5,
+        24,
+        11,
+        21
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Caracal Basin",
+      "population": 250,
+      "storeIds": [
+        3,
+        2,
+        15,
+        20
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Yucca Basin",
+      "population": 320,
+      "storeIds": [
+        4,
+        1,
+        16,
+        23
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Caracal Hollow",
+      "population": 200,
+      "storeIds": [
+        7,
+        14,
+        6
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Myrrh Basin",
+      "population": 320,
+      "storeIds": [
+        5,
+        1,
+        10,
+        17
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Kestrel Ridge",
+      "population": 380,
+      "storeIds": [
+        2,
+        12,
+        19
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Juniper Ridge",
+      "population": 460,
+      "storeIds": [
+        3,
+        4,
+        18,
+        9
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Paprika Refuge",
+      "population": 360,
+      "storeIds": [
+        13,
+        22,
+        8
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "id": 1,
+      "name": "Addax Salt Shop",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 2,
+      "name": "Yucca Bazaar",
+      "shelfCapacity": 390
+    },
+    {
+      "id": 3,
+      "name": "Dunecrest Bazaar",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 4,
+      "name": "Sunwake Provision House",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 5,
+      "name": "Gypsum Spice Stall",
+      "shelfCapacity": 390
+    },
+    {
+      "id": 6,
+      "name": "Myrrh Trade Depot",
+      "shelfCapacity": 210
+    },
+    {
+      "id": 7,
+      "name": "Ashfall Provision House",
+      "shelfCapacity": 210
+    },
+    {
+      "id": 8,
+      "name": "Redstone Spice Stall",
+      "shelfCapacity": 340
+    },
+    {
+      "id": 9,
+      "name": "Cassia Bazaar",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 10,
+      "name": "Siltstone Spice Vault",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 11,
+      "name": "Yucca Supply Counter",
+      "shelfCapacity": 390
+    },
+    {
+      "id": 12,
+      "name": "Turmeric Supply Counter",
+      "shelfCapacity": 390
+    },
+    {
+      "id": 13,
+      "name": "Addax Supply Counter",
+      "shelfCapacity": 340
+    },
+    {
+      "id": 14,
+      "name": "Malachite Exchange",
+      "shelfCapacity": 210
+    },
+    {
+      "id": 15,
+      "name": "Sandrift Night Market",
+      "shelfCapacity": 250
+    },
+    {
+      "id": 16,
+      "name": "Suncrest Caravan Market",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 17,
+      "name": "Duneheart Night Market",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 18,
+      "name": "Sandveil Outfitter",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 19,
+      "name": "Sandveil Salt Shop",
+      "shelfCapacity": 390
+    },
+    {
+      "id": 20,
+      "name": "Gazelle Water Market",
+      "shelfCapacity": 250
+    },
+    {
+      "id": 21,
+      "name": "Duneheart Spice Vault",
+      "shelfCapacity": 390
+    },
+    {
+      "id": 22,
+      "name": "Oasis Market Hall",
+      "shelfCapacity": 340
+    },
+    {
+      "id": 23,
+      "name": "Henna Bazaar",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 24,
+      "name": "Suncrest Salt Shop",
+      "shelfCapacity": 390
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Aloe Spice Company",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 19,
+      "capacity": 606
+    },
+    {
+      "id": 2,
+      "name": "Sandglass Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 734
+    },
+    {
+      "id": 3,
+      "name": "Brass Carriers",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 25,
+      "capacity": 810
+    },
+    {
+      "id": 4,
+      "name": "Duskglow Provisioners",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 25,
+      "capacity": 811
+    },
+    {
+      "id": 5,
+      "name": "Starlight Trade Combine",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 20,
+      "capacity": 637
+    },
+    {
+      "id": 6,
+      "name": "Cactus Provisioners",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 26,
+      "capacity": 840
+    },
+    {
+      "id": 7,
+      "name": "Mirage Carriers",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 18,
+      "capacity": 589
+    }
+  ],
+  "meta": {
+    "generator": "spice-agent/maps/generate.mjs",
+    "players": 8,
+    "seed": 8,
+    "overrides": {}
+  }
+}

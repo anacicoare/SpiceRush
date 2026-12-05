@@ -1,0 +1,20 @@
+# IDE / editor
+.idea/
+
+# Build output
+target/
+*.class
+
+# Application logs (relative to the server working directory)
+/logs/
+/game-server/logs/
+
+# playbot binaries
+/playbot/bot
+/playbot/bot.exe
+
+# Local agent state
+.codex/
+
+# macOS
+.DS_Store

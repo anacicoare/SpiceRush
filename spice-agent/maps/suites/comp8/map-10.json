@@ -1,0 +1,276 @@
+{
+  "name": "comp8-10",
+  "zones": [
+    {
+      "id": 1,
+      "name": "Cactus Cistern",
+      "population": 380,
+      "storeIds": [
+        1,
+        22,
+        20,
+        24
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Ember Plateau",
+      "population": 270,
+      "storeIds": [
+        1,
+        14,
+        7
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Agave Plateau",
+      "population": 420,
+      "storeIds": [
+        5,
+        3,
+        10,
+        6
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Cumin Ridge",
+      "population": 410,
+      "storeIds": [
+        5,
+        4,
+        23,
+        8
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Anise Ridge",
+      "population": 250,
+      "storeIds": [
+        9,
+        17,
+        16
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Flint Reach",
+      "population": 370,
+      "storeIds": [
+        2,
+        4,
+        21,
+        15
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Cassia Refuge",
+      "population": 290,
+      "storeIds": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Nightwell Refuge",
+      "population": 290,
+      "storeIds": [
+        2,
+        3,
+        18,
+        19
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "id": 1,
+      "name": "Copper Market Hall",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 2,
+      "name": "Nutmeg Provision House",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 3,
+      "name": "Sandgrouse Trading Post",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 4,
+      "name": "Stonewind Spice Stall",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 5,
+      "name": "Pathfinder Market Hall",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 6,
+      "name": "Duneshade Night Market",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 7,
+      "name": "Oryx Bazaar",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 8,
+      "name": "Jackal Waystation",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 9,
+      "name": "Wayfarer Outfitter",
+      "shelfCapacity": 210
+    },
+    {
+      "id": 10,
+      "name": "Scorpion Caravan Market",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 11,
+      "name": "Cinder Spice Stall",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 12,
+      "name": "Obsidian Provision House",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 13,
+      "name": "Ginger Night Market",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 14,
+      "name": "Duneshade Waystation",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 15,
+      "name": "Duneheart Trade Depot",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 16,
+      "name": "Alabaster Salt Shop",
+      "shelfCapacity": 210
+    },
+    {
+      "id": 17,
+      "name": "Caraway Bazaar",
+      "shelfCapacity": 210
+    },
+    {
+      "id": 18,
+      "name": "Cumin Salt Shop",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 19,
+      "name": "Caracal Trading Post",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 20,
+      "name": "Tamarisk Dry Goods",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 21,
+      "name": "Wadi Trade Depot",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 22,
+      "name": "Salt Flat Provision House",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 23,
+      "name": "Black Rock Trading Post",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 24,
+      "name": "Falcon Market Hall",
+      "shelfCapacity": 330
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Hoopoe Spice Company",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 716
+    },
+    {
+      "id": 2,
+      "name": "Mesquite Harvesters",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 21,
+      "capacity": 672
+    },
+    {
+      "id": 3,
+      "name": "Jackal Caravan",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 18,
+      "capacity": 603
+    },
+    {
+      "id": 4,
+      "name": "Sumac Trade Combine",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 24,
+      "capacity": 783
+    },
+    {
+      "id": 5,
+      "name": "Malachite Freight",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 24,
+      "capacity": 770
+    },
+    {
+      "id": 6,
+      "name": "Sandrift Harvesters",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 709
+    },
+    {
+      "id": 7,
+      "name": "Crescent Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 24,
+      "capacity": 774
+    }
+  ],
+  "meta": {
+    "generator": "spice-agent/maps/generate.mjs",
+    "players": 8,
+    "seed": 10,
+    "overrides": {}
+  }
+}

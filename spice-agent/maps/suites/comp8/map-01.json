@@ -1,0 +1,276 @@
+{
+  "name": "comp8-01",
+  "zones": [
+    {
+      "id": 1,
+      "name": "Moonstone Plateau",
+      "population": 260,
+      "storeIds": [
+        1,
+        4,
+        16,
+        24
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Frankincense Basin",
+      "population": 360,
+      "storeIds": [
+        5,
+        3,
+        20,
+        6
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Dromedary Pass",
+      "population": 280,
+      "storeIds": [
+        13,
+        23,
+        14
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Falcon Hollow",
+      "population": 310,
+      "storeIds": [
+        1,
+        21,
+        12,
+        9
+      ]
+    },
+    {
+      "id": 5,
+      "name": "White Cliff Basin",
+      "population": 340,
+      "storeIds": [
+        4,
+        11,
+        18
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Anise Hollow",
+      "population": 460,
+      "storeIds": [
+        2,
+        15,
+        8,
+        19
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Mirage Plateau",
+      "population": 220,
+      "storeIds": [
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Firelight Basin",
+      "population": 450,
+      "storeIds": [
+        2,
+        3,
+        22,
+        17
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "id": 1,
+      "name": "Henna Water Market",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 2,
+      "name": "Gazelle Supply Counter",
+      "shelfCapacity": 420
+    },
+    {
+      "id": 3,
+      "name": "Coriander Bazaar",
+      "shelfCapacity": 410
+    },
+    {
+      "id": 4,
+      "name": "Cardamom Salt Shop",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 5,
+      "name": "Saffron Bazaar",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 6,
+      "name": "Dustrose Caravan Market",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 7,
+      "name": "Tamarind Spice Vault",
+      "shelfCapacity": 220
+    },
+    {
+      "id": 8,
+      "name": "Pathfinder Waystation",
+      "shelfCapacity": 420
+    },
+    {
+      "id": 9,
+      "name": "Amber Supply Counter",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 10,
+      "name": "Sandgrouse Bazaar",
+      "shelfCapacity": 220
+    },
+    {
+      "id": 11,
+      "name": "Sand Sea Provision House",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 12,
+      "name": "Nightwell Waystation",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 13,
+      "name": "Topaz Spice Stall",
+      "shelfCapacity": 260
+    },
+    {
+      "id": 14,
+      "name": "Gypsum Market Hall",
+      "shelfCapacity": 260
+    },
+    {
+      "id": 15,
+      "name": "Drywell Provision House",
+      "shelfCapacity": 420
+    },
+    {
+      "id": 16,
+      "name": "Mirage Spice Vault",
+      "shelfCapacity": 250
+    },
+    {
+      "id": 17,
+      "name": "Caracal Bazaar",
+      "shelfCapacity": 410
+    },
+    {
+      "id": 18,
+      "name": "Duneheart Outfitter",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 19,
+      "name": "Nomad Supply Counter",
+      "shelfCapacity": 420
+    },
+    {
+      "id": 20,
+      "name": "Juniper Outfitter",
+      "shelfCapacity": 330
+    },
+    {
+      "id": 21,
+      "name": "Jackal Trading Post",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 22,
+      "name": "Sandstorm Salt Shop",
+      "shelfCapacity": 410
+    },
+    {
+      "id": 23,
+      "name": "Ibex Spice Stall",
+      "shelfCapacity": 260
+    },
+    {
+      "id": 24,
+      "name": "Dustveil Spice Stall",
+      "shelfCapacity": 250
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Topaz Spice Company",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 18,
+      "capacity": 593
+    },
+    {
+      "id": 2,
+      "name": "Ember Trade Combine",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 19,
+      "capacity": 635
+    },
+    {
+      "id": 3,
+      "name": "Cactus Provisioners",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 722
+    },
+    {
+      "id": 4,
+      "name": "Juniper Caravan",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 23,
+      "capacity": 759
+    },
+    {
+      "id": 5,
+      "name": "Sandstone Carriers",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 734
+    },
+    {
+      "id": 6,
+      "name": "Cassia Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 25,
+      "capacity": 823
+    },
+    {
+      "id": 7,
+      "name": "Sandbloom Carriers",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 23,
+      "capacity": 761
+    }
+  ],
+  "meta": {
+    "generator": "spice-agent/maps/generate.mjs",
+    "players": 8,
+    "seed": 1,
+    "overrides": {}
+  }
+}

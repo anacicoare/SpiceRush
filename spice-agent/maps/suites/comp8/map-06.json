@@ -1,0 +1,276 @@
+{
+  "name": "comp8-06",
+  "zones": [
+    {
+      "id": 1,
+      "name": "Falcon Ridge",
+      "population": 390,
+      "storeIds": [
+        4,
+        10,
+        19,
+        22
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Dune Cistern",
+      "population": 280,
+      "storeIds": [
+        5,
+        1,
+        17,
+        12
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Gazelle Basin",
+      "population": 410,
+      "storeIds": [
+        3,
+        2,
+        6,
+        15
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Sagebrush Basin",
+      "population": 340,
+      "storeIds": [
+        4,
+        3,
+        8,
+        9
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Caraway Plateau",
+      "population": 450,
+      "storeIds": [
+        16,
+        24,
+        14
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Sandfire Pass",
+      "population": 270,
+      "storeIds": [
+        1,
+        7,
+        11
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Saltbush Cistern",
+      "population": 230,
+      "storeIds": [
+        13,
+        21,
+        20
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Sand Sea Cistern",
+      "population": 310,
+      "storeIds": [
+        5,
+        2,
+        18,
+        23
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "id": 1,
+      "name": "Moonstone Water Market",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 2,
+      "name": "Myrrh Bazaar",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 3,
+      "name": "Wadi Waystation",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 4,
+      "name": "Gazelle Caravan Market",
+      "shelfCapacity": 340
+    },
+    {
+      "id": 5,
+      "name": "Nightwell Spice Stall",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 6,
+      "name": "Mesquite Spice Vault",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 7,
+      "name": "Scorpion Caravan Market",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 8,
+      "name": "Acacia Trade Depot",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 9,
+      "name": "Date Palm Trading Post",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 10,
+      "name": "Jackal Dry Goods",
+      "shelfCapacity": 340
+    },
+    {
+      "id": 11,
+      "name": "Gazelle Waystation",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 12,
+      "name": "Malachite Spice Stall",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 13,
+      "name": "Solstice Dry Goods",
+      "shelfCapacity": 200
+    },
+    {
+      "id": 14,
+      "name": "Mesquite Trade Depot",
+      "shelfCapacity": 400
+    },
+    {
+      "id": 15,
+      "name": "Gazelle Trading Post",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 16,
+      "name": "Duneshade Trade Depot",
+      "shelfCapacity": 400
+    },
+    {
+      "id": 17,
+      "name": "Duneheart Water Market",
+      "shelfCapacity": 240
+    },
+    {
+      "id": 18,
+      "name": "Lantern Exchange",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 19,
+      "name": "Sandstorm Market Hall",
+      "shelfCapacity": 340
+    },
+    {
+      "id": 20,
+      "name": "Sunstone Market Hall",
+      "shelfCapacity": 200
+    },
+    {
+      "id": 21,
+      "name": "Paprika Spice Stall",
+      "shelfCapacity": 200
+    },
+    {
+      "id": 22,
+      "name": "Saffron Market Hall",
+      "shelfCapacity": 340
+    },
+    {
+      "id": 23,
+      "name": "Tamarind Outfitter",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 24,
+      "name": "Sundial Waystation",
+      "shelfCapacity": 400
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Duskglow Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 724
+    },
+    {
+      "id": 2,
+      "name": "Date Palm Spice Company",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 23,
+      "capacity": 759
+    },
+    {
+      "id": 3,
+      "name": "Sandrift Spice Company",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 20,
+      "capacity": 666
+    },
+    {
+      "id": 4,
+      "name": "Solstice Caravan",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 26,
+      "capacity": 833
+    },
+    {
+      "id": 5,
+      "name": "Nightwell Caravan",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 21,
+      "capacity": 687
+    },
+    {
+      "id": 6,
+      "name": "Duneshade Trade Combine",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 718
+    },
+    {
+      "id": 7,
+      "name": "Red Cliff Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 20,
+      "capacity": 640
+    }
+  ],
+  "meta": {
+    "generator": "spice-agent/maps/generate.mjs",
+    "players": 8,
+    "seed": 6,
+    "overrides": {}
+  }
+}

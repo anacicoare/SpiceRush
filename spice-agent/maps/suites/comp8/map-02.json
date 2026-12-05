@@ -1,0 +1,276 @@
+{
+  "name": "comp8-02",
+  "zones": [
+    {
+      "id": 1,
+      "name": "Duskglow Basin",
+      "population": 460,
+      "storeIds": [
+        4,
+        6,
+        10,
+        24
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Copper Hollow",
+      "population": 370,
+      "storeIds": [
+        2,
+        12,
+        19
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Starfall Ridge",
+      "population": 270,
+      "storeIds": [
+        3,
+        11,
+        20
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Duneheart Hollow",
+      "population": 300,
+      "storeIds": [
+        5,
+        1,
+        21,
+        22
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Ashfall Basin",
+      "population": 340,
+      "storeIds": [
+        4,
+        3,
+        9,
+        16
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Wadi Plateau",
+      "population": 290,
+      "storeIds": [
+        2,
+        17,
+        8,
+        14
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Amber Refuge",
+      "population": 310,
+      "storeIds": [
+        1,
+        23,
+        18
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Horizon Refuge",
+      "population": 340,
+      "storeIds": [
+        5,
+        7,
+        13,
+        15
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "id": 1,
+      "name": "Ember Salt Shop",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 2,
+      "name": "Coriander Dry Goods",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 3,
+      "name": "White Cliff Spice Vault",
+      "shelfCapacity": 350
+    },
+    {
+      "id": 4,
+      "name": "Afterglow Salt Shop",
+      "shelfCapacity": 500
+    },
+    {
+      "id": 5,
+      "name": "White Cliff Trading Post",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 6,
+      "name": "Moonstone Spice Stall",
+      "shelfCapacity": 500
+    },
+    {
+      "id": 7,
+      "name": "Pepper Bazaar",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 8,
+      "name": "Obsidian Spice Vault",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 9,
+      "name": "Fennec Market Hall",
+      "shelfCapacity": 350
+    },
+    {
+      "id": 10,
+      "name": "Date Palm Outfitter",
+      "shelfCapacity": 500
+    },
+    {
+      "id": 11,
+      "name": "Hoopoe Exchange",
+      "shelfCapacity": 270
+    },
+    {
+      "id": 12,
+      "name": "Date Palm Waystation",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 13,
+      "name": "Tamarisk Spice Vault",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 14,
+      "name": "Black Rock Salt Shop",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 15,
+      "name": "Scorpion Provision House",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 16,
+      "name": "Coriander Spice Vault",
+      "shelfCapacity": 350
+    },
+    {
+      "id": 17,
+      "name": "Sumac Exchange",
+      "shelfCapacity": 290
+    },
+    {
+      "id": 18,
+      "name": "Mirage Spice Vault",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 19,
+      "name": "Topaz Trade Depot",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 20,
+      "name": "Clove Market Hall",
+      "shelfCapacity": 270
+    },
+    {
+      "id": 21,
+      "name": "Mirage Night Market",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 22,
+      "name": "Sandstorm Night Market",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 23,
+      "name": "Moontrail Salt Shop",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 24,
+      "name": "Copper Trading Post",
+      "shelfCapacity": 500
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Obsidian Provisioners",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 20,
+      "capacity": 652
+    },
+    {
+      "id": 2,
+      "name": "Red Cliff Freight",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 25,
+      "capacity": 826
+    },
+    {
+      "id": 3,
+      "name": "Topaz Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 26,
+      "capacity": 849
+    },
+    {
+      "id": 4,
+      "name": "Sandsong Freight",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 725
+    },
+    {
+      "id": 5,
+      "name": "Viper Freight",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 21,
+      "capacity": 684
+    },
+    {
+      "id": 6,
+      "name": "Starlight Harvesters",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 18,
+      "capacity": 583
+    },
+    {
+      "id": 7,
+      "name": "Wadi Trade Combine",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 708
+    }
+  ],
+  "meta": {
+    "generator": "spice-agent/maps/generate.mjs",
+    "players": 8,
+    "seed": 2,
+    "overrides": {}
+  }
+}

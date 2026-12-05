@@ -1,0 +1,276 @@
+{
+  "name": "comp8-03",
+  "zones": [
+    {
+      "id": 1,
+      "name": "Cactus Plateau",
+      "population": 280,
+      "storeIds": [
+        17,
+        24,
+        6
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Ginger Basin",
+      "population": 270,
+      "storeIds": [
+        1,
+        3,
+        8,
+        16
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Scorpion Plateau",
+      "population": 380,
+      "storeIds": [
+        4,
+        22,
+        12
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Wayfarer Basin",
+      "population": 360,
+      "storeIds": [
+        5,
+        9,
+        20,
+        14
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Sagebrush Refuge",
+      "population": 490,
+      "storeIds": [
+        2,
+        4,
+        10,
+        21
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Stonewind Pass",
+      "population": 310,
+      "storeIds": [
+        2,
+        3,
+        19,
+        23
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Heat Haze Reach",
+      "population": 280,
+      "storeIds": [
+        5,
+        1,
+        15,
+        11
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Cumin Cistern",
+      "population": 310,
+      "storeIds": [
+        18,
+        13,
+        7
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "id": 1,
+      "name": "Jackal Water Market",
+      "shelfCapacity": 250
+    },
+    {
+      "id": 2,
+      "name": "Amber Trading Post",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 3,
+      "name": "Sand Sea Market Hall",
+      "shelfCapacity": 270
+    },
+    {
+      "id": 4,
+      "name": "Fenugreek Spice Vault",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 5,
+      "name": "Firelight Spice Vault",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 6,
+      "name": "Fenugreek Caravan Market",
+      "shelfCapacity": 250
+    },
+    {
+      "id": 7,
+      "name": "Dustveil Salt Shop",
+      "shelfCapacity": 280
+    },
+    {
+      "id": 8,
+      "name": "Oryx Waystation",
+      "shelfCapacity": 250
+    },
+    {
+      "id": 9,
+      "name": "Onyx Salt Shop",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 10,
+      "name": "Sandgrouse Spice Stall",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 11,
+      "name": "Travertine Market Hall",
+      "shelfCapacity": 250
+    },
+    {
+      "id": 12,
+      "name": "Starfall Trade Depot",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 13,
+      "name": "Agave Salt Shop",
+      "shelfCapacity": 280
+    },
+    {
+      "id": 14,
+      "name": "Daybreak Bazaar",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 15,
+      "name": "Falcon Dry Goods",
+      "shelfCapacity": 250
+    },
+    {
+      "id": 16,
+      "name": "Agave Spice Stall",
+      "shelfCapacity": 250
+    },
+    {
+      "id": 17,
+      "name": "Date Palm Exchange",
+      "shelfCapacity": 250
+    },
+    {
+      "id": 18,
+      "name": "Moonridge Trading Post",
+      "shelfCapacity": 280
+    },
+    {
+      "id": 19,
+      "name": "Sandstone Provision House",
+      "shelfCapacity": 270
+    },
+    {
+      "id": 20,
+      "name": "Dawnfire Dry Goods",
+      "shelfCapacity": 320
+    },
+    {
+      "id": 21,
+      "name": "Saltbush Dry Goods",
+      "shelfCapacity": 470
+    },
+    {
+      "id": 22,
+      "name": "Gazelle Salt Shop",
+      "shelfCapacity": 370
+    },
+    {
+      "id": 23,
+      "name": "Afterglow Provision House",
+      "shelfCapacity": 270
+    },
+    {
+      "id": 24,
+      "name": "Sundial Provision House",
+      "shelfCapacity": 250
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Caracal Provisioners",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 18,
+      "capacity": 602
+    },
+    {
+      "id": 2,
+      "name": "Topaz Carriers",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 25,
+      "capacity": 832
+    },
+    {
+      "id": 3,
+      "name": "Yucca Harvesters",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 26,
+      "capacity": 834
+    },
+    {
+      "id": 4,
+      "name": "Moontrail Trade Combine",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 21,
+      "capacity": 669
+    },
+    {
+      "id": 5,
+      "name": "Lantern Carriers",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 18,
+      "capacity": 601
+    },
+    {
+      "id": 6,
+      "name": "Sandalwood Spice Company",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 25,
+      "capacity": 828
+    },
+    {
+      "id": 7,
+      "name": "Dromedary Spice Company",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 20,
+      "capacity": 661
+    }
+  ],
+  "meta": {
+    "generator": "spice-agent/maps/generate.mjs",
+    "players": 8,
+    "seed": 3,
+    "overrides": {}
+  }
+}

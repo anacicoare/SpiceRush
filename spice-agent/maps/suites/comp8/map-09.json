@@ -1,0 +1,276 @@
+{
+  "name": "comp8-09",
+  "zones": [
+    {
+      "id": 1,
+      "name": "Pathfinder Pass",
+      "population": 340,
+      "storeIds": [
+        19,
+        20,
+        12
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Dromedary Basin",
+      "population": 240,
+      "storeIds": [
+        4,
+        8,
+        7
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Acacia Hollow",
+      "population": 290,
+      "storeIds": [
+        4,
+        5,
+        23,
+        21
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Anise Hollow",
+      "population": 480,
+      "storeIds": [
+        2,
+        3,
+        6,
+        9
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Nightwell Hollow",
+      "population": 340,
+      "storeIds": [
+        1,
+        5,
+        24,
+        15
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Quartz Cistern",
+      "population": 290,
+      "storeIds": [
+        1,
+        13,
+        18,
+        14
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Wayfarer Hollow",
+      "population": 450,
+      "storeIds": [
+        2,
+        3,
+        11,
+        16
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Cassia Ridge",
+      "population": 250,
+      "storeIds": [
+        17,
+        22,
+        10
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "id": 1,
+      "name": "Stonewind Waystation",
+      "shelfCapacity": 340
+    },
+    {
+      "id": 2,
+      "name": "Solstice Exchange",
+      "shelfCapacity": 450
+    },
+    {
+      "id": 3,
+      "name": "Ember Spice Stall",
+      "shelfCapacity": 450
+    },
+    {
+      "id": 4,
+      "name": "Flint Trading Post",
+      "shelfCapacity": 280
+    },
+    {
+      "id": 5,
+      "name": "Anise Trade Depot",
+      "shelfCapacity": 340
+    },
+    {
+      "id": 6,
+      "name": "Frankincense Spice Stall",
+      "shelfCapacity": 450
+    },
+    {
+      "id": 7,
+      "name": "Coriander Caravan Market",
+      "shelfCapacity": 220
+    },
+    {
+      "id": 8,
+      "name": "Clove Spice Stall",
+      "shelfCapacity": 220
+    },
+    {
+      "id": 9,
+      "name": "Siltstone Trading Post",
+      "shelfCapacity": 450
+    },
+    {
+      "id": 10,
+      "name": "Sandstone Night Market",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 11,
+      "name": "Suntrail Trade Depot",
+      "shelfCapacity": 450
+    },
+    {
+      "id": 12,
+      "name": "Sumac Night Market",
+      "shelfCapacity": 350
+    },
+    {
+      "id": 13,
+      "name": "Equinox Spice Stall",
+      "shelfCapacity": 280
+    },
+    {
+      "id": 14,
+      "name": "Sandstorm Provision House",
+      "shelfCapacity": 280
+    },
+    {
+      "id": 15,
+      "name": "Sandstorm Dry Goods",
+      "shelfCapacity": 340
+    },
+    {
+      "id": 16,
+      "name": "Dustrose Provision House",
+      "shelfCapacity": 450
+    },
+    {
+      "id": 17,
+      "name": "Nightwell Water Market",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 18,
+      "name": "Agave Night Market",
+      "shelfCapacity": 280
+    },
+    {
+      "id": 19,
+      "name": "Ginger Trade Depot",
+      "shelfCapacity": 350
+    },
+    {
+      "id": 20,
+      "name": "Fennec Salt Shop",
+      "shelfCapacity": 350
+    },
+    {
+      "id": 21,
+      "name": "Falcon Outfitter",
+      "shelfCapacity": 280
+    },
+    {
+      "id": 22,
+      "name": "Nutmeg Water Market",
+      "shelfCapacity": 230
+    },
+    {
+      "id": 23,
+      "name": "Badlands Night Market",
+      "shelfCapacity": 280
+    },
+    {
+      "id": 24,
+      "name": "Horizon Outfitter",
+      "shelfCapacity": 340
+    }
+  ],
+  "suppliers": [
+    {
+      "id": 1,
+      "name": "Gypsum Spice Company",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 21,
+      "capacity": 695
+    },
+    {
+      "id": 2,
+      "name": "Sandstorm Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 727
+    },
+    {
+      "id": 3,
+      "name": "Nutmeg Supply Cooperative",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 20,
+      "capacity": 666
+    },
+    {
+      "id": 4,
+      "name": "Sandsong Freight",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 24,
+      "capacity": 798
+    },
+    {
+      "id": 5,
+      "name": "Siltstone Spice Company",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 22,
+      "capacity": 708
+    },
+    {
+      "id": 6,
+      "name": "Siltstone Freight",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 19,
+      "capacity": 617
+    },
+    {
+      "id": 7,
+      "name": "Badlands Harvesters",
+      "productCategory": "PRODUCE",
+      "qualityTier": "STANDARD",
+      "price": 25,
+      "capacity": 816
+    }
+  ],
+  "meta": {
+    "generator": "spice-agent/maps/generate.mjs",
+    "players": 8,
+    "seed": 9,
+    "overrides": {}
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "spice-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Autonomous Spice Rush bot, offline simulator and live arena harness (zero dependencies).",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "bot": "node src/runner.mjs",
+    "sim": "node sim/tournament.mjs",
+    "arena": "node arena/live-arena.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}
