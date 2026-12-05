@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spice Rush — our strategy (economist-v9), explained</title>
+<style>
+  :root {
+    --bg: #14100c; --panel: #1f1912; --panel2: #2a2118; --ink: #f3e9da; --muted: #b9a88f;
+    --amber: #f0a43a; --sand: #d9b77e; --green: #7fc97f; --red: #e9776b; --blue: #7fb2e5; --line: #3a2f23;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--blue); } a:hover { color: var(--amber); }
+  .layout { display: grid; grid-template-columns: 260px 1fr; max-width: 1400px; margin: 0 auto; }
+  nav { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 26px 16px; border-right: 1px solid var(--line); }
+  nav .brand { color: var(--amber); font-weight: 700; font-size: 18px; margin-bottom: 12px; }
+  nav a { display: block; color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: 6px; font-size: 14.5px; }
+  nav a.sub { padding-left: 22px; font-size: 13.5px; }
+  nav a:hover { color: var(--ink); background: var(--panel); }
+  main { padding: 30px 48px 90px; min-width: 0; max-width: 1120px; }
+  section { padding-top: 12px; margin-bottom: 26px; }
+  h1 { font-size: 42px; margin: 0 0 8px; color: var(--amber); letter-spacing: -0.5px; }
+  h2 { font-size: 29px; margin: 0 0 8px; color: var(--amber); border-top: 1px solid var(--line); padding-top: 22px; }
+  h3 { font-size: 19px; margin: 20px 0 8px; color: var(--sand); }
+  .kicker { text-transform: uppercase; letter-spacing: 2px; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 14px; }
+  p { margin: 7px 0; } ul, ol { margin: 6px 0; padding-left: 24px; } li { margin: 4px 0; }
+  code { background: var(--panel2); padding: 1px 6px; border-radius: 4px; font-size: 0.88em; color: var(--sand); }
+  pre { background: #0f0c09; border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; overflow: auto;
+    font-size: 13.8px; line-height: 1.5; color: #e9dcc6; margin: 8px 0; }
+  pre .c { color: #8f8069; } pre .k { color: var(--amber); } pre .s { color: var(--green); }
+  .codehead { font-size: 13px; color: var(--muted); margin: 12px 0 -4px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 6px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--sand); font-weight: 600; background: var(--panel); }
+  .grid { display: grid; gap: 14px; } .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  .card h3 { margin-top: 0; }
+  .note { background: var(--panel); border-left: 4px solid var(--amber); border-radius: 6px; padding: 10px 14px; margin: 12px 0; }
+  .note.good { border-left-color: var(--green); } .note.warn { border-left-color: var(--red); }
+  .doc { background: rgba(127,178,229,.08); border-left: 4px solid var(--blue); border-radius: 6px; padding: 9px 14px; margin: 10px 0; font-size: 15.5px; }
+  .doc b.src { color: var(--blue); }
+  .flow { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; margin: 10px 0; }
+  .flow .step { flex: 1 1 150px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 15px; }
+  .flow .step b { color: var(--amber); display: block; }
+  .flow .arrow { align-self: center; color: var(--muted); }
+  .small { font-size: 13.5px; color: var(--muted); }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: rgba(240,164,58,.18); color: var(--amber); }
+  @media (max-width: 1050px) { .layout { grid-template-columns: 1fr; } nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    .g2, .g3 { grid-template-columns: 1fr; } main { padding: 20px; } }
+  @media print { body { background: #fff; color: #111; } nav { display: none; } .layout { display: block; }
+    .card, pre, .note, .doc, th, .flow .step { background: #f6f1ea; color: #111; border-color: #ddd; }
+    h1, h2 { color: #b5650d; } h3, th, code { color: #6b4a1c; } .lead, .kicker, .small { color: #555; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">economist-v9 explained</div>
+  <a href="#tldr">In one minute</a>
+  <a href="#start">Competition day: how to start</a>
+  <a href="#start-docs" class="sub">Where the docs say so</a>
+  <a href="#lifecycle" class="sub">What happens after start</a>
+  <a href="#rules">Game rules we rely on</a>
+  <a href="#overview">Strategy overview</a>
+  <a href="#auction">Part 1 · Auction</a>
+  <a href="#value" class="sub">Valuing every shop</a>
+  <a href="#target" class="sub">Which shops, how much</a>
+  <a href="#anchor" class="sub">Cheap first shop (anchor)</a>
+  <a href="#timing" class="sub">Last-moment bids</a>
+  <a href="#tie" class="sub">Tie-break top-up</a>
+  <a href="#panic" class="sub">Never end without a shop</a>
+  <a href="#playing">Part 2 · Running the shops</a>
+  <a href="#length" class="sub">Learning the game length</a>
+  <a href="#price" class="sub">Pricing</a>
+  <a href="#raid" class="sub">Rating raid</a>
+  <a href="#supply" class="sub">Supply contracts</a>
+  <a href="#cancel" class="sub">Cancellations</a>
+  <a href="#safety">Part 3 · Safety nets</a>
+  <a href="#params">Parameters</a>
+  <a href="#code">Code map</a>
+  <a href="#glossary">Glossary</a>
+  <a href="#more">Further reading</a>
+</nav>
+<main>
+
+<section id="tldr">
+  <div class="kicker">The Spice Rush · team bot · default strategy <code>champion</code> = <code>economist-v9</code></div>
+  <h1>Our strategy, explained</h1>
+  <p class="lead">How the bot decides what to bid, what to charge and what to order, why, where the rules come from, and how to start it on competition day.</p>
+  <div class="grid g3">
+    <div class="card"><h3>1 · Buy the right shops</h3>Before round 1 the bot values <b>all 40 shops</b> from the zone map and bids only on the most valuable ones still for sale, with a cheap "anchor" shot first.</div>
+    <div class="card"><h3>2 · Spend on two good shops</h3>≈ 10k (anchor) or ≈ 50k (top-3 shop) for shop #1, then up to ≈ 90k for the best shop left. One sealed bid per round, fired ≈ 0.25 s before the deadline, with an odd top-up so ties go our way.</div>
+    <div class="card"><h3>3 · Run them profitably, never go broke</h3>Profit-maximising prices with a mid-game price cut that wins rating (and customers) from rivals, supply sized to demand, refunds collected by cancelling, and a cash floor that is never spent.</div>
+  </div>
+  <p class="small">Results (500-tick games, 21 bots, length unknown): 80–84% wins vs standard fields, 55–63% when rivals copy exact valuation, 0 bankruptcies / 0 rounds without a shop. Details: <a href="results-summary.html">results-summary.html</a>.</p>
+</section>
+
+<section id="start">
+  <h2>Competition day: how to start</h2>
+  <p>Requirements: Node.js ≥ 22 (no <code>npm install</code>, zero dependencies), our team API key and the competition server URL from the organizers.</p>
+<pre><span class="c"># 1. latest code + sanity check</span>
+cd ~/Projects/SpiceRush && git pull
+cd spice-agent && npm test                       <span class="c"># expect: pass 16, fail 0</span>
+
+<span class="c"># 2. credentials (given by the organizers)</span>
+export SPICE_API_KEY=<span class="s">&lt;our-team-key&gt;</span>
+export SPICE_SERVER=<span class="s">https://&lt;competition-server&gt;</span>
+
+<span class="c"># 3. optional: connectivity + latency check (expect 200 and a small time)</span>
+curl -s -o /dev/null -w '%{http_code} %{time_total}s\n' "$SPICE_SERVER/game/state" -H "X-Api-Key: $SPICE_API_KEY"
+
+<span class="c"># 4. start the bot while the game is in LOBBY; it plays all 3 rounds</span>
+caffeinate -i node src/runner.mjs --stay 2&gt;&gt; bot.log
+
+<span class="c"># 5. second terminal: watch it</span>
+tail -f bot.log</pre>
+  <table>
+    <tr><th style="width:230px">part</th><th>what it does</th></tr>
+    <tr><td><code>SPICE_API_KEY</code> / <code>--api-key</code></td><td>Sent as the <code>X-Api-Key</code> header on every request and on the event stream (<a href="src/client.mjs">client.mjs</a>).</td></tr>
+    <tr><td><code>SPICE_SERVER</code> / <code>--server</code></td><td>Base URL of the competition server (default <code>http://localhost:8080</code>, <a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/runner.mjs#L22">runner.mjs line 22</a>).</td></tr>
+    <tr><td><code>--stay</code></td><td>After a round ends (FINISHED) the bot waits for the next LOBBY, resets and plays again (<a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/runner.mjs#L568-L572">runner.mjs 568–572</a>). Needed for 3 rounds.</td></tr>
+    <tr><td><i>no</i> <code>--strategy</code></td><td>Default is <code>champion</code>, which maps to <code>economist-v9</code> (<a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/index.mjs#L48">index.mjs line 48</a>).</td></tr>
+    <tr><td><i>no</i> <code>--playing-ticks</code></td><td>The exact length is unknown ("around 500"); the bot reads it from the server at the first playing tick (<a href="#length">see below</a>). Tested 400–600 ticks: a hint makes no difference.</td></tr>
+    <tr><td><code>caffeinate -i</code></td><td>macOS: keeps the Mac awake while the bot runs. Keep the lid open and the charger plugged in.</td></tr>
+    <tr><td><code>2&gt;&gt; bot.log</code></td><td>The log goes to stderr; this appends it to a file. A JSON result line per round goes to stdout.</td></tr>
+  </table>
+  <div class="note warn"><b>Rules:</b> run <b>exactly one</b> copy per API key (the server keeps one stream per key; a second copy would kick the first and both would trade) · start it <b>before</b> the auction · if it crashes, run the same command again (it resumes mid-auction / mid-game) · never point <code>arena/live-arena.mjs</code> at the competition server (it uses the admin API). Fallback strategy: <code>--strategy economist-v7</code>.</div>
+
+  <h3 id="start-docs">Where the official documentation says this is how it's done</h3>
+  <p>The organizers do not prescribe a specific program; they prescribe the <b>protocol</b>: a pre-issued API key sent as a header, the organizers' server, and connecting during LOBBY before the auction. Our command implements exactly that. Links go to the organizers' docs in this repo (<a href="../docs/GAME_MANUAL.md">docs/GAME_MANUAL.md</a>, <a href="../README.md">README.md</a>, <a href="../playbot/README.md">playbot/README.md</a>), also on <a href="https://github.com/lmarsanu/SpiceRush">github.com/lmarsanu/SpiceRush</a>.</p>
+  <table>
+    <tr><th style="width:260px">what we do</th><th>official source (quote)</th></tr>
+    <tr><td>Use the organizers' server on the day</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L23">GAME_MANUAL, "How the Competition Works"</a>: <i>"On competition day the organizers run the authoritative server and choose its game configuration."</i></td></tr>
+    <tr><td>Server URL + team key as parameters</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/README.md?plain=1#L78">README, "2. Team API keys"</a>: <i>"For a hosted server, use its HTTPS URL and the credentials issued for that environment."</i> · <a href="https://github.com/anacicoare/SpiceRush/blob/main/playbot/README.md?plain=1#L15">playbot/README</a>: <i>"For another server/team, use <code>--server https://YOUR_SERVER --api-key YOUR_TEAM_KEY</code>."</i> (our runner uses the same two flags).</td></tr>
+    <tr><td><code>X-Api-Key</code> header everywhere, incl. the stream</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L33-L43">GAME_MANUAL, "Your Team and API Key"</a>: <i>"Your team is pre-registered … Send the key as a header on every request: <code>X-Api-Key: &lt;your-api-key&gt;</code> … Use the header for the SSE stream too."</i></td></tr>
+    <tr><td>Start during LOBBY: identify, then open the stream</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L75-L80">GAME_MANUAL, "LOBBY"</a>: <i>"Call <code>GET /teams/me</code> to mark your team active (identified), then open <code>GET /stream</code> to become connected … Connect before the auction so you can bid in every round."</i> Our <code>bootstrap()</code> calls <code>/teams/me</code> first, then the stream (<a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/runner.mjs#L151">runner.mjs 151</a>, <a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/runner.mjs#L701">701</a>).</td></tr>
+    <tr><td>The organizers start the auction; PLAYING starts by itself</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L63-L71">GAME_MANUAL, "Phases"</a>: <i>"The server advances automatically to PLAYING when all rounds close and to FINISHED after the configured <code>playingTicks</code>."</i> · <a href="https://github.com/anacicoare/SpiceRush/blob/main/README.md?plain=1#L96">README, "Running order"</a>: <i>"the organizer decides when to start the auction."</i></td></tr>
+    <tr><td>Read state at startup and on reconnect; one stream per key</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L71">GAME_MANUAL, "Phases"</a>: <i>"Read <code>GET /game/state</code> at startup and reconnect."</i> · <a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L135-L161">"Connecting — SSE Stream"</a>: <i>"Connect and reconnect with backoff … One stream per key — a new open replaces the old."</i></td></tr>
+    <tr><td>Pace off events, not our own clock</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L5">GAME_MANUAL intro</a>: <i>"react to server events rather than a fixed clock of your own."</i> · <a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L98">"PLAYING"</a>: <i>"pace off <code>tick</code> events."</i></td></tr>
+    <tr><td>Don't hard-code the map</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L27">GAME_MANUAL</a>: <i>"Do not hardcode the map … Discover zones, populations, stores, shelf capacities and suppliers at runtime."</i></td></tr>
+  </table>
+  <p class="small">Not in the written docs (organizer answers on Discord): 3 rounds on 3 different maps, exactly 40 stores, max 2 per team, ~500 ticks of 2 s ("do not rely on it"), ~10 s sequential auction rounds, rivals' prices not visible, keep ticks / API key / base URL configurable.</p>
+
+  <h3 id="lifecycle">What happens after you press Enter</h3>
+  <div class="flow">
+    <div class="step"><b>1 · Bootstrap</b><code>/teams/me</code>, <code>/game/state</code>, <code>/suppliers</code>, every <code>/stores/{id}</code>. Retries with backoff; exits with code 2 only if the key is rejected.</div><div class="arrow">→</div>
+    <div class="step"><b>2 · Stream</b>Opens <code>/stream</code>; logs <code>stream connected</code>; waits in LOBBY.</div><div class="arrow">→</div>
+    <div class="step"><b>3 · Auction</b>Values all shops; one bid per chosen round ≈ 0.25 s before close; sets a safe price as soon as it owns a shop.</div><div class="arrow">→</div>
+    <div class="step"><b>4 · Playing</b>Probes the game length at tick 0, then every tick: prices, cancellations, new contracts.</div><div class="arrow">→</div>
+    <div class="step"><b>5 · Finished</b>Logs <code>FINISHED position=…</code>; with <code>--stay</code> waits for the next LOBBY (<code>new lobby — resetting</code>).</div>
+  </div>
+</section>
+
+<section id="rules">
+  <h2>Game rules the strategy relies on</h2>
+  <p>Every decision below follows from these rules (verified against the server code, see <a href="../.github/copilot-instructions.md">copilot-instructions.md</a>).</p>
+  <table>
+    <tr><th style="width:240px">rule</th><th>formula / fact</th><th style="width:220px">source</th></tr>
+    <tr><td>Score</td><td>cash + stock × cheapest supplier price + refund value of open contracts. <b>The shop's purchase price is gone.</b></td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L47-L61">Manual: The Goal</a></td></tr>
+    <tr><td>Who gets customers</td><td>Each zone's population is split between <b>owned</b> shops in that zone by rating: <code>customers = round(pop × rating / Σ ratings)</code>. A shop serving several zones collects from each.</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L234-L252">Manual: How Customers Shop</a></td></tr>
+    <tr><td>Demand vs price</td><td><code>maxDemand = round(customers × 1.5)</code>; <code>willing = round(maxDemand × max(0, 1 − price / R))</code>, <code>R = 3 × average supplier price</code> (the "reservation price": nobody buys above it).</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L238-L242">Manual: demand formula</a></td></tr>
+    <tr><td>Rating</td><td>Goes up when you serve most willing buyers and price below the zone average; down on stockouts. Higher rating → bigger share of the zone next tick.</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L254-L296">Manual: How Ratings Work</a></td></tr>
+    <tr><td>Zone ↔ shop map</td><td><code>GET /game/state</code> → <code>zones[].storeIds</code>: known in the LOBBY, before any auction round.</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L298-L304">Manual: The Map</a></td></tr>
+    <tr><td>Auction</td><td>Sequential rounds; a bid must be <b>strictly higher</b> (equal bids rejected); you can't raise your own leading bid; 500 ms cooldown; <b>deadlines never extend</b>; changes broadcast every ~250 ms; winner pays its bid.</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L82-L92">Manual: AUCTION</a></td></tr>
+    <tr><td>Contracts</td><td>Fully prepaid; max duration = 10% of the game's ticks (over the cap → 400 "must not exceed the limit of N ticks"); queued contracts activate highest <code>offeredPrice</code> first; deliveries capped by free shelf space (overflow lost).</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L163-L215">Manual: Supplier Contracts</a></td></tr>
+    <tr><td>Cancel refund</td><td>80% of the remaining paid value (ACTIVE: from activation; QUEUED: full).</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L195-L207">Manual: Contract lifecycle</a></td></tr>
+    <tr><td>Losing a round</td><td>No shop → <b>DNQ</b>, ranked below every team that had a shop in all rounds. Balance 0 → bankrupt (our team rule: treat as a loss).</td><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L119-L133">Manual: FINISHED</a></td></tr>
+  </table>
+</section>
+
+<section id="overview">
+  <h2>Strategy overview</h2>
+  <div class="flow">
+    <div class="step"><b>Value all 40 shops</b>expected profit over the game, from zone populations and competition</div><div class="arrow">→</div>
+    <div class="step"><b>Rank remaining shops</b>re-ranked every round among shops not yet sold</div><div class="arrow">→</div>
+    <div class="step"><b>Shop #1</b>top 3 → bid ≈ 50k · top 8 → cheap anchor ≤ ≈ 10k</div><div class="arrow">→</div>
+    <div class="step"><b>Shop #2</b>best remaining (top 2 after an anchor) → up to ≈ 90k</div><div class="arrow">→</div>
+    <div class="step"><b>Play ~500 ticks</b>profit-max price − rating raid, supply = demand, cancel for refunds, cash floor</div>
+  </div>
+  <p>The code lives in one file, <a href="src/strategies/economist-v9.mjs">src/strategies/economist-v9.mjs</a>. It is <b>pure</b>: it receives a read-only view of the world and returns a list of actions (<code>bid</code>, <code>price</code>, <code>contract</code>, <code>cancel</code>); the runner (<a href="src/runner.mjs">src/runner.mjs</a>) does all network IO. Interface: <a href="src/strategies/README.md">src/strategies/README.md</a>. The same strategy runs unchanged in the offline simulator, which is how it was tuned.</p>
+  <p class="small">Lineage: v4 (sound operations, flat bid caps) → v5 (exact shop valuation, top-k targeting) → v6 (no-shop safety) → v7 (budget split) → v8 (tie-break) → <b>v9 (cheap anchor)</b>. Each file's header comment describes what it added.</p>
+</section>
+
+<section id="auction">
+  <h2>Part 1 · The auction</h2>
+
+  <h3 id="value">1.1 · Valuing every shop</h3>
+  <p>For each shop the bot estimates the profit per tick it will make, then multiplies by the ticks left, with a 25% safety haircut:</p>
+  <ul>
+    <li><b>Customers per zone</b> ≈ population ÷ (1 + other shops expected to be owned in that zone). Already-sold shops count as 1, unsold ones as the probability they will be owned.</li>
+    <li><b>Margin</b> at the profit-maximising price for the linear demand curve: per customer, <code>(R − u)² / (4R)</code>, where <code>u</code> is our unit cost.</li>
+    <li>Summed over every zone the shop serves, capped by shelf capacity.</li>
+  </ul>
+  <p class="codehead"><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L298-L340">economist-v9.mjs · storeValue()</a> (excerpt)</p>
+<pre><span class="k">const</span> margin = ((R - u) * (R - u)) / (4 * R);      <span class="c">// profit per customer at the best price</span>
+<span class="k">for</span> (<span class="k">const</span> z <span class="k">of</span> zones) {                            <span class="c">// every zone this shop serves</span>
+  <span class="k">let</span> others = ctx.extraPerZone * ctx.ratio;
+  <span class="k">for</span> (<span class="k">const</span> sid <span class="k">of</span> z.storeIds) {                    <span class="c">// competitors in the zone</span>
+    <span class="k">if</span> (sid === round.storeId) <span class="k">continue</span>;
+    <span class="k">const</span> s = ctx.storeById.get(sid);
+    <span class="k">if</span> (s?.owner) others += 1;                       <span class="c">// already sold: a sure rival</span>
+    <span class="k">else if</span> (!ctx.closedStores.has(sid)) others += ctx.ratio;  <span class="c">// may still be bought</span>
+  }
+  <span class="k">const</span> customers = z.population / (1 + others);
+  perTick += dpc * customers * margin;
+}
+<span class="c">// V = haircut (0.75) × perTick × ticks left</span></pre>
+  <div class="note">Why it matters: most rival bots bid by how much cash they have, not by shop quality. A shop alone in a big zone, or serving 2–3 zones, can earn twice as much as an average shop, and prices fall over the auction while quality doesn't.</div>
+
+  <h3 id="target">1.2 · Which shops we bid on, and how much</h3>
+  <p>Each round, the shop is ranked against all shops <b>not yet sold</b> (<a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L342-L354"><code>poolRank()</code></a>). Then <a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L362-L416"><code>bidCap()</code></a> decides:</p>
+  <table>
+    <tr><th>situation</th><th>bid on</th><th>maximum bid</th></tr>
+    <tr><td>no shop yet</td><td>rank ≤ 3 (<code>k1</code>)</td><td>min(value, cash − 50% of start) ≈ <b>50k</b></td></tr>
+    <tr><td>no shop yet, rank 4–8</td><td>cheap "anchor" (see 1.3)</td><td>≤ 10% of start ≈ <b>10k</b></td></tr>
+    <tr><td>own 1 shop (bought as top-3)</td><td>rank 1 only (<code>k2</code>)</td><td>min(value, cash − 8% of start) ≈ everything above <b>8k</b></td></tr>
+    <tr><td>own 1 anchor shop</td><td>rank ≤ 2 (<code>anchorK2</code>)</td><td>same, ≈ <b>90k</b></td></tr>
+    <tr><td>own 2 shops</td><td colspan="2">nothing (max 2 per team)</td></tr>
+  </table>
+<p class="codehead"><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L373-L378">economist-v9.mjs · bidCap()</a> (excerpt)</p>
+<pre><span class="k">const</span> k = ctx.myOwned === 0 ? <span class="k">this</span>.p.k1 : anchored ? <span class="k">this</span>.p.anchorK2 : <span class="k">this</span>.p.k2;
+target = <span class="k">this</span>.poolRank(view, round, ctx) &lt;= k;
+cap = target
+  ? Math.min(V, bal - start * (<span class="k">this</span>.p.opsRes + (ctx.myOwned === 0 ? <span class="k">this</span>.p.s2Res : 0)))
+  : 0;                                    <span class="c">// non-targets: no bid at all</span></pre>
+  <p><b>Why ≈ 50k for shop #1:</b> it's first-price (you pay what you bid), so overpaying for shop #1 leaves too little to win a good shop #2. In simulation, every attempt to pay more for shop #1 lowered the win rate. <i>Two good shops beat one great one.</i></p>
+
+  <h3 id="anchor">1.3 · The cheap first shop ("anchor", new in v9)</h3>
+  <p>When many rivals value shops exactly like us, they all wait for the same top-3 shops and bid ≈ 50k each, while good shops ranked 4–8 go unbid or very cheap early, and late shopless bots panic-pay ≈ 90k. v9 exploits that:</p>
+  <ol>
+    <li>While we have no shop, any shop ranked ≤ 8 gets <b>one cheap shot</b>: about 25% above the current high bid, never above 10% of starting cash (≈ 10k).</li>
+    <li>Once we own only that anchor, we bid <b>all cash except the 8k reserve</b> on any top-2 remaining shop, outbidding rivals whose budgets are already spent.</li>
+  </ol>
+<p class="codehead"><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L393-L399">economist-v9.mjs · bidCap() anchor</a></p>
+<pre><span class="k">if</span> (!target &amp;&amp; ctx.myOwned === 0 &amp;&amp; <span class="k">this</span>.p.anchor &gt; 0 &amp;&amp; !ctx.panic) {
+  <span class="k">const</span> rank = <span class="k">this</span>.poolRank(view, round, ctx);
+  <span class="k">if</span> (rank &lt;= <span class="k">this</span>.p.anchorRank /* 8 */) {
+    cap = Math.max(cap, Math.min(V, <span class="k">this</span>.p.anchor /* 0.1 */ * start, bal - start * <span class="k">this</span>.p.opsRes));
+    anchor = <span class="k">true</span>;
+  }
+}</pre>
+  <p class="small">Effect (240 simulated games where rivals copy our valuation): v7 12.5% → v9 54.6% wins. In normal fields: no change.</p>
+
+  <h3 id="timing">1.4 · One sealed bid at the last moment</h3>
+  <p>The bot never leads early (that only reveals interest and invites counter-bids). It fires <b>one</b> bid when about <b>0.25 s</b> are left (<a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L480"><code>window</code></a>, <code>snipeMinMs</code> = 250, widened by half the measured round-trip time). Rivals see bids only through the ~250 ms broadcast, and deadlines never extend, so they usually can't answer. The runner polls every few ms near the deadline and corrects for clock offset and Node timer lateness (<a href="src/runner.mjs">runner.mjs</a> <code>scheduleAuction()</code>).</p>
+  <p class="small">Live measurement: bids sent with ≈ 250 ms left, accepted with ≈ 240 ms left (local server). Over the internet, the round-trip time eats into that margin, which is why the window grows with measured latency.</p>
+
+  <h3 id="tie">1.5 · Tie-break top-up (v8, included in v9)</h3>
+  <p>An equal bid is rejected, so the <b>first</b> of two equal bids wins. Since budgets like 50,000 are round numbers, every bid gets a small odd top-up: <b>101–499 coins</b>, never a multiple of 5, fixed per game from a hash of our team name and the map (copies of the bot under other names get different values).</p>
+<p class="codehead"><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L423-L443">economist-v9.mjs · tieTopUp() / topUp()</a></p>
+<pre><span class="k">let</span> h = 0x811c9dc5;                                    <span class="c">// FNV-1a hash</span>
+<span class="k">for</span> (<span class="k">const</span> ch <span class="k">of</span> <span class="s">`${view.me.name}|${ids}`</span>) h = Math.imul(h ^ ch.charCodeAt(0), 0x01000193) &gt;&gt;&gt; 0;
+<span class="k">let</span> v = lo + (h % (hi - lo + 1));                       <span class="c">// 101..499, then skip multiples of 5</span>
+...
+<span class="c">// never below the original amount, never above balance − cash floor or maxBid</span>
+<span class="k">return</span> Math.max(amount, Math.floor(Math.min(amount + add, limit)));</pre>
+
+  <h3 id="panic">1.6 · Never end without a shop</h3>
+  <p>Ending a round with no shop (DNQ) ranks us below every team with a shop. While shopless, the bot counts how many teams in the <b>whole roster</b> still have no shop. When the rounds left get close to that number (or ≤ 3 rounds remain), <b>panic mode</b> bids on every shop: it starts above recent closing prices, rises 50% per lost round, and offers 90% of cash in the last round (<a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L405-L414">bidCap panic</a>). Result: 0 shopless rounds in every test.</p>
+</section>
+
+<section id="playing">
+  <h2>Part 2 · Running the shops (PLAYING)</h2>
+  <p>Every tick, <a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L560"><code>onTick()</code></a> does, per shop: (1) cancel queued contracts that missed activation, (2) cancel last deliveries that aren't needed, (3) set the price for the next tick, (4) order supply for two ticks ahead.</p>
+
+  <h3 id="length">2.1 · Learning the game length (why no <code>--playing-ticks</code>)</h3>
+  <p>The game length isn't exposed, but the contract cap is 10% of it. At the first playing tick the runner submits one deliberately too-long contract; the server rejects it with <i>"must not exceed the limit of N ticks"</i>, so the game has <code>10·N … 10·N + 9</code> ticks (e.g. 50 → 500–509).</p>
+<p class="codehead"><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/runner.mjs#L462-L492">runner.mjs · probeMaxDuration()</a> (excerpt)</p>
+<pre><span class="k">await</span> client.submitContract({ supplierId: sup.id, storeId: myStore.id, quantityPerTick: 1,
+                             offeredPrice: sup.price, durationTicks: 2_000_000_000 });
+...
+<span class="k">const</span> m = <span class="s">/limit of (\d+) ticks/</span>.exec(e.body?.error ?? <span class="s">''</span>);   <span class="c">// "… limit of 50 ticks"</span>
+<span class="k">const</span> lo = Math.round(maxDur / frac);                        <span class="c">// 50 / 0.1 = 500</span>
+<span class="k">const</span> hi = Math.ceil((maxDur + 1) / frac) - 1;                <span class="c">// 509</span></pre>
+  <p>Source of the rule: <a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L184">Manual line 184</a> (<i>"durationTicks ≤ … floor(playingTicks × maxContractDurationFraction) … Over the cap → 400 naming the limit"</i>). Everything that depends on the length (contract durations, price taper, end-game) runs after this, with the true length. Tested 400–600 ticks: no difference vs knowing it.</p>
+
+  <h3 id="price">2.2 · Pricing</h3>
+  <ul>
+    <li><b>Base price P*</b> = the integer price that maximises <code>(price − unit cost) × willing demand</code> (<a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/econ.mjs#L54-L63"><code>profitMaxPrice()</code></a>), roughly halfway between our cost and R.</li>
+    <li><b>Don't run out:</b> if the stock we'll have next tick is less than demand at that price, raise the price to the <a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/econ.mjs#L42-L52"><code>clearingPrice()</code></a> that sells exactly what we have (stockouts cost rating).</li>
+    <li><b>Nothing to sell:</b> price = R (zero demand, so no stockout penalty).</li>
+    <li><b>During the auction:</b> as soon as we own a shop, its price is set to R, so nothing sells at 0 before supply arrives (<a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L102">Manual: "stock with no price sells for free"</a>).</li>
+    <li><b>Last tick:</b> never below ⌈(R + cheapest supplier price) / 2⌉.</li>
+  </ul>
+<p class="codehead"><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/econ.mjs#L34-L63">econ.mjs</a> (mirrors the server's demand formula)</p>
+<pre><span class="k">export function</span> willingDemand(pools, price, reservation) {
+  <span class="k">const</span> frac = Math.max(0, 1 - price / reservation);
+  <span class="k">let</span> w = 0;
+  <span class="k">for</span> (<span class="k">const</span> p <span class="k">of</span> pools) w += jround(p * frac);       <span class="c">// one pool per zone, like the server</span>
+  <span class="k">return</span> w;
+}
+<span class="k">export function</span> profitMaxPrice(pools, unitCost, reservation) {
+  <span class="c">// try every integer price, keep the one with the highest (p − cost) × demand</span>
+}</pre>
+
+  <h3 id="raid">2.3 · The rating raid (long games)</h3>
+  <p>For most of a ~500-tick game, the bot sells <b>below</b> P*: it gives away 58% of its margin, tapering to zero over the last 600 ticks, and returns to P* for the last 50 ticks. Cheaper than rivals → rating goes up and theirs goes down → a bigger share of every zone's customers for the rest of the game. It stops cutting when we're the only seller, or when we dominate (our rating ≥ 4.9 and every rival ≤ 1.5). Price rises are ramped so the supply chain can catch up.</p>
+<p class="codehead"><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L523-L558">economist-v9.mjs · raidPrice()</a> (excerpt)</p>
+<pre><span class="k">let</span> target = Pstar;
+<span class="k">if</span> (!lone &amp;&amp; rem &gt;= p.endStatic /* 50 */) {
+  <span class="k">if</span> (st.dominant) target = Pstar - p.holdCut;
+  <span class="k">else</span> target = Math.round(Pstar - p.raidDepth /* 0.58 */ * (Pstar - u) * Math.min(1, rem / p.raidHorizon /* 600 */));
+  target = Math.max(Math.ceil(u), target);                 <span class="c">// never below unit cost</span>
+}</pre>
+  <p class="small">Measured: turning the raid off dropped the win rate from 87% to 39%. It's the single most important operating rule.</p>
+
+  <h3 id="supply">2.4 · Supply contracts</h3>
+  <ul>
+    <li><b>Quantity:</b> demand expected at our target price two ticks ahead × 1.05, minus what's already arriving and what's on the shelf, never more than the shelf can hold (overflow is lost).</li>
+    <li><b>Duration:</b> up to 15 ticks (and never past the end of the game). When cash is short, shorter contracts first, smaller quantity second.</li>
+    <li><b>Suppliers:</b> cheapest first; at tick 0 the order is split across up to 3 cheap suppliers. When capacity is contested we offer 1–2 coins above list so ours activate first (the server activates highest <code>offeredPrice</code> first).</li>
+    <li><b>Budget:</b> cash split evenly across our shops; never below the cash floor.</li>
+  </ul>
+  <p class="small">Code: <a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L560">onTick() step 4</a> and <code>pickOrders()</code> just below it.</p>
+
+  <h3 id="cancel">2.5 · Cancellations (collecting refunds)</h3>
+  <ul>
+    <li><b>Stuck in the queue:</b> a contract still QUEUED one tick after submission is cancelled (80% back, since QUEUED is refunded on the full value) and re-ordered from another supplier at list + 1. That supplier is avoided for 3 ticks.</li>
+    <li><b>Last delivery:</b> just before a contract ends, its final delivery is cancelled if the refund is worth more than what those units would sell for (e.g. a replacement contract already covers demand, or the shelf is full).</li>
+  </ul>
+</section>
+
+<section id="safety">
+  <h2>Part 3 · Safety nets</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Never bankrupt</h3>
+      <p>Cash floor = max(500, 1% of start) = <b>1,000 coins</b>. The strategy never plans spending below it, and the runner checks again before every contract and bid (<a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/runner.mjs#L110-L115"><code>minCash()</code></a>, <a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/runner.mjs#L298-L302"><code>bidLimit()</code></a>). Log line: <code>GUARD skipped contract …</code> (normal).</p>
+    </div>
+    <div class="card">
+      <h3>Never shopless</h3>
+      <p>Panic mode (1.6). The log prints <code>NO STORE OWNED</code> at PLAYING start if it ever fails (it never has in testing).</p>
+    </div>
+    <div class="card">
+      <h3>Disconnects and crashes</h3>
+      <p>Stream reconnects with backoff and after 35 s of silence; a watchdog polls <code>/game/state</code> every 2 s to catch missed phase changes (<a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/runner.mjs#L705">runner.mjs 705</a>); a restarted bot resumes mid-auction or mid-game (<code>resuming mid-game at tick …</code>).</p>
+    </div>
+    <div class="card">
+      <h3>Rate limits</h3>
+      <p>Honors <code>429 Retry-After</code> and the 500 ms bid cooldown; sends a price only when it changes. Typical load is far below the 1,000 req/s and 100 writes/s limits (<a href="https://github.com/anacicoare/SpiceRush/blob/main/docs/GAME_MANUAL.md?plain=1#L157">Manual: rate limits</a>).</p>
+    </div>
+  </div>
+</section>
+
+<section id="params">
+  <h2>Key parameters</h2>
+  <p>All defaults are in the <code>DEFAULTS</code> object at the top of <a href="src/strategies/economist-v9.mjs">economist-v9.mjs</a>. Any of them can be overridden without editing code: <code>node src/runner.mjs --stay --param tieMin=501 --param tieMax=999</code>.</p>
+  <table>
+    <tr><th>parameter</th><th>default</th><th>meaning</th></tr>
+    <tr><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L49"><code>k1</code></a></td><td>3</td><td>no shop yet: bid on shops ranked ≤ 3</td></tr>
+    <tr><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L50"><code>k2</code></a></td><td>1</td><td>one shop: only the best remaining</td></tr>
+    <tr><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L53"><code>opsRes</code></a> / <a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L54"><code>s2Res</code></a></td><td>0.08 / 0.42</td><td>cash kept back (× start): 8% for operations; +42% while shopless (→ shop #1 ≈ 50k)</td></tr>
+    <tr><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L77-L81"><code>anchor</code>, <code>anchorRank</code>, <code>anchorK2</code></a></td><td>0.1, 8, 2</td><td>cheap first shop: ≤ 10% of start, ranks ≤ 8; afterwards target top 2</td></tr>
+    <tr><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L84"><code>tieMin</code> / <code>tieMax</code></a></td><td>101 / 499</td><td>odd top-up range on every bid</td></tr>
+    <tr><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L119"><code>snipeMinMs</code></a></td><td>250</td><td>fire the final bid with ≥ 250 ms left (more on slow links)</td></tr>
+    <tr><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L109"><code>panicSlack</code></a></td><td>2</td><td>panic when rounds left ≤ shopless teams + 2</td></tr>
+    <tr><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L96"><code>haircut</code></a></td><td>0.75</td><td>safety discount on shop value</td></tr>
+    <tr><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L142-L144"><code>raidDepth</code>, <code>raidHorizon</code>, <code>endStatic</code></a></td><td>0.58, 600, 50</td><td>price cut depth, taper length, final ticks at P*</td></tr>
+    <tr><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L129-L130"><code>durCap</code>, <code>supplyBuffer</code></a></td><td>15, 1.05</td><td>max contract length; order 5% above expected demand</td></tr>
+    <tr><td><a href="https://github.com/anacicoare/SpiceRush/blob/main/spice-agent/src/strategies/economist-v9.mjs#L89"><code>floorMin</code></a> / runner <code>--min-cash</code></td><td>500 / max(500, 1%)</td><td>cash floor</td></tr>
+  </table>
+</section>
+
+<section id="code">
+  <h2>Code map</h2>
+  <table>
+    <tr><th>file</th><th>role</th></tr>
+    <tr><td><a href="src/runner.mjs">src/runner.mjs</a></td><td>The program you start. Connects, keeps state, calls the strategy, sends actions, guards cash, handles phases / reconnects / <code>--stay</code>.</td></tr>
+    <tr><td><a href="src/client.mjs">src/client.mjs</a></td><td>REST (keep-alive HTTP) and SSE stream client; <code>X-Api-Key</code> header; retries and 429 handling.</td></tr>
+    <tr><td><a href="src/world.mjs">src/world.mjs</a></td><td>In-memory game model built from REST reads and stream events; produces the strategy's view.</td></tr>
+    <tr><td><a href="src/strategies/economist-v9.mjs">src/strategies/economist-v9.mjs</a></td><td><b>The strategy</b> (this document).</td></tr>
+    <tr><td><a href="src/strategies/econ.mjs">src/strategies/econ.mjs</a></td><td>Shared economics: customers, demand, clearing price, profit-max price.</td></tr>
+    <tr><td><a href="src/strategies/index.mjs">src/strategies/index.mjs</a></td><td>Registry of strategies; <code>CHAMPION = 'economist-v9'</code>.</td></tr>
+    <tr><td><a href="sim/README.md">sim/</a></td><td>Offline simulator (port of the Java engine) used for tuning and benchmarks.</td></tr>
+    <tr><td><a href="arena/live-arena.mjs">arena/live-arena.mjs</a></td><td>Local test harness: runs a full game with many bots on our own server (never against the competition server).</td></tr>
+  </table>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <table>
+    <tr><td style="width:190px"><b>tick</b></td><td>One simulation step (≈ 2 s on the day). Deliveries, shopping and ratings happen once per tick.</td></tr>
+    <tr><td><b>R (reservation price)</b></td><td>3 × average supplier price. At or above it, nobody buys.</td></tr>
+    <tr><td><b>P*</b></td><td>Our profit-maximising price for a shop.</td></tr>
+    <tr><td><b>u (unit cost)</b></td><td>Effective cost per unit sold, including contract overhead.</td></tr>
+    <tr><td><b>rank / top-k</b></td><td>Position of a shop's value among the shops not yet sold (1 = best).</td></tr>
+    <tr><td><b>anchor</b></td><td>The cheap first shop bought while rivals fight over the top 3.</td></tr>
+    <tr><td><b>snipe / final shot</b></td><td>Our single bid placed ≈ 0.25 s before the round closes.</td></tr>
+    <tr><td><b>raid</b></td><td>Selling below P* mid-game to win rating and customers from rivals.</td></tr>
+    <tr><td><b>DNQ</b></td><td>"Did not qualify": no shop at the end of the auction; ranks below every team with a shop.</td></tr>
+    <tr><td><b>SSE</b></td><td>Server-sent events: the one-way live stream (<code>/stream</code>) the server pushes events on.</td></tr>
+  </table>
+</section>
+
+<section id="more">
+  <h2>Further reading</h2>
+  <ul>
+    <li><a href="results-summary.html">results-summary.html</a>: all benchmark results (500 ticks) and the risk table.</li>
+    <li><a href="bot-presentation.html">bot-presentation.html</a>: slide version (how to run, strategy, results).</li>
+    <li><a href="RESULTS.md">RESULTS.md</a>: full experiment log, every version and sweep.</li>
+    <li><a href="../docs/GAME_MANUAL.md">docs/GAME_MANUAL.md</a>: official rules · <a href="../README.md">README.md</a>: official server / API guide · <a href="../playbot/README.md">playbot/README.md</a>: official reference bot.</li>
+    <li><a href="../.github/skills/spice-economics/SKILL.md">.github/skills/spice-economics/SKILL.md</a>: the economics (formulas, contract and cancellation math) in more depth.</li>
+    <li>Organizers' repo: <a href="https://github.com/lmarsanu/SpiceRush">github.com/lmarsanu/SpiceRush</a> · ours (private): <a href="https://github.com/anacicoare/SpiceRush">github.com/anacicoare/SpiceRush</a>.</li>
+  </ul>
+  <p class="small">GitHub links point to <code>main</code>; line numbers match commit at the time of writing. Relative links open the files in this checkout.</p>
+</section>
+
+</main>
+</div>
+</body>
+</html>
