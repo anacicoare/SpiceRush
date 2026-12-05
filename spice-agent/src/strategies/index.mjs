@@ -41,7 +41,7 @@ export const STRATEGIES = {
   economist: Economist,
 };
 
-export const CHAMPION = 'economist-v4';
+export const CHAMPION = 'economist-v7';
 
 export function createStrategy(name, params = {}) {
   const key = name === 'champion' ? CHAMPION : name;

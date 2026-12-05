@@ -398,3 +398,43 @@ All TIE on score (mean +6.2 %), but v3 violates the hard no-bankruptcy rule. **C
 | 6 | economist-v4 | 619,227 |
 
 0 bankrupt / 0 DNQ in the whole field; v4 tick p95 ≈ 17 ms, 0 overflow; duration probe read limit 15 → T window 150–159 (correct). v4 places its single final bid ≈ 9.76 s into the 10 s round (snipe).
+
+## 2026-12-05 — win-rate push: economist-v5 → v7, saboteur (lead)
+
+**Goal:** > 50 % win rate (1st of 21) in simulations. Benchmark: `scripts/winrate.mjs` (one seat vs 20 jittered opponents, 40-store maps, 500 ticks, 10 s rounds; every strategy plays the same games). Baseline v4: 23.4 % win.
+
+**Diagnosis:** v4 lost on store share, not operations. It bid flat caps regardless of store quality: it overpaid for single-zone stores and lost the multi-zone stores (≈ 2× customers) to bids just above its caps.
+
+**Two tracks:**
+- **economist-v5** (exact-map targeting): `zones[].storeIds` lets us value every store in the lobby. Bid only on stores ranking top-k1 (storeless) / top-k2 (owning one) among the stores still to be auctioned; one unshaded final shot at cap = min(V, balance − start·(opsRes + s2Res if storeless)). Sweeps → k1 3, k2 2, opsRes .15, s2Res .4: 93.8 % / 95.3 % win (seeds 1–64 / 101–164, default fields).
+- **saboteur** (v4 fork, deny/target mode): 81.3 % / 75.0 % / 86.7 %. The v4 rating raid is essential (off → 39 %). Last-moment price-up / snipe-timing variants: no measurable effect. On off-distribution suites it fell to 46.9 % (mirror fields 0–25 %).
+- **economist-v6** = v5 + storeless count from the full roster (removes DNQ risk in fields of targeters).
+- **economist-v7** = v6 retuned against fields that contain other targeters (`targeters` preset: 30 % v5/saboteur). Findings: paying more for store #1 always hurts (first-price, leaves less for store #2; "two good stores beat one great one"); ladder / look-then-shoot / see-and-raise knobs gave nothing (kept, off). Best: **k2 1, opsRes .08, s2Res .42** (targeters 32–43 % → 55–63 %, default fields ≈ 93 %).
+
+**Final head-to-head (fresh seeds, all strategies in the same games):**
+
+| setting | games | v4 | v5 | v6 | **v7** | saboteur |
+|---|---|---|---|---|---|---|
+| s40a+s40b, presets field/smart/aggressive/mirror/targeters, seeds 501+ | 160 | 16.9 % | 83.8 % | 83.1 % | **85.0 %** (top-3 95.6 %, rank 1.29) | 68.1 % |
+| comp20/comp30/scarce/edge, same presets, seeds 701+ | 160 | 8.8 % | 67.5 % | — | **69.4 %** (top-3 95.0 %) | 36.9 % |
+| 350 ticks NOT passed to bots | 96 | — | 60.4 % | — | **70.8 %** | 14.6 % |
+| 650 ticks NOT passed to bots | 96 | — | 62.5 % | — | **70.8 %** | 15.6 % |
+
+0 bankruptcies / 0 DNQ for every candidate. v7's only weak cell: targeters/s40b (25 %), where 30 % of the field are exact-map targeters.
+
+→ **PROMOTE: CHAMPION = economist-v7** (params baked; re-check with baked defaults: 86.3 % vs v5 81.3 %, 80 games). `npm test` 16/16.
+
+**Live check (real server, map s40a-01, 21 bots: v7, v5×2, saboteur×2, v6, v4, v3×2, ultimate×2, ultimate-v2, raider-pro×2, whale, early-jumper, hoarder, sniper, copycat, v2, sloppy; 10 s rounds, 500 ticks × 500 ms, 661 s):**
+
+| rank | strategy | score |
+|---|---|---|
+| **1** | **economist-v7** | **4,072,480** |
+| 2 | economist-v6 | 2,586,079 |
+| 3 | saboteur | 2,481,700 |
+| 4 | saboteur | 2,318,738 |
+| 5 | economist-v5 | 2,288,451 |
+| 14 | economist-v4 | 1,285,426 |
+
+v7: 2 stores, +57 % over 2nd, 0 overflow, tick p95 31 ms, final bids ≈ 9.75 s into the round, 1 rejection (the deliberate contract-duration probe).
+
+Simulation volume for this push: ≈ 9,000 simulated 21-bot games (v5 ≈ 1,900, saboteur ≈ 6,000, v7 sweeps ≈ 1,000+, finals 832).

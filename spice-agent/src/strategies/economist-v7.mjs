@@ -1,4 +1,7 @@
-// Derived from economist-v6.mjs — describe what changed and why.
+// economist-v7 = economist-v6 retuned for fields that contain other exact-map targeters:
+//  * k2=1: with one store, bid only on the single best remaining store (two good stores beat one great one).
+//  * opsRes .08 / s2Res .42: smaller ops reserve; store #1 cap ≈ 50k, store #2 gets everything above 8k.
+//  * Experimental knobs (ladder, late look-then-shoot, see-and-raise) are off: none beat the baseline in sims.
 // economist-v6 = economist-v5 + storeless safety in fields of targeters (count all storeless teams; fallback bids).
 // economist-v5 = economist-v4 operations + exact-map auction targeting.
 //  * zones[].storeIds is known in the lobby → every store's value (Σ_z pop_z / expected owners of z, v4 storeValue)
@@ -37,11 +40,11 @@ const DEFAULTS = {
   // --- v5: exact-map targeting (zones[].storeIds known in the lobby)
   target: true,             // bid only on stores ranked in the top-k of the remaining pool (+ panic / scarce rules)
   k1: 3,                    // storeless: target = rank ≤ k1 among unsold, not-yet-auctioned stores
-  k2: 2,                    // owning 1 store: rank ≤ k2
+  k2: 1,                    // owning 1 store: rank ≤ k2 (v7: 1 — only the best remaining store, all-in)
   k2Late: 2,                // v7: owning 1 store and roundsLeft ≤ k2LateRounds → rank ≤ k2Late
   k2LateRounds: 0,
-  opsRes: 0.15,             // cash kept for operations after the auction (× startingBalance)
-  s2Res: 0.4,               // storeless: extra cash kept for store #2 (× startingBalance) → store #1 cap ≈ 45k
+  opsRes: 0.08,             // cash kept for operations after the auction (× startingBalance)
+  s2Res: 0.42,              // storeless: extra cash kept for store #2 (× startingBalance) → store #1 cap ≈ 50k
   targetShade: false,       // shade final shots on target stores like v4 (else bid the full cap)
   // --- v6: never storeless in a crowd of targeters
   countAllTeams: true,      // storeless rivals counted from all participants (view.teams), not only seen bidders
