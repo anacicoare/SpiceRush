@@ -136,19 +136,7 @@
       <div class="card" style="border-left:6px solid #7fc97f"><b style="color:#7fc97f">≈ 8k · păstrați pentru marfă</b><span>Un avanpost cu rafturi goale nu câștigă nimic.</span></div>
     </div>
   </div>
-</section>
-
-<!-- 5 · cum facem o ofertă (~45 s) -->
-<section class="slide">
-  <div class="kicker">Licitația, pas cu pas</div>
-  <h2>Cum facem o ofertă, în fiecare rundă</h2>
-  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
-    <div class="card"><b>1 · Merită?</b><span>Comparăm avanpostul cu toate cele încă nevândute. Top 3: ofertă mare. Top 8: ofertă mică, dacă n-avem încă unul. Restul: nu licităm.</span></div>
-    <div class="card"><b>2 · Cât?</b><span>Maximum: cât valorează, dar nu mai mult decât bugetul pentru acel pas (≈ 50k, ≤ 10k sau ≈ 82k).</span></div>
-    <div class="card"><b>3 · Când?</b><span>Nu arătăm nimic. Trimitem o singură ofertă cu 0,25 s înainte de final.</span></div>
-    <div class="card"><b>4 · Sumă impară</b><span>Adăugăm 101–499: 50.000 devine 50.287. Un rival cu sumă rotundă pierde egalitatea.</span></div>
-  </div>
-  <svg class="pic" viewBox="0 0 1100 120" style="max-width:1100px;margin-top:22px" role="img" aria-label="Oferta noastră ajunge la 9,75 secunde dintr-o rundă de 10 secunde">
+  <svg class="pic" viewBox="0 0 1100 120" style="max-width:1100px;margin-top:18px" role="img" aria-label="Oferta noastră ajunge la 9,75 secunde dintr-o rundă de 10 secunde">
     <line x1="40" y1="60" x2="1060" y2="60" stroke="#6b5a44" stroke-width="10" stroke-linecap="round"/>
     <text x="40" y="105" fill="#b9a88f" font-size="18">0 s</text><text x="1020" y="105" fill="#b9a88f" font-size="18">10 s</text>
     <g fill="#6b5a44"><circle cx="250" cy="60" r="10"/><circle cx="520" cy="60" r="10"/><circle cx="760" cy="60" r="10"/></g>
@@ -156,7 +144,40 @@
     <circle cx="1035" cy="60" r="16" fill="#f0a43a"/>
     <text x="1010" y="30" text-anchor="end" fill="#f0a43a" font-size="20" font-weight="700">oferta noastră · 9,75 s</text>
   </svg>
-  <p class="say">Plasa de siguranță: dacă rămân puține avanposturi și noi nu avem niciunul, licităm pe orice. O rundă fără avanpost e o rundă pierdută.</p>
+</section>
+
+<!-- 5 · contractele (~45 s) -->
+<section class="slide">
+  <div class="kicker">Contractele cu furnizorii</div>
+  <h2>Furnizorul servește întâi oferta cea mai bună</h2>
+  <svg class="pic" viewBox="0 0 1100 190" style="max-width:1100px" role="img" aria-label="Coada unui furnizor: contractul nostru, cu 1 monedă peste prețul de listă, e servit primul">
+    <rect x="20" y="40" width="200" height="110" rx="14" fill="#1f1912" stroke="#7fb2e5" stroke-width="3"/>
+    <text x="120" y="88" text-anchor="middle" fill="#7fb2e5" font-size="22" font-weight="700">furnizor</text>
+    <text x="120" y="118" text-anchor="middle" fill="#b9a88f" font-size="16">capacitate limitată</text>
+    <path d="M230 95 h40" stroke="#b9a88f" stroke-width="4" marker-start="url(#al)"/>
+    <rect x="285" y="55" width="170" height="80" rx="12" fill="#f0a43a"/>
+    <text x="370" y="90" text-anchor="middle" fill="#14100c" font-size="21" font-weight="800">noi · 21</text>
+    <text x="370" y="117" text-anchor="middle" fill="#14100c" font-size="15">servit primul</text>
+    <rect x="475" y="55" width="150" height="80" rx="12" fill="#2a2118" stroke="#6b5a44" stroke-width="2"/>
+    <text x="550" y="102" text-anchor="middle" fill="#b9a88f" font-size="20" font-weight="700">rival · 20</text>
+    <rect x="645" y="55" width="150" height="80" rx="12" fill="#2a2118" stroke="#6b5a44" stroke-width="2"/>
+    <text x="720" y="102" text-anchor="middle" fill="#b9a88f" font-size="20" font-weight="700">rival · 20</text>
+    <text x="540" y="35" text-anchor="middle" fill="#b9a88f" font-size="17">coada de contracte · preț de listă 20</text>
+    <path d="M815 95 h90" stroke="#7fc97f" stroke-width="4" marker-end="url(#ag)"/>
+    <g transform="translate(935,58)"><rect width="70" height="60" fill="#d9b77e"/><polygon points="-8,0 35,-28 78,0" fill="#d9b77e"/></g>
+    <text x="970" y="160" text-anchor="middle" fill="#7fc97f" font-size="17" font-weight="700">marfă la fiecare tură</text>
+    <defs>
+      <marker id="al" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#b9a88f"/></marker>
+      <marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7fc97f"/></marker>
+    </defs>
+  </svg>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:14px">
+    <div class="card"><b>1 · Cât</b><span>Cât estimăm că vindem la prețul nostru, plus 5%. Niciodată peste cât încape pe raft: surplusul se pierde.</span></div>
+    <div class="card"><b>2 · De la cine</b><span>De la furnizorii cei mai ieftini. La început împărțim comanda la 3, ca să nu depindem de unul singur.</span></div>
+    <div class="card"><b>3 · Cât oferim</b><span>1–2 monede peste prețul de listă: suntem serviți primii, dar tot mai ieftin decât următorul furnizor.</span></div>
+    <div class="card"><b>4 · Dacă rămânem la coadă</b><span>Anulăm imediat (primim 80% înapoi) și comandăm de la alt furnizor.</span></div>
+  </div>
+  <p class="say">Plătim totul în avans, așa că anulăm și ultimele livrări de care nu mai avem nevoie (80% înapoi) și nu coborâm niciodată sub o rezervă de 1.000 de monede.</p>
 </section>
 
 <!-- 6 · prețul (~35 s) -->
