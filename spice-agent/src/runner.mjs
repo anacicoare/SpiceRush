@@ -94,6 +94,17 @@ let playingSeenAt = null;
 let resumed = false;
 let streamOpens = 0;
 
+// ---------------- game identity ----------------
+// Publishing a game (or the next round) switches the server's map and resets it WITHOUT any SSE event, so a bot
+// started before publication (or kept alive with --stay) must notice the new game through REST reads.
+let gameKey = null;          // fingerprint of the game we bootstrapped for
+let resetting = null;        // in-flight reload promise
+let checking = null;         // in-flight identity check
+const heldEvents = [];       // SSE events held while checking/reloading (replayed in order afterwards)
+const keyOf = (gs) => `${gs.gameName ?? ''}|${gs.mapId ?? ''}|${(gs.stores ?? []).map((s) => s.id).sort((x, y) => x - y).join(',')}`;
+let probeOk = false;
+let probeTries = 0;
+
 // Auction view cache: rebuilt only when the World changed; otherwise only time-dependent fields are refreshed.
 let viewDirty = true;
 let cachedView = null;
@@ -146,6 +157,72 @@ function newGame() {
   pricePending.clear();
   lastEvalMsLeft.clear();
   cachedView = null; viewDirty = true;
+  playingSeenAt = null;
+  probeOk = false; probeTries = 0;
+  // Per-game stats: a --stay bot reports each round on its own (tick numbers restart at 1 every game).
+  for (const k of Object.keys(lat)) {
+    if (Array.isArray(lat[k])) lat[k].length = 0;
+    else if (lat[k] && typeof lat[k] === 'object') for (const a of Object.values(lat[k])) a.length = 0;
+  }
+  lat.tick0 = null;
+  for (const k of Object.keys(guard)) guard[k] = 0;
+  supplierStale = 0;
+  tickSeenAt.clear(); roundSeenAt.clear(); roundBidAccepted.clear();
+}
+
+/** A different game is visible only through REST: phase LOBBY/AUCTION with another fingerprint, or after FINISHED. */
+function isNewGame(gs) {
+  if (!gs || (gs.phase !== 'LOBBY' && gs.phase !== 'AUCTION')) return false;
+  if (world.phase === 'FINISHED') return true;
+  return gameKey != null && keyOf(gs) !== gameKey;
+}
+
+function maybeNewGame(gs, why) {
+  if (resetting || !isNewGame(gs)) return false;
+  resetForNewGame(why);
+  return true;
+}
+
+/** Drop all per-game state, reload map/stores/suppliers, then replay the SSE events held meanwhile. */
+function resetForNewGame(why) {
+  if (resetting) return resetting;
+  log('info', `new game detected (${why}) — reloading map and state`);
+  clearTimeout(auctionTimer); auctionTimer = null;
+  clearTimeout(tickFallbackTimer);
+  newGame();
+  resetting = (async () => {
+    for (let attempt = 0; ; attempt++) {
+      try { await bootstrap(); return; } catch (e) {
+        log('warn', `reload failed (${e.message}); retrying`);
+        await sleep(Math.min(2000, 200 * 2 ** attempt));
+      }
+    }
+  })().finally(() => {
+    resetting = null;
+    replayHeld();
+    if (world.phase === 'AUCTION') { runAuction('reset'); scheduleAuction(); }
+    if (world.phase === 'PLAYING') { playingSeenAt ??= performance.now(); startPlaying(); }
+  });
+  return resetting;
+}
+
+function replayHeld() {
+  for (const [n, d] of heldEvents.splice(0)) onEvent(n, d, true);
+}
+
+/** Verify (via REST) that an event still belongs to the game we know; hold SSE events until it is settled. */
+function checkGameNow(why) {
+  if (checking || resetting) return;
+  checking = (async () => {
+    try {
+      const gs = await client.gameState();
+      if (maybeNewGame(gs, why)) return;
+    } catch { /* fall through: replay with the state we have */ }
+    await refreshState();
+  })().finally(() => {
+    checking = null;
+    if (!resetting) replayHeld();
+  });
 }
 
 async function bootstrap() {
@@ -159,6 +236,7 @@ async function bootstrap() {
   const [gs, sups] = await Promise.all([client.gameState(), client.suppliers()]);
   world.applyGameState(gs);
   world.applySuppliers(sups);
+  gameKey = keyOf(gs);
   if (world.phase === 'LOBBY' || world.phase === 'AUCTION') startBalance = world.auctionSettings?.startingBalance ?? me.balance;
   const details = await Promise.all((gs.stores ?? []).map((s) => client.store(s.id).catch(() => null)));
   for (const d of details) if (d) world.applyStoreDetail(d);
@@ -176,6 +254,7 @@ function refreshState() {
       refreshAgain = false;
       try {
         const [gs, me] = await Promise.all([client.gameState(), client.me()]);
+        if (maybeNewGame(gs, 'state refresh')) { refreshAgain = false; break; }
         world.applyGameState(gs);
         world.me.balance = me.balance;
         resyncCash(me.balance);
@@ -263,6 +342,10 @@ function sendContract(a, cost) {
   }, (e) => {
     // Uncertain outcome (network error / timeout): the POST may have succeeded — stay conservative.
     if (!(e instanceof ApiError)) { cash.est -= cost; recentDebits.push({ at: performance.now(), cost }); guard.uncertainContracts++; }
+    // Any "limit of N ticks" rejection reveals the duration cap (and the game length): learn it so the next tick
+    // orders valid contracts even if the startup probe failed.
+    const m = /limit of (\d+) ticks/.exec(e.body?.error ?? '');
+    if (m) learnContractLimit(Number(m[1]), 'contract rejection');
     log('warn', `contract failed: ${e.message}`);
   }).finally(() => { cash.reserved -= cost; noteLow(); });
 }
@@ -459,35 +542,38 @@ async function onAuctionEnded() {
 }
 
 // ---------------- playing ----------------
+/** Server duration cap = floor(T · frac) ⇒ T ∈ [cap/frac, (cap+1)/frac). The server limit is authoritative. */
+function learnContractLimit(maxDur, source) {
+  probeOk = true;
+  if (world.config.maxContractDuration === maxDur && world.config.playingTicks) return;
+  world.config.maxContractDuration = maxDur;
+  const frac = world.config.maxContractDurationFraction;
+  const lo = Math.max(maxDur, Math.round(maxDur / frac));
+  const hi = Math.max(lo, Math.ceil((maxDur + 1) / frac) - 1);
+  const given = world.config.playingTicks;
+  if (!given || world.config.playingTicksEstimated) {
+    world.config.playingTicks = lo;
+    world.config.playingTicksEstimated = true;
+  } else if (given < lo || given > hi) {
+    world.config.playingTicks = Math.min(hi, Math.max(lo, given));
+    log('warn', `--playing-ticks ${given} contradicts server duration limit ${maxDur} (T in [${lo}, ${hi}]); using ${world.config.playingTicks}`);
+  }
+  markDirty();
+  log('info', `max contract duration=${maxDur} playingTicks≈${world.config.playingTicks} (window ${lo}-${hi}, from ${source})`);
+}
+
 async function probeMaxDuration() {
-  const myStore = [...world.stores.values()].find((s) => s.owner === world.me.name);
+  probeTries++;
+  const myStore = [...world.stores.values()].find((s) => s.id > 0 && s.owner === world.me.name);
   const sup = world.suppliers[0];
-  if (!myStore || !sup) return;
+  if (!myStore || !sup) { log('warn', `duration probe skipped (store=${!!myStore} supplier=${!!sup})`); return; }
   try {
     await client.submitContract({ supplierId: sup.id, storeId: myStore.id, quantityPerTick: 1, offeredPrice: sup.price, durationTicks: 2_000_000_000 });
     log('warn', 'duration probe unexpectedly accepted');
   } catch (e) {
     const m = /limit of (\d+) ticks/.exec(e.body?.error ?? '');
-    if (m) {
-      const maxDur = Number(m[1]);
-      world.config.maxContractDuration = maxDur;
-      const frac = world.config.maxContractDurationFraction;
-      // floor(T·frac) = maxDur ⇒ T ∈ [maxDur/frac, (maxDur+1)/frac). A --playing-ticks hint ("~500") outside that
-      // window is wrong; the server limit is authoritative, so clamp the hint into the window.
-      const lo = Math.max(maxDur, Math.round(maxDur / frac));
-      const hi = Math.max(lo, Math.ceil((maxDur + 1) / frac) - 1);
-      const given = world.config.playingTicks;
-      if (!given) {
-        world.config.playingTicks = lo;
-        world.config.playingTicksEstimated = true;
-      } else if (given < lo || given > hi) {
-        world.config.playingTicks = Math.min(hi, Math.max(lo, given));
-        log('warn', `--playing-ticks ${given} contradicts server duration limit ${maxDur} (T in [${lo}, ${hi}]); using ${world.config.playingTicks}`);
-      }
-      log('info', `max contract duration=${maxDur} playingTicks≈${world.config.playingTicks} (window ${lo}-${hi})`);
-    } else {
-      log('warn', `duration probe: ${e.message}`);
-    }
+    if (m) learnContractLimit(Number(m[1]), 'probe');
+    else log('warn', `duration probe: ${e.message}`);
   }
 }
 
@@ -512,6 +598,8 @@ async function decide(tick) {
   if (tick <= decidedTick || world.phase !== 'PLAYING') return;
   decidedTick = tick;
   clearTimeout(tickFallbackTimer);
+  // The startup probe can fail (e.g. store ownership not visible yet): retry it in the background a few times.
+  if (!probeOk && probeTries < 10 && tick > 0) probeMaxDuration();
   const seen = tick === 0 ? playingSeenAt : tickSeenAt.get(tick);
   if (suppliersPromise && !suppliersSettled) {
     // Never block long on /suppliers: past the budget, decide with the last known list (refreshed when it lands).
@@ -536,7 +624,8 @@ async function decide(tick) {
 }
 
 // ---------------- events ----------------
-function onEvent(name, data) {
+function onEvent(name, data, replay = false) {
+  if (!replay && (resetting || checking)) { heldEvents.push([name, data]); return; }
   const now = Date.now();
   markDirty();
   switch (name) {
@@ -566,9 +655,7 @@ function onEvent(name, data) {
       } else if (world.phase === 'FINISHED') {
         onFinished();
       } else if (world.phase === 'LOBBY' && prevPhase === 'FINISHED' && args.stay) {
-        log('info', 'new lobby — resetting');
-        newGame();
-        bootstrap().catch((e) => log('error', e.message));
+        resetForNewGame('lobby after finished game');
       }
       break;
     }
@@ -586,8 +673,16 @@ function onEvent(name, data) {
       }
       break;
     case 'auction': {
+      // First auction event of a game, or a store we have never seen: confirm (via REST) that this is still our
+      // game before acting; a newly published game/map triggers a full reload first. Events are held meanwhile.
+      if (!replay && (world.phase === 'LOBBY' || world.phase === 'FINISHED'
+          || (world.storeByName.size && !world.storeByName.has(data.storeName)))) {
+        heldEvents.push([name, data]);
+        checkGameNow('auction event');
+        return;
+      }
       const t0 = performance.now();
-      if (world.phase === 'LOBBY') {
+      if (world.phase === 'LOBBY' || world.phase === 'FINISHED') {
         // Missed the AUCTION tick event (which carries the reset starting balances): resync now.
         world.phase = 'AUCTION';
         refreshState();
@@ -701,10 +796,16 @@ if (world.phase === 'PLAYING') {
 stopStream = client.stream(onEvent, {
   onOpen: () => { streamOpens++; log('info', 'stream connected'); if (world.phase !== 'LOBBY') refreshState(); },
 });
-// Watchdog: catch missed FINISHED / PLAYING transitions.
+// Watchdog: catch missed FINISHED / PLAYING transitions and silently published new games (every 0.5 s in
+// LOBBY/FINISHED, where the organizers publish the next game; every 2 s otherwise).
+let watchdogN = 0;
 setInterval(async () => {
+  watchdogN++;
+  if (resetting || checking) return;
+  if (world.phase !== 'LOBBY' && world.phase !== 'FINISHED' && watchdogN % 4) return;
   try {
     const gs = await client.gameState();
+    if (maybeNewGame(gs, 'state poll')) return;
     const prev = world.phase;
     world.applyGameState(gs);
     markDirty();
@@ -714,7 +815,7 @@ setInterval(async () => {
       onFinished();
     }
   } catch { /* transient */ }
-}, 2000);
+}, 500);
 const shutdown = () => {
   stopStream();
   if (!finishedLogged) {

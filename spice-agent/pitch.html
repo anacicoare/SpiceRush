@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>economist-v9 · The Spice Rush</title>
+<style>
+  :root {
+    --bg: #14100c; --panel: #1f1912; --panel2: #2a2118; --ink: #f3e9da; --muted: #b9a88f;
+    --amber: #f0a43a; --sand: #d9b77e; --green: #7fc97f; --red: #e9776b; --blue: #7fb2e5; --line: #3a2f23;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font: 23px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .deck { height: 100%; position: relative; overflow: hidden; }
+  .slide { position: absolute; inset: 0; padding: 50px 90px 80px; display: none; flex-direction: column; justify-content: center; }
+  .slide.active { display: flex; }
+  h1 { font-size: 76px; margin: 0 0 16px; color: var(--amber); letter-spacing: -1px; line-height: 1.05; }
+  h2 { font-size: 44px; margin: 0 0 22px; color: var(--amber); letter-spacing: -0.5px; }
+  .kicker { text-transform: uppercase; letter-spacing: 3px; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+  .lead { font-size: 27px; color: var(--sand); margin: 0 0 26px; max-width: 1150px; }
+  .grid { display: grid; gap: 22px; } .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; }
+  .card b { display: block; color: var(--amber); font-size: 24px; margin-bottom: 4px; }
+  .card span { color: var(--muted); font-size: 19px; }
+  .num { font-size: 60px; font-weight: 800; color: var(--amber); line-height: 1; }
+  .lbl { color: var(--muted); font-size: 18px; margin-top: 8px; }
+  .say { font-size: 25px; color: var(--ink); border-left: 5px solid var(--amber); padding: 4px 0 4px 18px; margin-top: 22px; max-width: 1150px; }
+  .small { color: var(--muted); font-size: 16px; margin-top: 12px; }
+  .pic { width: 100%; height: auto; display: block; }
+  svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .bar { display: grid; grid-template-columns: 330px 1fr 90px; align-items: center; gap: 14px; margin: 14px 0; }
+  .bar .n { color: var(--sand); font-weight: 600; font-size: 21px; }
+  .bar .tr { background: var(--panel2); border-radius: 6px; height: 34px; overflow: hidden; }
+  .bar .fl { height: 100%; background: #6b5a44; border-radius: 6px; } .bar .fl.me { background: var(--amber); }
+  .bar .v { text-align: right; font-weight: 800; font-size: 26px; font-variant-numeric: tabular-nums; }
+  table.vs { border-collapse: collapse; width: 100%; font-size: 21px; }
+  table.vs th, table.vs td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.vs th { font-size: 17px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); font-weight: 600; }
+  table.vs td:first-child { color: var(--sand); font-weight: 700; width: 190px; }
+  table.vs td.them { color: var(--muted); }
+  table.vs td.us { color: var(--ink); background: rgba(240, 164, 58, 0.10); font-weight: 600; }
+  table.vs th.us { color: var(--amber); }
+  .center { text-align: center; align-items: center; }
+  .footer { position: fixed; left: 0; right: 0; bottom: 0; height: 46px; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; color: var(--muted); font-size: 14px; }
+  .footer button { background: var(--panel2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; cursor: pointer; font-size: 15px; }
+  .progress { position: fixed; left: 0; top: 0; height: 5px; background: var(--amber); transition: width .2s; }
+  @media (max-width: 1100px) { .g2, .g3 { grid-template-columns: 1fr; } .slide { padding: 24px 20px 70px; justify-content: flex-start; overflow: auto; } h1 { font-size: 46px; } h2 { font-size: 34px; } }
+  @media print { html, body { background: #fff; color: #111; } .deck { height: auto; overflow: visible; }
+    .slide { display: flex !important; position: relative; inset: auto; page-break-after: always; min-height: 100vh; }
+    .footer, .progress { display: none; } .card { background: #f6f1ea; border-color: #ddd; } h1, h2, .num { color: #b5650d; } }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck">
+
+<!-- 1 · deschidere (~20 s) -->
+<section class="slide">
+  <div class="kicker">The Spice Rush · prezentarea echipei</div>
+  <h1>economist-v9</h1>
+  <p class="lead">Un bot care știe cât valorează fiecare magazin înainte să înceapă licitația și își cheltuiește banii acolo unde sunt clienții.</p>
+  <div class="grid g3" style="max-width:1100px">
+    <div class="card"><div class="num">84%</div><div class="lbl">jocuri câștigate împotriva a 20 de boți rivali (simulare)</div></div>
+    <div class="card"><div class="num">0</div><div class="lbl">falimente sau runde fără magazin</div></div>
+    <div class="card"><div class="num">Locul 1</div><div class="lbl">într-un joc cu 21 de boți pe serverul real</div></div>
+  </div>
+</section>
+
+<!-- 2 · ideea (~50 s) -->
+<section class="slide">
+  <div class="kicker">Ideea de bază</div>
+  <h2>Magazinele nu valorează la fel, dar majoritatea boților licitează ca și cum ar valora</h2>
+  <div class="grid g2" style="align-items:center">
+    <div>
+      <div class="bar"><span class="n">cel mai bun magazin</span><div class="tr"><div class="fl me" style="width:100%"></div></div><span class="v">1,5M</span></div>
+      <div class="bar"><span class="n">un magazin bun</span><div class="tr"><div class="fl me" style="width:70%"></div></div><span class="v">1,1M</span></div>
+      <div class="bar"><span class="n">un magazin mediu</span><div class="tr"><div class="fl" style="width:47%"></div></div><span class="v">0,7M</span></div>
+      <div class="bar"><span class="n">cel mai slab magazin</span><div class="tr"><div class="fl" style="width:29%"></div></div><span class="v">0,4M</span></div>
+      <p class="small">Profitul estimat al fiecărui magazin într-un joc, pe o hartă de test cu 40 de magazine.</p>
+    </div>
+    <svg class="pic" viewBox="0 0 620 330" role="img" aria-label="Un magazin aflat între două cartiere vinde în ambele">
+      <circle cx="210" cy="165" r="140" fill="rgba(127,178,229,.14)" stroke="#7fb2e5" stroke-width="3"/>
+      <circle cx="410" cy="165" r="140" fill="rgba(127,201,127,.12)" stroke="#7fc97f" stroke-width="3"/>
+      <text x="120" y="55" fill="#7fb2e5" font-size="22" font-weight="700">650 de oameni</text>
+      <text x="390" y="55" fill="#7fc97f" font-size="22" font-weight="700">670 de oameni</text>
+      <g transform="translate(285,138)"><rect width="50" height="44" fill="#f0a43a"/><polygon points="-6,0 25,-22 56,0" fill="#f0a43a"/></g>
+      <text x="310" y="215" text-anchor="middle" fill="#f0a43a" font-size="20" font-weight="700">vinde în ambele</text>
+      <g fill="#6b5a44"><rect x="120" y="150" width="34" height="30"/><rect x="460" y="150" width="34" height="30"/></g>
+      <text x="310" y="320" text-anchor="middle" fill="#b9a88f" font-size="17">clienții fiecărui cartier se împart între magazinele de acolo</text>
+    </svg>
+  </div>
+  <p class="say">Cel mai bun magazin valorează de 3,5 ori mai mult decât cel mai slab. Majoritatea boților licitează după câți bani au, nu după cât valorează magazinul.</p>
+</section>
+
+<!-- 3 · diferența (~70 s) -->
+<section class="slide">
+  <div class="kicker">Ce ne face diferiți</div>
+  <h2>Un bot obișnuit vs. al nostru</h2>
+  <table class="vs">
+    <tr><th></th><th>Bot obișnuit</th><th class="us">economist-v9</th></tr>
+    <tr><td>Ce magazin</td><td class="them">licitează pe orice apare</td><td class="us">evaluează toate cele 40 de magazine după hartă, înainte de prima rundă, și licitează doar pe cele mai bune</td></tr>
+    <tr><td>Cât plătește</td><td class="them">cheltuie majoritatea banilor pe primul magazin</td><td class="us">un prim magazin ieftin (≤ 10k), apoi ≈ 82k pe cel mai bun magazin rămas</td></tr>
+    <tr><td>Când</td><td class="them">licitează devreme și pornește războaie de licitații</td><td class="us">o singură ofertă cu 0,25 s înainte de final, cu o sumă impară, ca egalitățile să fie ale noastre</td></tr>
+    <tr><td>Prețul de vânzare</td><td class="them">un preț fix</td><td class="us">mai ieftin decât vecinii ca să câștige clienți, preț plin la final</td></tr>
+    <tr><td>Riscul</td><td class="them">poate da faliment sau rămâne fără magazin</td><td class="us">nu dă niciodată faliment, are mereu un magazin, se adaptează la orice hartă nouă</td></tr>
+  </table>
+</section>
+
+<!-- 4 · licitația (~60 s) -->
+<section class="slide">
+  <div class="kicker">Licitația</div>
+  <h2>Două magazine bune bat unul excelent</h2>
+  <div class="grid g2" style="align-items:center">
+    <svg class="pic" viewBox="0 0 420 420" style="max-width:360px;justify-self:center" role="img" aria-label="Bugetul: 10 mii magazin ieftin, 82 de mii cel mai bun magazin rămas, 8 mii păstrați pentru marfă">
+      <circle cx="210" cy="210" r="150" fill="none" stroke="#6b5a44" stroke-width="70"/>
+      <circle cx="210" cy="210" r="150" fill="none" stroke="#f0a43a" stroke-width="70" stroke-dasharray="772.9 942.5" transform="rotate(-54 210 210)"/>
+      <circle cx="210" cy="210" r="150" fill="none" stroke="#7fb2e5" stroke-width="70" stroke-dasharray="94.25 942.5" transform="rotate(-90 210 210)"/>
+      <circle cx="210" cy="210" r="150" fill="none" stroke="#7fc97f" stroke-width="70" stroke-dasharray="75.4 942.5" transform="rotate(241.2 210 210)"/>
+      <text x="210" y="200" text-anchor="middle" fill="#f3e9da" font-size="30" font-weight="800">100.000</text>
+      <text x="210" y="232" text-anchor="middle" fill="#b9a88f" font-size="18">monede la start</text>
+    </svg>
+    <div>
+      <div class="card" style="margin-bottom:14px;border-left:6px solid #7fb2e5"><b style="color:#7fb2e5">≈ 10k · un magazin bun pe care nu-l urmărește nimeni</b><span>Rivalii se bat pe primele 3. Noi luăm ieftin unul din top 8.</span></div>
+      <div class="card" style="margin-bottom:14px;border-left:6px solid #f0a43a"><b>≈ 82k · cel mai bun magazin rămas</b><span>Până atunci rivalii și-au cheltuit banii. Îi depășim.</span></div>
+      <div class="card" style="border-left:6px solid #7fc97f"><b style="color:#7fc97f">≈ 8k · păstrați pentru marfă</b><span>Un magazin cu rafturi goale nu câștigă nimic.</span></div>
+    </div>
+  </div>
+  <svg class="pic" viewBox="0 0 1100 120" style="max-width:1100px;margin-top:18px" role="img" aria-label="Oferta noastră ajunge la 9,75 secunde dintr-o rundă de 10 secunde">
+    <line x1="40" y1="60" x2="1060" y2="60" stroke="#6b5a44" stroke-width="10" stroke-linecap="round"/>
+    <text x="40" y="105" fill="#b9a88f" font-size="18">0 s</text><text x="1020" y="105" fill="#b9a88f" font-size="18">10 s</text>
+    <g fill="#6b5a44"><circle cx="250" cy="60" r="10"/><circle cx="520" cy="60" r="10"/><circle cx="760" cy="60" r="10"/></g>
+    <text x="500" y="30" text-anchor="middle" fill="#b9a88f" font-size="18">rivalii licitează devreme</text>
+    <circle cx="1035" cy="60" r="16" fill="#f0a43a"/>
+    <text x="1010" y="30" text-anchor="end" fill="#f0a43a" font-size="20" font-weight="700">oferta noastră · 9,75 s · prea târziu ca să mai răspundă cineva</text>
+  </svg>
+</section>
+
+<!-- 5 · prețul (~40 s) -->
+<section class="slide">
+  <div class="kicker">Administrarea magazinelor</div>
+  <h2>Întâi câștigăm clienții, la final încasăm</h2>
+  <div class="grid g2" style="align-items:center">
+    <svg class="pic" viewBox="0 0 560 300" role="img" aria-label="Prețul nostru pornește jos și urcă spre prețul cel mai profitabil spre final">
+      <line x1="60" y1="250" x2="540" y2="250" stroke="#3a2f23" stroke-width="2"/><line x1="60" y1="30" x2="60" y2="250" stroke="#3a2f23" stroke-width="2"/>
+      <line x1="60" y1="80" x2="540" y2="80" stroke="#7fb2e5" stroke-dasharray="7 7" stroke-width="2"/>
+      <text x="70" y="70" fill="#7fb2e5" font-size="18">prețul cel mai profitabil</text>
+      <polyline points="60,185 300,135 490,82 540,80" fill="none" stroke="#f0a43a" stroke-width="5"/>
+      <text x="70" y="212" fill="#f0a43a" font-size="18" font-weight="700">prețul nostru</text>
+      <text x="60" y="280" fill="#b9a88f" font-size="17">început</text><text x="490" y="280" fill="#b9a88f" font-size="17">final</text>
+    </svg>
+    <div>
+      <div class="card" style="margin-bottom:14px"><b>Mai ieftin → rating mai bun → mai mulți clienți</b><span>Jocul trimite clienții spre magazinele cu rating bun, la fiecare tură.</span></div>
+      <div class="card"><b>87% față de 39% victorii</b><span>cu și fără această regulă de preț. Cea mai importantă regulă după licitație.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · testarea (~60 s) -->
+<section class="slide">
+  <div class="kicker">Cum l-am testat</div>
+  <h2>Un simulator de zbor pentru joc</h2>
+  <svg class="pic" viewBox="0 0 1100 200" style="max-width:1100px" role="img" aria-label="Regulile, simulatorul, mii de jocuri, serverul real">
+    <g font-size="21" font-weight="700" text-anchor="middle">
+      <rect x="10" y="30" width="230" height="130" rx="14" fill="#1f1912" stroke="#d9b77e" stroke-width="3"/>
+      <text x="125" y="88" fill="#d9b77e">regulile</text><text x="125" y="122" fill="#b9a88f" font-size="16" font-weight="400">citite din codul jocului</text>
+      <path d="M245 95 h45" stroke="#b9a88f" stroke-width="4" marker-end="url(#ar)"/>
+      <rect x="295" y="30" width="230" height="130" rx="14" fill="#1f1912" stroke="#7fb2e5" stroke-width="3"/>
+      <text x="410" y="88" fill="#7fb2e5">simulatorul nostru</text><text x="410" y="122" fill="#b9a88f" font-size="16" font-weight="400">un joc întreg în ~1 secundă</text>
+      <path d="M530 95 h45" stroke="#b9a88f" stroke-width="4" marker-end="url(#ar)"/>
+      <rect x="580" y="30" width="230" height="130" rx="14" fill="#1f1912" stroke="#f0a43a" stroke-width="3"/>
+      <text x="695" y="88" fill="#f0a43a">10.000+ jocuri</text><text x="695" y="122" fill="#b9a88f" font-size="16" font-weight="400">fiecare idee, multe hărți</text>
+      <path d="M815 95 h45" stroke="#b9a88f" stroke-width="4" marker-end="url(#ar)"/>
+      <rect x="865" y="30" width="225" height="130" rx="14" fill="#1f1912" stroke="#7fc97f" stroke-width="3"/>
+      <text x="977" y="88" fill="#7fc97f">serverul real</text><text x="977" y="122" fill="#b9a88f" font-size="16" font-weight="400">verificări finale, live</text>
+    </g>
+    <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b9a88f"/></marker></defs>
+  </svg>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card"><b>Rivali duri</b><span>20 de boți în 13 stiluri, plus terenuri pline de copii ale botului nostru.</span></div>
+    <div class="card"><b>Comparație corectă</b><span>Fiecare versiune joacă exact aceleași jocuri; se schimbă doar botul nostru.</span></div>
+    <div class="card"><b>Idei abandonate</b><span>Ofertele de „sabotaj” și războaiele de preț păreau isteție, dar au pierdut în teste.</span></div>
+  </div>
+</section>
+
+<!-- 7 · rezultatele (~50 s) -->
+<section class="slide">
+  <div class="kicker">Rezultatele</div>
+  <h2>Jocuri câștigate, din 21 de jucători</h2>
+  <div style="max-width:1080px">
+    <div class="bar"><span class="n">prima noastră versiune</span><div class="tr"><div class="fl" style="width:17%"></div></div><span class="v">17%</span></div>
+    <div class="bar"><span class="n">economist-v9</span><div class="tr"><div class="fl me" style="width:84%"></div></div><span class="v">84%</span></div>
+    <div class="bar"><span class="n">… când rivalii ne copiază ideile</span><div class="tr"><div class="fl me" style="width:55%"></div></div><span class="v">55%</span></div>
+  </div>
+  <div class="grid g3" style="margin-top:24px">
+    <div class="card"><div class="num">0</div><div class="lbl">falimente sau runde fără magazin</div></div>
+    <div class="card"><div class="num">Locul 1</div><div class="lbl">joc cu 21 de boți pe serverul real</div></div>
+    <div class="card"><div class="num">Locul 2</div><div class="lbl">hartă nouă, la viteza reală a competiției</div></div>
+  </div>
+  <p class="small">Un jucător la întâmplare câștigă 1 joc din 21 (≈ 5%). Jocuri simulate de 500 de ture, pe hărți de test.</p>
+</section>
+
+<!-- 8 · final (~10 s + întrebări) -->
+<section class="slide center">
+  <h1 style="font-size:96px">Mulțumim!</h1>
+  <p class="lead" style="margin:0 auto 34px">Valoarea bate banii. · economist-v9</p>
+  <div class="card" style="display:inline-block;padding:26px 60px">
+    <div class="num" style="font-size:72px">Întrebări?</div>
+  </div>
+</section>
+
+</main>
+<div class="footer">
+  <span>The Spice Rush · economist-v9</span>
+  <span><button id="prev" aria-label="Slide-ul anterior">←</button> <span id="counter"></span> <button id="next" aria-label="Slide-ul următor">→</button></span>
+</div>
+<script>
+  (() => {
+    const slides = [...document.querySelectorAll('.slide')];
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    let i = Math.min(slides.length - 1, Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+    const show = (n) => {
+      i = Math.min(slides.length - 1, Math.max(0, n));
+      slides.forEach((s, k) => s.classList.toggle('active', k === i));
+      counter.textContent = `${i + 1} / ${slides.length}`;
+      progress.style.width = `${((i + 1) / slides.length) * 100}%`;
+      history.replaceState(null, '', `#${i + 1}`);
+    };
+    document.addEventListener('keydown', (e) => {
+      if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+      else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+      else if (e.key === 'Home') show(0);
+      else if (e.key === 'End') show(slides.length - 1);
+      else if (e.key === 'p' || e.key === 'P') window.print();
+    });
+    document.getElementById('prev').onclick = () => show(i - 1);
+    document.getElementById('next').onclick = () => show(i + 1);
+    let x0 = null;
+    document.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    show(i);
+  })();
+</script>
+</body>
+</html>

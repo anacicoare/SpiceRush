@@ -494,3 +494,11 @@ Asymmetric (rivals told "500" or nothing, only our seat varies): all cells 65.8�
 Length NOT given (Sunday setting): standard fields 120 g (seeds 7001+) v7 85.0 % / v9 80.0 % (top-3 96.7 % both); rivals like us 120 g v7 15.8 % / **v9 62.5 %**; unfamiliar maps comp20/comp30/scarce/edge 160 g v7 66.9 % / v9 65.6 % (top-3 87.5 / 89.4 %); field size 16 bots v7 59.4 / v9 65.6 %, 26 bots v7 34.4 / **v9 52.1 %**. 0 losses for v9 everywhere.
 
 Full summary + risk register: `spice-agent/results-summary.html`.
+
+## 2026-12-06 — competition readiness: new-game reload fix (lead)
+
+**Bug found in a 3-round rehearsal** (one `--stay` bot started before the organizers published the game): publishing a game switches the server's map without any SSE event, so the bot kept the previous map (24 shops instead of 40). Its "my store" lookup failed, the duration probe silently skipped, and it ordered 5-tick contracts against a 4-tick cap: every contract rejected, 0 revenue, last place.
+
+**Fix (runner only, strategy unchanged):** game fingerprint (game name + map id + store ids) checked every 0.5 s in LOBBY/FINISHED, on every state refresh and on any auction event for an unknown store; a change reloads map/stores/suppliers and replays held SSE events. Any "limit of N ticks" rejection now teaches the contract cap; the probe logs when skipped and retries up to 10×. Per-round latency/guard stats reset.
+
+**Verified:** 3-round rehearsal (maps s40a → s40b → Default, organizer flow init → publish → start-auction, bot started once): 4th, **1st**, 2nd of 8, 2 shops every round, 0 rejected contracts. Competition timing (unseen generated map, 21 bots, 500 ticks × 2 s, 10 s rounds, length hidden): v9 **2nd** of 21 (2.97M) behind v8 (3.77M), 2 shops, 0 overflow. `npm test` 16/16.
