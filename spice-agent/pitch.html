@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>economist-v9 · The Spice Rush</title>
+<title>Botul nostru · The Spice Rush</title>
 <style>
   :root {
     --bg: #14100c; --panel: #1f1912; --panel2: #2a2118; --ink: #f3e9da; --muted: #b9a88f;
@@ -58,7 +58,7 @@
 <!-- 1 · deschidere (~20 s) -->
 <section class="slide">
   <div class="kicker">The Spice Rush · prezentarea echipei</div>
-  <h1>economist-v9</h1>
+  <h1>Soluția noastră</h1>
   <p class="lead">Un bot care știe cât valorează fiecare avanpost înainte să înceapă licitația și își cheltuiește banii acolo unde sunt clienții.</p>
   <div class="grid g3" style="max-width:1100px">
     <div class="card"><div class="num">84%</div><div class="lbl">jocuri câștigate împotriva a 20 de boți rivali (simulare)</div></div>
@@ -70,7 +70,7 @@
 <!-- 2 · ideea (~50 s) -->
 <section class="slide">
   <div class="kicker">Ideea de bază</div>
-  <h2>Avanposturile nu valorează la fel, dar majoritatea boților licitează ca și cum ar valora</h2>
+  <h2>Avanposturile nu valorează la fel</h2>
   <div class="grid g2" style="align-items:center">
     <div>
       <div class="bar"><span class="n">cel mai bun avanpost</span><div class="tr"><div class="fl me" style="width:100%"></div></div><span class="v">1,5M</span></div>
@@ -90,7 +90,17 @@
       <text x="310" y="320" text-anchor="middle" fill="#b9a88f" font-size="17">membrii fiecărui trib se împart între avanposturile lui</text>
     </svg>
   </div>
-  <p class="say">Cel mai bun avanpost valorează de 3,5 ori mai mult decât cel mai slab. Majoritatea boților licitează după câți bani au, nu după cât valorează avanpostul.</p>
+  <div style="display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap;font-size:21px">
+    <b style="color:var(--sand)">Cum calculăm valoarea:</b>
+    <span class="card" style="padding:10px 16px"><b style="display:inline;font-size:21px;color:#7fc97f">clienți</b> <span style="font-size:16px">membrii tribului ÷ avanposturile tribului</span></span>
+    <span style="color:var(--muted);font-size:28px">×</span>
+    <span class="card" style="padding:10px 16px"><b style="display:inline;font-size:21px;color:#7fb2e5">profit pe client</b> <span style="font-size:16px">la cel mai bun preț</span></span>
+    <span style="color:var(--muted);font-size:28px">×</span>
+    <span class="card" style="padding:10px 16px"><b style="display:inline;font-size:21px;color:var(--sand)">ture rămase</b></span>
+    <span style="color:var(--muted);font-size:28px">=</span>
+    <span class="card" style="padding:10px 16px;background:var(--amber)"><b style="display:inline;font-size:21px;color:#14100c">valoarea</b></span>
+  </div>
+  <p class="say">Se adună pentru fiecare trib servit. Cel mai bun avanpost valorează de 3,5 ori mai mult decât cel mai slab, dar majoritatea boților licitează după câți bani au.</p>
 </section>
 
 <!-- 3 · diferența (~70 s) -->
@@ -98,7 +108,7 @@
   <div class="kicker">Ce ne face diferiți</div>
   <h2>Un bot obișnuit vs. al nostru</h2>
   <table class="vs">
-    <tr><th></th><th>Bot obișnuit</th><th class="us">economist-v9</th></tr>
+    <tr><th></th><th>Bot obișnuit</th><th class="us">Botul nostru</th></tr>
     <tr><td>Ce avanpost</td><td class="them">licitează pe orice apare</td><td class="us">evaluează toate cele 40 de avanposturi după hartă, înainte de prima rundă, și licitează doar pe cele mai bune</td></tr>
     <tr><td>Cât plătește</td><td class="them">cheltuie majoritatea banilor pe primul avanpost</td><td class="us">un prim avanpost ieftin (≤ 10k), apoi ≈ 82k pe cel mai bun avanpost rămas</td></tr>
     <tr><td>Când</td><td class="them">licitează devreme și pornește războaie de licitații</td><td class="us">o singură ofertă cu 0,25 s înainte de final, cu o sumă impară, ca egalitățile să fie ale noastre</td></tr>
@@ -126,13 +136,13 @@
       <div class="card" style="border-left:6px solid #7fc97f"><b style="color:#7fc97f">≈ 8k · păstrați pentru marfă</b><span>Un avanpost cu rafturi goale nu câștigă nimic.</span></div>
     </div>
   </div>
-  <svg class="pic" viewBox="0 0 1100 120" style="max-width:1100px;margin-top:18px" role="img" aria-label="Oferta noastră ajunge la 9,75 secunde dintr-o rundă de 10 secunde">
+  <svg class="pic" viewBox="0 0 1100 120" style="max-width:1100px;margin-top:18px" role="img" aria-label="">
     <line x1="40" y1="60" x2="1060" y2="60" stroke="#6b5a44" stroke-width="10" stroke-linecap="round"/>
     <text x="40" y="105" fill="#b9a88f" font-size="18">0 s</text><text x="1020" y="105" fill="#b9a88f" font-size="18">10 s</text>
     <g fill="#6b5a44"><circle cx="250" cy="60" r="10"/><circle cx="520" cy="60" r="10"/><circle cx="760" cy="60" r="10"/></g>
     <text x="500" y="30" text-anchor="middle" fill="#b9a88f" font-size="18">rivalii licitează devreme</text>
     <circle cx="1035" cy="60" r="16" fill="#f0a43a"/>
-    <text x="1010" y="30" text-anchor="end" fill="#f0a43a" font-size="20" font-weight="700">oferta noastră · 9,75 s · prea târziu ca să mai răspundă cineva</text>
+    <text x="1010" y="30" text-anchor="end" fill="#f0a43a" font-size="20" font-weight="700">oferta noastră · 9,75 s</text>
   </svg>
 </section>
 
@@ -159,7 +169,7 @@
 <!-- 6 · testarea (~60 s) -->
 <section class="slide">
   <div class="kicker">Cum l-am testat</div>
-  <h2>Un simulator de zbor pentru joc</h2>
+  <h2>Un simulator pentru joc</h2>
   <svg class="pic" viewBox="0 0 1100 200" style="max-width:1100px" role="img" aria-label="Regulile, simulatorul, mii de jocuri, serverul real">
     <g font-size="21" font-weight="700" text-anchor="middle">
       <rect x="10" y="30" width="230" height="130" rx="14" fill="#1f1912" stroke="#d9b77e" stroke-width="3"/>
@@ -189,7 +199,7 @@
   <h2>Jocuri câștigate, din 21 de jucători</h2>
   <div style="max-width:1080px">
     <div class="bar"><span class="n">prima noastră versiune</span><div class="tr"><div class="fl" style="width:17%"></div></div><span class="v">17%</span></div>
-    <div class="bar"><span class="n">economist-v9</span><div class="tr"><div class="fl me" style="width:84%"></div></div><span class="v">84%</span></div>
+    <div class="bar"><span class="n">botul nostru (final)</span><div class="tr"><div class="fl me" style="width:84%"></div></div><span class="v">84%</span></div>
     <div class="bar"><span class="n">… când rivalii ne copiază ideile</span><div class="tr"><div class="fl me" style="width:55%"></div></div><span class="v">55%</span></div>
   </div>
   <div class="grid g3" style="margin-top:24px">
@@ -203,7 +213,7 @@
 <!-- 8 · final (~10 s + întrebări) -->
 <section class="slide center">
   <h1 style="font-size:96px">Mulțumim!</h1>
-  <p class="lead" style="margin:0 auto 34px">Valoarea bate banii. · economist-v9</p>
+  <!-- <p class="lead" style="margin:0 auto 34px">Valoarea bate banii. · botul nostru</p> -->
   <div class="card" style="display:inline-block;padding:26px 60px">
     <div class="num" style="font-size:72px">Întrebări?</div>
   </div>
@@ -211,7 +221,7 @@
 
 </main>
 <div class="footer">
-  <span>The Spice Rush · economist-v9</span>
+  <span>The Spice Rush · botul nostru</span>
   <span><button id="prev" aria-label="Slide-ul anterior">←</button> <span id="counter"></span> <button id="next" aria-label="Slide-ul următor">→</button></span>
 </div>
 <script>
