@@ -21,3 +21,6 @@ target/
 
 # Bot run logs
 bot.log
+
+# Local competition launcher (contains the team API key)
+spice-agent/start-competition.sh

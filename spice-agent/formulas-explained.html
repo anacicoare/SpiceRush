@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spice Rush — every formula behind our strategy, from zero</title>
+<style>
+  :root {
+    --bg: #14100c; --panel: #1f1912; --panel2: #2a2118; --ink: #f3e9da; --muted: #b9a88f;
+    --amber: #f0a43a; --sand: #d9b77e; --green: #7fc97f; --red: #e9776b; --blue: #7fb2e5; --line: #3a2f23;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--blue); } a:hover { color: var(--amber); }
+  .layout { display: grid; grid-template-columns: 270px 1fr; max-width: 1400px; margin: 0 auto; }
+  nav { position: sticky; top: 0; height: 100vh; overflow: auto; padding: 26px 16px; border-right: 1px solid var(--line); }
+  nav .brand { color: var(--amber); font-weight: 700; font-size: 18px; margin-bottom: 12px; }
+  nav a { display: block; color: var(--muted); text-decoration: none; padding: 3px 8px; border-radius: 6px; font-size: 14.5px; }
+  nav a.sub { padding-left: 22px; font-size: 13.5px; }
+  nav a:hover { color: var(--ink); background: var(--panel); }
+  main { padding: 30px 48px 90px; min-width: 0; max-width: 1120px; }
+  section { padding-top: 10px; margin-bottom: 24px; }
+  h1 { font-size: 40px; margin: 0 0 8px; color: var(--amber); letter-spacing: -0.5px; }
+  h2 { font-size: 28px; margin: 0 0 8px; color: var(--amber); border-top: 1px solid var(--line); padding-top: 22px; }
+  h3 { font-size: 19px; margin: 20px 0 8px; color: var(--sand); }
+  .kicker { text-transform: uppercase; letter-spacing: 2px; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 14px; }
+  p { margin: 7px 0; } ul, ol { margin: 6px 0; padding-left: 24px; } li { margin: 4px 0; }
+  code { background: var(--panel2); padding: 1px 6px; border-radius: 4px; font-size: 0.88em; color: var(--sand); }
+  .f { background: #0f0c09; border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 8px;
+    padding: 12px 18px; margin: 10px 0; font: 16px/1.7 "SF Mono", Menlo, Consolas, monospace; color: #f6e7cc; overflow-x: auto; white-space: pre; }
+  .f .c { color: #8f8069; }
+  .why { background: var(--panel); border-left: 4px solid var(--blue); border-radius: 6px; padding: 9px 14px; margin: 10px 0; font-size: 15.5px; }
+  .why b:first-child { color: var(--blue); }
+  .ex { background: var(--panel); border-left: 4px solid var(--green); border-radius: 6px; padding: 9px 14px; margin: 10px 0; font-size: 15.5px; }
+  .ex b:first-child { color: var(--green); }
+  .note { background: var(--panel); border-left: 4px solid var(--red); border-radius: 6px; padding: 9px 14px; margin: 10px 0; font-size: 15.5px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 6px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--sand); font-weight: 600; background: var(--panel); }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hl td { background: rgba(240,164,58,.12); }
+  .grid { display: grid; gap: 14px; } .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .card h3 { margin-top: 0; }
+  .small { font-size: 13.5px; color: var(--muted); }
+  svg text { fill: var(--muted); font-size: 12px; font-family: inherit; }
+  @media (max-width: 1050px) { .layout { grid-template-columns: 1fr; } nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    .g2, .g3 { grid-template-columns: 1fr; } main { padding: 20px; } }
+  @media print { body { background: #fff; color: #111; } nav { display: none; } .layout { display: block; }
+    .f, .why, .ex, .note, .card, th { background: #f6f1ea; color: #111; border-color: #ddd; }
+    h1, h2 { color: #b5650d; } h3, th, code { color: #6b4a1c; } .lead, .kicker, .small { color: #555; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">Formulas, from zero</div>
+  <a href="#start">0 · Start here</a>
+  <a href="#game">1 · The game in numbers</a>
+  <a href="#symbols" class="sub">Symbols used</a>
+  <a href="#score" class="sub">What "winning" means</a>
+  <a href="#rules">2 · The server's formulas</a>
+  <a href="#customers" class="sub">Customers per shop</a>
+  <a href="#demand" class="sub">Demand vs price</a>
+  <a href="#ratings" class="sub">Ratings</a>
+  <a href="#contracts" class="sub">Contracts and refunds</a>
+  <a href="#derive">3 · Our derivations</a>
+  <a href="#unitcost" class="sub">True cost per unit</a>
+  <a href="#bestprice" class="sub">The best price P*</a>
+  <a href="#profit" class="sub">Profit per customer</a>
+  <a href="#value">4 · Which shops are best</a>
+  <a href="#rivals" class="sub">Expected rivals per zone</a>
+  <a href="#V" class="sub">Shop value V</a>
+  <a href="#worked" class="sub">Worked example (40 shops)</a>
+  <a href="#rank" class="sub">Ranking during the auction</a>
+  <a href="#bids">5 · How much we bid</a>
+  <a href="#caps" class="sub">Budget caps</a>
+  <a href="#anchor" class="sub">Anchor bid</a>
+  <a href="#tie" class="sub">Tie-break top-up</a>
+  <a href="#when" class="sub">When we fire</a>
+  <a href="#panic" class="sub">Panic (no-shop guard)</a>
+  <a href="#play">6 · Formulas while playing</a>
+  <a href="#length" class="sub">Game length</a>
+  <a href="#clearing" class="sub">Clearing price</a>
+  <a href="#raid" class="sub">Rating raid</a>
+  <a href="#supply" class="sub">How much to order</a>
+  <a href="#premium" class="sub">Supplier choice</a>
+  <a href="#cancel" class="sub">When to cancel</a>
+  <a href="#floor" class="sub">Cash floor</a>
+  <a href="#cheat">7 · Cheat sheet</a>
+</nav>
+<main>
+
+<section id="start">
+  <div class="kicker">The Spice Rush · bot economist-v9 · local document (not in git)</div>
+  <h1>Every formula behind our strategy, explained from zero</h1>
+  <p class="lead">This page assumes you know nothing about the game. It starts with what the server does (the rules), derives what we compute from them, and shows step by step how the bot decides which shops are the best and how much to pay.</p>
+  <p>Three kinds of boxes:</p>
+  <div class="f">A formula looks like this.   <span class="c">// comments explain each symbol</span></div>
+  <div class="why"><b>Why:</b> the reasoning behind a formula.</div>
+  <div class="ex"><b>Example:</b> the formula with real numbers from our 40-shop test map.</div>
+  <p class="small">Sources: the organizers' <a href="../docs/GAME_MANUAL.md">docs/GAME_MANUAL.md</a> (rules) and our strategy code <a href="src/strategies/economist-v9.mjs">src/strategies/economist-v9.mjs</a> and <a href="src/strategies/econ.mjs">src/strategies/econ.mjs</a>. Line references are given as "file:line".</p>
+</section>
+
+<section id="game">
+  <h2>1 · The game in numbers</h2>
+  <p>Every team starts with <b>100,000 coins</b>. There are <b>40 shops</b> on a map split into <b>zones</b> (neighbourhoods). Each zone has a fixed <b>population</b> and a list of shops that serve it; a shop can serve one zone or several.</p>
+  <ol>
+    <li><b>Auction:</b> the 40 shops are sold one at a time, about 10 seconds each. The highest bid wins and the winner pays its bid. A team can own at most <b>2 shops</b>.</li>
+    <li><b>Playing:</b> about <b>500 ticks</b> (turns) of 2 seconds. Each tick, customers in each zone buy spice from the shops serving it. We buy spice from <b>suppliers</b> through prepaid contracts and choose a selling price.</li>
+    <li><b>End:</b> the team with the highest score wins the round. There are 3 rounds on 3 different maps; scores are added.</li>
+  </ol>
+
+  <h3 id="symbols">Symbols used on this page</h3>
+  <table>
+    <tr><th style="width:110px">symbol</th><th>meaning</th><th style="width:240px">value on our test map</th></tr>
+    <tr><td><code>S</code></td><td>starting cash</td><td>100,000</td></tr>
+    <tr><td><code>T</code></td><td>number of playing ticks in the game</td><td>≈ 500</td></tr>
+    <tr><td><code>t</code></td><td>current tick</td><td>0 … T</td></tr>
+    <tr><td><code>pop_z</code></td><td>population of zone z</td><td>380 … 720</td></tr>
+    <tr><td><code>n_z</code></td><td>number of shops that serve zone z</td><td>4 in every zone</td></tr>
+    <tr><td><code>r</code></td><td>a shop's rating (0.5 … 5.0, starts at 3.0)</td><td>3.0</td></tr>
+    <tr><td><code>p</code></td><td>our selling price</td><td></td></tr>
+    <tr><td><code>c_avg</code>, <code>c_min</code></td><td>average and cheapest listed supplier price</td><td>21.857 and 18</td></tr>
+    <tr><td><code>R</code></td><td>reservation price: above it nobody buys (= 3 × c_avg)</td><td>65.57</td></tr>
+    <tr><td><code>u</code></td><td>our true cost per unit sold</td><td>≈ 19.3</td></tr>
+    <tr><td><code>d</code></td><td>contract duration in ticks</td><td>15</td></tr>
+    <tr><td><code>V</code></td><td>our estimated value of a shop (profit over the game)</td><td>0.43M … 1.51M</td></tr>
+  </table>
+  <p class="small">Test map = <code>maps/suites/s40a/map-01.json</code>: 12 zones (total population 6,700), 40 shops, 7 suppliers priced 18, 19, 20, 22, 23, 25, 26.</p>
+
+  <h3 id="score">What "winning" means: the score</h3>
+  <div class="f">score = cash
+      + (units left on shelves) × c_min
+      + refund value of contracts still running</div>
+  <div class="why"><b>Why it matters:</b> the price paid for a shop is simply gone: it is not part of the score. So a shop is only worth buying if the profit it makes during the game is larger than its price. Unsold stock counts at only <code>c_min</code>, so selling it for more is always better than keeping it. Source: <a href="../docs/GAME_MANUAL.md">GAME_MANUAL</a> "The Goal".</div>
+  <div class="note"><b>Two ways to lose a round outright:</b> ending the auction with no shop (classified <b>DNQ</b>, ranked below every team that had a shop) or cash reaching 0 (bankrupt). Our strategy is built so neither happens.</div>
+</section>
+
+<section id="rules">
+  <h2>2 · The server's formulas (the rules)</h2>
+  <p>These come straight from the official manual and the server code. We don't choose them; we exploit them.</p>
+
+  <h3 id="customers">2.1 · How many customers a shop gets</h3>
+  <div class="f">customers(shop, zone) = round( pop_z × r_shop / Σ r_owned )
+<span class="c">// Σ r_owned = sum of the ratings of all OWNED shops serving that zone</span>
+<span class="c">// unowned shops get no customers</span></div>
+  <div class="why"><b>Why it matters:</b> customers are <b>shared</b> between the owned shops of a zone, in proportion to rating. If 4 equally-rated shops are owned in a zone of 600 people, each gets 150. If only 2 are owned, each gets 300. A shop serving <b>two</b> zones collects customers from <b>both</b>, so it is worth about twice as much.</div>
+  <div class="ex"><b>Example:</b> zone of 650 people, 4 owned shops all rated 3.0 → each gets round(650 × 3 / 12) = <b>163</b> customers. If one of them climbs to rating 4.0: it gets round(650 × 4 / 13) = <b>200</b>, the others 150.</div>
+
+  <h3 id="demand">2.2 · How much customers buy at a given price</h3>
+  <div class="f">maxDemand = round( customers × 1.5 )                       <span class="c">// 1.5 units per customer per tick</span>
+R         = 3 × c_avg                                       <span class="c">// "reservation price"</span>
+willing   = round( maxDemand × max(0, 1 − p / R) )          <span class="c">// linear: all at p=0, none at p=R</span>
+sold      = min( willing, stock )
+revenue   = p × sold</div>
+  <div class="why"><b>Why it matters:</b> demand falls in a straight line as the price rises. Cheap means many buyers but little margin; expensive means big margin but few buyers. There is one best price in between (section 3.2).</div>
+  <svg viewBox="0 0 520 210" width="520" height="210" role="img" aria-label="Linear demand curve">
+    <line x1="50" y1="170" x2="500" y2="170" stroke="#3a2f23"/><line x1="50" y1="20" x2="50" y2="170" stroke="#3a2f23"/>
+    <line x1="50" y1="30" x2="470" y2="170" stroke="#f0a43a" stroke-width="2.5"/>
+    <text x="10" y="34">max</text><text x="460" y="188">R ≈ 65.6</text><text x="40" y="188">0</text>
+    <text x="230" y="205">selling price p</text><text x="58" y="60">willing demand</text>
+    <line x1="268" y1="20" x2="268" y2="170" stroke="#7fb2e5" stroke-dasharray="4 4"/><text x="272" y="34" style="fill:#7fb2e5">P* ≈ 42.4</text>
+  </svg>
+  <div class="ex"><b>Example:</b> 163 customers → maxDemand = 245. At p = 42: willing = round(245 × (1 − 42/65.57)) = round(245 × 0.359) = <b>88</b> units per tick. At p = 30: <b>133</b>. At p = 60: <b>21</b>.</div>
+
+  <h3 id="ratings">2.3 · How ratings move</h3>
+  <div class="f">fill        = sold / willing − 0.8
+fulfillment = fill × (fill ≥ 0 ? 0.02 : 0.05)             <span class="c">// running out is punished 2.5× harder</span>
+
+priceDelta  = (zoneAvgPrice − p) / zoneAvgPrice × 0.05    <span class="c">// only if ≥ 2 shops sell in the zone</span>
+
+newRating   = clamp( rating + fulfillment + priceDelta, 0.5, 5.0 )</div>
+  <div class="why"><b>Why it matters:</b> a shop that is <b>cheaper than the zone average</b> and <b>doesn't run out</b> gains rating every tick; with more rating it gets a bigger share of the zone's customers (2.1). Over 500 ticks this compounds. This is the reason for the "rating raid" (section 6.3).</div>
+  <div class="ex"><b>Example:</b> rivals sell at 42, we sell at 31 and serve everyone. Zone average (weighted by units sold) ≈ 36 → priceDelta = (36 − 31)/36 × 0.05 ≈ <b>+0.007 per tick</b>, plus +0.004 for full fulfillment. Over 100 ticks: ≈ +1.1 rating, while the expensive rivals drift down.</div>
+
+  <h3 id="contracts">2.4 · Supplier contracts and refunds</h3>
+  <div class="f">cost (paid immediately)  = offeredPrice × quantityPerTick × durationTicks
+max durationTicks        = floor( T × 0.1 )                <span class="c">// 10% of the game: 50 ticks if T = 500</span>
+offeredPrice             ≥ supplier's listed price
+activation order         = highest offeredPrice first (must fit in remaining supplier capacity)
+first delivery           = the tick AFTER activation; deliveries capped by free shelf space (excess lost)
+
+refund on cancel         = 0.8 × offeredPrice × quantityPerTick × remainingTicks
+remainingTicks (ACTIVE)  = durationTicks − (currentTick − startTick)
+remainingTicks (QUEUED)  = durationTicks</div>
+  <div class="why"><b>Why it matters:</b> you prepay the whole contract, but the first tick never delivers (activation happens the tick after you submit, delivery the tick after that). That raises the real cost per unit (3.1). Cancelling gives 80% of what's left back, which we use to avoid paying for units we don't need (6.6).</div>
+</section>
+
+<section id="derive">
+  <h2>3 · What we derive from the rules</h2>
+
+  <h3 id="unitcost">3.1 · True cost per unit sold (<code>u</code>)</h3>
+  <p>A contract of <code>d</code> ticks costs <code>c × q × d</code> but delivers at most <code>d − 1</code> times (one tick is lost to activation). So each unit really costs:</p>
+  <div class="f">u = c_min × d / (d − 1)                                  <span class="c">// used for valuing shops</span></div>
+  <p>While playing, the bot also cancels each contract just before its last deliveries when a replacement is ready, getting 80% of 2 ticks back. Then it pays <code>c × (d − 1.6)</code> for <code>d − 2</code> units:</p>
+  <div class="f">u_play = c × (d − 1.6) / (d − 2)                          <span class="c">// economist-v9.mjs:512 unitCost()</span></div>
+  <div class="ex"><b>Example:</b> cheapest supplier c_min = 18, d = 15 (we cap contracts at 15 ticks): u = 18 × 15/14 = <b>19.29</b>; u_play = 18 × 13.4/13 = <b>18.55</b>.</div>
+  <div class="why"><b>Why 15-tick contracts:</b> longer contracts waste fewer ticks to activation (lower u), but lock in a quantity for longer. 15 was the best trade-off in simulation; the server allows up to 50 in a 500-tick game.</div>
+
+  <h3 id="bestprice">3.2 · The best price <code>P*</code></h3>
+  <p>Ignoring rounding, profit per tick at price <code>p</code> is</p>
+  <div class="f">profit(p) = (p − u) × D × (1 − p / R)                     <span class="c">// D = maxDemand</span></div>
+  <p>This is a downward parabola in <code>p</code>. Setting its derivative to zero:</p>
+  <div class="f">d/dp [ (p − u)(1 − p/R) ] = 1 − p/R − (p − u)/R = 0
+⇒  P* = (R + u) / 2                                         <span class="c">// halfway between our cost and R</span></div>
+  <div class="ex"><b>Example:</b> P* = (65.57 + 19.29) / 2 = <b>42.43</b>. The code finds the exact integer optimum with the server's rounding by trying every integer price (<code>profitMaxPrice()</code>, econ.mjs:54).</div>
+
+  <h3 id="profit">3.3 · Profit per customer, and units per customer</h3>
+  <p>Plug <code>P*</code> back in:</p>
+  <div class="f">units per customer  = 1.5 × (1 − P*/R) = 1.5 × (R − u) / (2R)
+profit per customer = 1.5 × (P* − u) × (1 − P*/R) = 1.5 × (R − u)² / (4R)</div>
+  <div class="ex"><b>Example:</b> (R − u)²/(4R) = (46.28)² / 262.3 = <b>8.17</b> coins per customer per tick (× 1.5 → 12.25); units per customer = 1.5 × 0.353 = <b>0.53</b> per tick.</div>
+  <div class="why"><b>Why it matters:</b> once these two numbers are known, a shop's profit is simply "how many customers will it get". That reduces "which shop is best" to counting customers, which the zone map tells us before the auction.</div>
+</section>
+
+<section id="value">
+  <h2>4 · How we determine which shops are best</h2>
+  <p>Before the first auction round, the bot reads every zone's population and its list of shops (<code>GET /game/state</code> → <code>zones[].storeIds</code>), so it can value <b>all 40 shops</b> immediately. Function: <code>storeValue()</code>, economist-v9.mjs:298.</p>
+
+  <h3 id="rivals">4.1 · Expected rivals in each zone</h3>
+  <p>A shop's customers depend on how many <b>other</b> shops in its zone will be owned (2.1). During the auction we don't know that yet, so we estimate it:</p>
+  <div class="f">others_z = Σ over the other shops in zone z of
+              1        if the shop is already owned
+              ratio    if it hasn't been auctioned yet
+              0        if it was auctioned and nobody bought it
+
+ratio = min( 1, (teams × 2 − shops already owned) / rounds left )   <span class="c">// chance a remaining shop gets owned</span></div>
+  <div class="why"><b>Why ratio:</b> there are <code>teams × 2</code> possible shop slots. If the free slots outnumber the shops left, every shop will be bought (ratio = 1). With 21 teams that's 42 slots for 40 shops, so ratio = 1: assume every shop will have an owner. In a small field (say 8 teams = 16 slots for 40 shops), ratio ≈ 0.4 and crowded zones look less crowded.</div>
+
+  <h3 id="V">4.2 · The shop's value <code>V</code></h3>
+  <div class="f">customers_z  = pop_z / (1 + others_z)                       <span class="c">// equal ratings assumed</span>
+perTick      = Σ over the shop's zones of  1.5 × customers_z × (R − u)² / (4R)
+units        = Σ over the shop's zones of  1.5 × customers_z × (R − u) / (2R)
+if units > shelfCapacity:  perTick × = shelfCapacity / units  <span class="c">// can't sell more than the shelf holds</span>
+
+V = 0.75 × perTick × (T − t − 2)                             <span class="c">// 0.75 = safety haircut; sales start ≈ tick 2</span></div>
+  <div class="why"><b>Why the 0.75 haircut:</b> the formula is an ideal: it ignores rival price cuts, rating swings and delivery losses. It doesn't change the <b>ranking</b> (every shop gets the same haircut), only the absolute size.</div>
+  <div class="why"><b>The key insight:</b> V depends almost only on <code>Σ pop_z / (1 + others_z)</code>, i.e. "customers per shop" summed over the zones it serves. Shops serving two big zones are worth roughly twice a shop in one small zone. Most rival bots bid by how much cash they have, not by this number.</div>
+
+  <h3 id="worked">4.3 · Worked example: all 40 shops on the test map, before round 1</h3>
+  <p>Inputs: R = 65.57, u = 19.29, margin factor (R−u)²/(4R) = 8.168, T = 500, ratio = 1, every zone served by 4 shops (so each shop shares each zone with 3 rivals: customers = pop / 4).</p>
+  <table>
+    <tr><th class="r">rank</th><th>shop</th><th>zones it serves (pop / shops)</th><th class="r">customers</th><th class="r">units / tick</th><th class="r">profit / tick</th><th class="r">V</th></tr>
+    <tr class="hl"><td class="r">1</td><td>Pathfinder Market Hall</td><td>650/4 + 670/4</td><td class="r">330</td><td class="r">175</td><td class="r">4,043</td><td class="r">1,510,133</td></tr>
+    <tr class="hl"><td class="r">2</td><td>Acacia Trading Post</td><td>480/4 + 720/4</td><td class="r">300</td><td class="r">159</td><td class="r">3,676</td><td class="r">1,372,848</td></tr>
+    <tr class="hl"><td class="r">3</td><td>Flint Dry Goods</td><td>670/4 + 490/4</td><td class="r">290</td><td class="r">154</td><td class="r">3,553</td><td class="r">1,327,086</td></tr>
+    <tr><td class="r">4</td><td>Moonridge Dry Goods</td><td>480/4 + 670/4</td><td class="r">288</td><td class="r">152</td><td class="r">3,522</td><td class="r">1,315,646</td></tr>
+    <tr><td class="r">5</td><td>Caraway Trading Post</td><td>430/4 + 620/4</td><td class="r">263</td><td class="r">139</td><td class="r">3,216</td><td class="r">1,201,242</td></tr>
+    <tr><td class="r">6</td><td>Ibex Trade Depot</td><td>480/4 + 560/4</td><td class="r">260</td><td class="r">138</td><td class="r">3,186</td><td class="r">1,189,802</td></tr>
+    <tr><td class="r">7</td><td>Black Rock Supply Counter</td><td>550/4 + 430/4</td><td class="r">245</td><td class="r">130</td><td class="r">3,002</td><td class="r">1,121,159</td></tr>
+    <tr><td class="r">8</td><td>Sandsong Water Market</td><td>380/4 + 550/4</td><td class="r">233</td><td class="r">123</td><td class="r">2,849</td><td class="r">1,063,957</td></tr>
+    <tr><td class="r">20</td><td>Dawnfire Caravan Market</td><td>620/4</td><td class="r">155</td><td class="r">82</td><td class="r">1,899</td><td class="r">709,305</td></tr>
+    <tr><td class="r">40</td><td>Kestrel Caravan Market</td><td>380/4</td><td class="r">95</td><td class="r">50</td><td class="r">1,164</td><td class="r">434,735</td></tr>
+  </table>
+  <div class="ex"><b>Check rank 1 by hand:</b> customers = 650/4 + 670/4 = 162.5 + 167.5 = 330. Profit per tick = 1.5 × 330 × 8.168 = 4,043. Units = 1.5 × 330 × 0.353 = 175 (shelf 730, fine). V = 0.75 × 4,043 × 498 = <b>1,510,133</b>.</div>
+  <div class="why"><b>Reading the table:</b> the 8 shops serving <b>two</b> zones are the top 8; single-zone shops follow, ordered by their zone's population. The best shop is worth 3.5× the worst one, yet a cash-based rival bids the same for both. Note also that every V (≥ 434k) is far above any bid we can afford (≤ ≈ 92k): <b>all shops are worth buying; the question is only which ones to spend our limited cash on.</b></div>
+
+  <h3 id="rank">4.4 · Ranking during the auction</h3>
+  <p>Shops are auctioned in an order we can't predict. Each round, the bot ranks the shop on offer against the <b>pool</b>: the shops not yet sold (including this one). Function <code>poolRank()</code>, economist-v9.mjs:342:</p>
+  <div class="f">pool = { shops not owned and not yet auctioned } ∪ { this shop }
+rank = 1 + (number of shops in pool with V greater than this shop's V)</div>
+  <div class="why"><b>Why a pool rank and not a fixed list:</b> if the 3 best shops have already been sold, the 4th best becomes rank 1 and is now worth a full bid. Values are also recomputed as shops sell: an auctioned shop nobody bought drops out of <code>others_z</code>, making its neighbours more valuable.</div>
+</section>
+
+<section id="bids">
+  <h2>5 · How much we bid</h2>
+
+  <h3 id="caps">5.1 · Budget caps</h3>
+  <p>Function <code>bidCap()</code>, economist-v9.mjs:362. Let <code>bal</code> be our current cash and <code>S</code> = 100,000.</p>
+  <div class="f">no shop yet, rank ≤ 3 :   cap = min( V,  bal − S × (0.08 + 0.42) )   <span class="c">// = 50,000 at bal = 100,000</span>
+one shop,    rank ≤ 1 :   cap = min( V,  bal − S × 0.08 )            <span class="c">// everything above 8,000</span>
+after anchor, rank ≤ 2:   cap = min( V,  bal − S × 0.08 )            <span class="c">// ≈ 90,000 (see 5.2)</span>
+any other shop        :   cap = 0  (no bid)</div>
+  <div class="why"><b>Why these numbers:</b> since every V is above what we can afford (4.3), the cap is set by <b>budget</b>, not value. Bids are first-price (you pay what you bid), so money spent on shop #1 is not available for shop #2. Keeping 42% back while shopless guarantees enough for a good second shop; keeping 8% back pays for the first supply contracts. These were tuned by simulation: every variant that paid more for shop #1 won less often. <b>Two good shops beat one great one.</b></div>
+
+  <h3 id="anchor">5.2 · The anchor bid (cheap first shop)</h3>
+  <div class="f">if no shop yet and rank ≤ 8 (but not a top-3 target):
+   cap    = min( V,  0.10 × S,  bal − 0.08 × S )                   <span class="c">// ≤ 10,000</span>
+   amount = min( cap, max( high + 1, ceil(high × 1.25) + 100 ) )    <span class="c">// "shaded": just above the current bid</span></div>
+  <div class="why"><b>Why:</b> if many rivals rank shops the same way, they all fight over the top 3 at ≈ 50k, while shops ranked 4–8 (still worth over 1M each here) go cheap. Grabbing one for ≤ 10k leaves ≈ 90k to outbid everyone on the best shop left.</div>
+
+  <h3 id="tie">5.3 · Tie-break top-up</h3>
+  <div class="f">h      = FNV-1a hash( teamName | sorted shop ids )
+tieAdd = 101 + (h mod 399), skipping multiples of 5           <span class="c">// fixed per team and map, 101 … 499</span>
+bid    = min( amount + tieAdd,  bal − cashFloor,  maxBid )   <span class="c">// never below the original amount</span></div>
+  <div class="why"><b>Why:</b> the server rejects a bid equal to the current high bid, so with equal bids the first to arrive wins. Our caps are round numbers (50,000). Adding an odd amount means we beat anyone who bids exactly 50,000, or 50,000 + 1, or + 100. Costs at most 499 coins.</div>
+  <div class="ex"><b>Example:</b> cap 50,000, tieAdd 287 → we bid <b>50,287</b>. A rival with the same idea bidding a round 50,000 loses.</div>
+
+  <h3 id="when">5.4 · When we fire the bid</h3>
+  <div class="f">fire when  msLeft ≤ max( 250,  rtt/2 + 150 + 10 × activeBidders )   <span class="c">// rtt = measured round-trip time</span></div>
+  <div class="why"><b>Why:</b> the server only broadcasts bid changes every ~250 ms and deadlines never extend, so a bid placed ≈ 0.25 s before the end usually can't be seen and answered. Half the round-trip time is added so the bid still arrives before the deadline on a slow network.</div>
+
+  <h3 id="panic">5.5 · Panic: guaranteeing at least one shop</h3>
+  <div class="f">storeless = number of teams (from the full roster) with no shop yet
+panic     = (we have no shop) and ( roundsLeft ≤ storeless + 2  or  roundsLeft ≤ 3 )
+
+panic cap = max( normal cap,  1.3 × lastClosingPrice + 1,  V ) × (1 + 0.5 × lostPanicRounds)
+            capped at 0.9 × bal;   last round: 0.9 × bal</div>
+  <div class="why"><b>Why:</b> if there are about as many shopless teams as shops left, someone will end without a shop. Ending without a shop is the worst possible result (DNQ), worse than overpaying. Because V is usually far above our cash, in practice the panic bid is <b>90% of our cash</b>. In testing we never ended a round without a shop.</div>
+</section>
+
+<section id="play">
+  <h2>6 · Formulas while playing</h2>
+
+  <h3 id="length">6.1 · Discovering the game length</h3>
+  <div class="f">send a contract with durationTicks = 2,000,000,000  →  server: "must not exceed the limit of N ticks"
+N = floor(T × 0.1)  ⇒  10·N ≤ T ≤ 10·N + 9                   <span class="c">// N = 50 ⇒ T between 500 and 509</span></div>
+  <div class="why"><b>Why:</b> the exact length isn't announced. This one rejected request (it costs nothing) tells us T within 10 ticks at the first tick of the game, which is all the formulas below need.</div>
+
+  <h3 id="clearing">6.2 · Clearing price (don't run out)</h3>
+  <div class="f">stockNext     = stock + deliveries arriving next tick (capped by shelf space)
+clearingPrice = highest integer p with willing(p) ≥ stockNext     <span class="c">// econ.mjs:42</span>
+price         = max( goalPrice, clearingPrice )                     <span class="c">// goal = P* or the raid price</span>
+if stockNext = 0:  price = R                                        <span class="c">// zero demand ⇒ no stockout penalty</span>
+last tick:         price ≥ ceil( (R + c_min) / 2 )                  <span class="c">// = 42</span></div>
+  <div class="why"><b>Why:</b> a stockout costs rating (2.3, penalised 2.5× harder than the reward). If we'll have less stock than buyers, raising the price to exactly sell what we have earns more and avoids the penalty. With nothing to sell, pricing at R means nobody "wants" to buy, so there's no shortfall to punish.</div>
+
+  <h3 id="raid">6.3 · The rating raid (long games)</h3>
+  <div class="f">rem    = T − (t + 1)                                         <span class="c">// ticks remaining</span>
+goal   = P* − 0.58 × (P* − u) × min(1, rem / 600)             <span class="c">// economist-v9.mjs:523</span>
+goal   = P*         if rem < 50, or we are the only seller, or we dominate
+dominate: our rating ≥ 4.9 and every rival ≤ 1.5 (until a rival recovers above 2.5 or we drop below 4.0)
+goal   ≥ u          always
+price rises are limited to 0.58 × (P* − u) / d per tick</div>
+  <div class="ex"><b>Example (T = 500):</b> at tick 0, rem/600 = 0.83, so goal = 42.43 − 0.58 × 23.14 × 0.83 = <b>31.3</b>. At tick 250 (rem/600 = 0.41): ≈ 36.9. From tick 450: back to <b>P* ≈ 42</b>.</div>
+  <div class="why"><b>Why:</b> selling below the zone average raises our rating and lowers expensive rivals' (2.3). More rating means more customers (2.1), and the gain compounds for the rest of the game. Early on there's a long future to profit from, so we cut more; near the end there's no time left to cash in, so we return to the most profitable price. In simulation, removing the raid dropped the win rate from 87% to 39%.</div>
+
+  <h3 id="supply">6.4 · How much to order</h3>
+  <div class="f">u        = t + 2                                               <span class="c">// earliest tick a new contract can deliver</span>
+wantU    = willing(goalPrice) at tick u, capped at shelf capacity
+need     = ceil(1.05 × wantU) − (deliveries already planned at u) − max(0, stockAtU − ceil(0.1 × wantU))
+qty      = min( need,  shelf − stockAtU − planned deliveries )
+skip if  qty < max(3, 0.05 × wantU)
+duration = min(15, T − t);   if cash is short: shorten duration (≥ 4) first, then scale qty down</div>
+  <div class="why"><b>Why:</b> deliveries arrive 2 ticks after ordering, so we plan for tick t+2. Order 5% more than expected demand to avoid stockouts (penalised), never more than the shelf can hold (overflow is lost money).</div>
+
+  <h3 id="premium">6.5 · Which supplier, and at what price</h3>
+  <div class="f">sort suppliers by listed price (skip any that left a contract stuck in the last 3 ticks)
+at tick 0: split the order across up to 3 suppliers within c_min + 2
+premium  = min( 2,  nextCheapestPrice − price − 1 )   when capacity is contested
+offer    = listedPrice + premium</div>
+  <div class="why"><b>Why:</b> queued contracts activate in order of offered price (2.4). Paying 1–2 coins above list puts us ahead of everyone offering list price, while staying below the next-cheapest supplier (otherwise we'd just use that one).</div>
+
+  <h3 id="cancel">6.6 · When to cancel a contract</h3>
+  <div class="f"><span class="c">// a) stuck in the queue for ≥ 1 tick:</span>
+cancel; refund = 0.8 × c × q × d; reorder elsewhere at list + 1
+
+<span class="c">// b) last delivery of an active contract (it ends next tick):</span>
+gain      = refundNow − refundNextTick                         <span class="c">// what waiting costs us</span>
+keepValue = min(needed, delivered) × sellPrice + (extra units) × c_min
+cancel if gain > keepValue</div>
+  <div class="why"><b>Why:</b> (a) a queued contract delivers nothing and expires with no refund, so take 80% back immediately. (b) The last unit batch is only worth keeping if we can sell it; if a replacement contract already covers demand or the shelf is full, the refund is worth more.</div>
+
+  <h3 id="floor">6.7 · Cash floor (never bankrupt)</h3>
+  <div class="f">floor     = max( 500,  0.01 × S ) = 1,000
+spendable = cash − floor − cost of orders already in flight
+a contract or bid is sent only if its cost ≤ spendable</div>
+  <div class="why"><b>Why:</b> cash at 0 = bankrupt = the round is lost. The strategy plans below the floor, and the runner checks every order again before sending it (<code>runner.mjs</code> <code>minCash()</code> / <code>bidLimit()</code>).</div>
+</section>
+
+<section id="cheat">
+  <h2>7 · Cheat sheet</h2>
+  <table>
+    <tr><th>quantity</th><th>formula</th><th class="r">test-map value</th></tr>
+    <tr><td>Reservation price</td><td><code>R = 3 × c_avg</code></td><td class="r">65.57</td></tr>
+    <tr><td>Unit cost</td><td><code>u = c_min × d / (d − 1)</code></td><td class="r">19.29</td></tr>
+    <tr><td>Best price</td><td><code>P* = (R + u) / 2</code></td><td class="r">42.43</td></tr>
+    <tr><td>Profit per customer per tick</td><td><code>1.5 × (R − u)² / (4R)</code></td><td class="r">12.25</td></tr>
+    <tr><td>Customers of a shop in a zone</td><td><code>pop_z / (1 + others_z)</code></td><td class="r">95 … 180 per zone</td></tr>
+    <tr><td>Shop value</td><td><code>V = 0.75 × Σ_z 1.5·customers_z·(R−u)²/(4R) × (T − 2)</code></td><td class="r">0.43M … 1.51M</td></tr>
+    <tr><td>Shop #1 budget</td><td><code>bal − 0.50 × S</code> (top-3) · <code>0.10 × S</code> (anchor, top-8)</td><td class="r">50,000 · 10,000</td></tr>
+    <tr><td>Shop #2 budget</td><td><code>bal − 0.08 × S</code></td><td class="r">≈ 42k … 92k</td></tr>
+    <tr><td>Tie-break</td><td><code>+101 … 499</code>, not a multiple of 5</td><td class="r"></td></tr>
+    <tr><td>Bid timing</td><td><code>msLeft ≤ max(250, rtt/2 + 150 + 10·active)</code></td><td class="r">≈ 250 ms</td></tr>
+    <tr><td>Panic trigger</td><td><code>roundsLeft ≤ shoplessTeams + 2</code> or <code>≤ 3</code></td><td class="r"></td></tr>
+    <tr><td>Raid price</td><td><code>P* − 0.58 (P* − u) min(1, rem/600)</code>; P* in last 50 ticks</td><td class="r">31 → 42</td></tr>
+    <tr><td>Game length</td><td><code>T ∈ [10N, 10N + 9]</code> from contract limit N</td><td class="r">500–509</td></tr>
+    <tr><td>Cash floor</td><td><code>max(500, 0.01 × S)</code></td><td class="r">1,000</td></tr>
+  </table>
+  <p class="small">See also: <a href="strategy-explained.html">strategy-explained.html</a> (strategy and how to start), <a href="results-summary.html">results-summary.html</a> (results and risks).</p>
+</section>
+
+</main>
+</div>
+</body>
+</html>

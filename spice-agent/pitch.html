@@ -61,9 +61,9 @@
   <h1>Soluția noastră</h1>
   <p class="lead">Un bot care știe cât valorează fiecare avanpost înainte să înceapă licitația și își cheltuiește banii acolo unde sunt clienții.</p>
   <div class="grid g3" style="max-width:1100px">
-    <div class="card"><div class="num">84%</div><div class="lbl">jocuri câștigate împotriva a 20 de boți rivali (simulare)</div></div>
-    <div class="card"><div class="num">0</div><div class="lbl">falimente sau runde fără avanpost</div></div>
-    <div class="card"><div class="num">Locul 1</div><div class="lbl">într-un joc cu 21 de boți pe serverul real</div></div>
+    <div class="card"><div class="num">84%</div><div class="lbl">jocuri câștigate în simulatorul nostru, contra a 20 de boți de test</div></div>
+    <div class="card"><div class="num">0</div><div class="lbl">falimente sau runde fără avanpost în competiție</div></div>
+    <div class="card"><div class="num">Locul 2</div><div class="lbl">din 20 de echipe, în runda a 2-a a competiției</div></div>
   </div>
 </section>
 
@@ -232,19 +232,41 @@
 
 <!-- 8 · rezultatele (~45 s) -->
 <section class="slide">
-  <div class="kicker">Rezultatele</div>
-  <h2>Jocuri câștigate, din 21 de jucători</h2>
+  <div class="kicker">Rezultatele în simulator</div>
+  <h2>Jocuri câștigate în simulator, din 21 de jucători</h2>
   <div style="max-width:1080px">
     <div class="bar"><span class="n">prima noastră versiune</span><div class="tr"><div class="fl" style="width:17%"></div></div><span class="v">17%</span></div>
     <div class="bar"><span class="n">botul nostru (final)</span><div class="tr"><div class="fl me" style="width:84%"></div></div><span class="v">84%</span></div>
     <div class="bar"><span class="n">… când rivalii ne copiază ideile</span><div class="tr"><div class="fl me" style="width:55%"></div></div><span class="v">55%</span></div>
   </div>
   <div class="grid g3" style="margin-top:24px">
-    <div class="card"><div class="num">0</div><div class="lbl">falimente sau runde fără avanpost</div></div>
-    <div class="card"><div class="num">Locul 1</div><div class="lbl">joc cu 21 de boți pe serverul real</div></div>
-    <div class="card"><div class="num">Locul 2</div><div class="lbl">hartă nouă, la viteza reală a competiției</div></div>
+    <div class="card"><div class="num">0</div><div class="lbl">falimente sau runde fără avanpost în competiție</div></div>
+    <div class="card"><div class="num">Locul 2</div><div class="lbl">cel mai bun loc în competiție (runda 2, din 20)</div></div>
+    <div class="card"><div class="num">8,3×</div><div class="lbl">scorul din runda 3 față de runda 1 (317k → 2,62M)</div></div>
   </div>
-  <p class="small">Un jucător la întâmplare câștigă 1 joc din 21 (≈ 5%). Jocuri simulate de 500 de ture, pe hărți de test.</p>
+  <p class="small">Procentele vin din simulatorul nostru, contra unor boți scriși de noi: un jucător la întâmplare câștigă 1 joc din 21 (≈ 5%). Jocuri de 500 de ture, pe hărți de test.</p>
+</section>
+
+<!-- 9 · competiția live: runda 1 vs 2 vs 3 (~60 s) -->
+<section class="slide" style="padding-top:34px">
+  <div class="kicker">Competiția live</div>
+  <h2 style="margin-bottom:14px">Trei runde, trei povești</h2>
+  <table class="vs" style="font-size:19px;max-width:1150px">
+    <tr><th></th><th>Runda 1</th><th class="us">Runda 2</th><th>Runda 3</th></tr>
+    <tr><td>Clasament</td><td class="them">12 / 20</td><td class="us">2 / 20</td><td>5 / 20</td></tr>
+    <tr><td>Scorul nostru</td><td class="them">317k</td><td class="us">2,04M</td><td>2,62M · cel mai mare</td></tr>
+    <tr><td>Câștigătorul rundei</td><td class="them">721k · noi = 44%</td><td class="us">2,15M · noi = 95%</td><td>3,99M · noi = 66%</td></tr>
+    <tr><td>Licitația</td><td class="them">10k + 19k</td><td class="us">10k + 82k · exact planul</td><td>50k + 42k · al doilea, ales din rezervă</td></tr>
+    <tr><td>Marfă primită</td><td class="them">63k · 1.330 aruncate</td><td class="us">182k · 0 aruncate</td><td>140k · 0 aruncate</td></tr>
+    <tr><td>Harta</td><td class="them">16 furnizori</td><td class="us">16 furnizori · marfă 25–28</td><td>10 furnizori · marfă 32–36</td></tr>
+  </table>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card" style="padding:14px 18px"><b>1 · Execuția</b><span>Serverul real răspunde în 0,3–2 s. Botul recomanda înainte să vadă comanda trimisă → rafturi pline, marfă aruncată, prețuri vechi de la furnizori în 172 de ture.</span></div>
+    <div class="card" style="padding:14px 18px"><b>2 · Totul a mers</b><span>Am reparat execuția între runde: comenzile trimise sunt ținute minte până le confirmă serverul. Licitația exact după plan, 0 marfă pierdută, încasări 7,6M.</span></div>
+    <div class="card" style="padding:14px 18px"><b>3 · Rețeaua și harta</b><span>Ne-a căzut internetul fix în licitație: oferta pe avanpostul ales n-a plecat, am luat altul, ~14 ture pierdute la start. Marfă cu ~30% mai scumpă și un prim avanpost de 50k: 8 contracte (124k) oprite de rezerva de siguranță.</span></div>
+  </div>
+  <p class="say" style="margin-top:16px;font-size:22px">Aceeași strategie în rundele 2 și 3; diferențele au venit din execuție, rețea și hartă. Și rivalii au crescut: câștigătorul a urcat de la 0,7M la 4M. Total: 4,98M, locul 3 din 20.</p>
+  <p class="small" style="margin-top:6px">Totalul și locul la total sunt calculate de noi din cele trei clasamente (ByteM3Pro 6,71M · Databaes 5,18M · noi 4,98M).</p>
 </section>
 
 <!-- 9 · final (~10 s + întrebări) -->

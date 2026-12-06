@@ -12,7 +12,7 @@ import { createStrategy } from './strategies/index.mjs';
 import { AUCTION_POLL_MS, FINE_POLL_MS, FINE_WINDOW_MS } from './timing.mjs';
 
 /** Max wait (from the tick event) for a fresh /suppliers before deciding with the last known list. */
-const SUPPLIER_WAIT_MS = 30;
+const SUPPLIER_WAIT_MS = 400; // remote server: /suppliers takes ~125–400 ms (30 ms left 1/3 of ticks on stale data)
 /** Contract debits acknowledged this recently may be missing from a balance snapshot: keep them subtracted. */
 const RESYNC_GRACE_MS = 150;
 const MAX_SAMPLES = 20_000;
@@ -105,6 +105,13 @@ const keyOf = (gs) => `${gs.gameName ?? ''}|${gs.mapId ?? ''}|${(gs.stores ?? []
 let probeOk = false;
 let probeTries = 0;
 
+// Contracts POSTed but not yet visible in a `contracts` event (POST returns no id). With remote latency the strategy
+// would otherwise order the same supply again next tick (overflow, wasted prepaid goods).
+let pendingContracts = [];          // { storeId, sig, at }
+const seenContractIds = new Set();
+const sigOf = (c) => `${c.supplierId}|${c.storeId}|${c.quantityPerTick}|${c.offeredPrice}|${c.durationTicks}`;
+const PENDING_MAX_MS = 6000;
+
 // Auction view cache: rebuilt only when the World changed; otherwise only time-dependent fields are refreshed.
 let viewDirty = true;
 let cachedView = null;
@@ -159,6 +166,7 @@ function newGame() {
   cachedView = null; viewDirty = true;
   playingSeenAt = null;
   probeOk = false; probeTries = 0;
+  pendingContracts = []; seenContractIds.clear();
   // Per-game stats: a --stay bot reports each round on its own (tick numbers restart at 1 every game).
   for (const k of Object.keys(lat)) {
     if (Array.isArray(lat[k])) lat[k].length = 0;
@@ -295,7 +303,10 @@ async function execute(actions, meta = {}) {
     if (a?.type === 'bid') placeBid(a, meta);
     else if (a?.type === 'price') prices.push(a);
     else if (a?.type === 'cancel') cancels.push(a);
-    else if (a?.type === 'contract') contracts.push(a);
+    else if (a?.type === 'contract') {
+      if (pendingContracts.some((p) => p.storeId === a.storeId)) continue; // previous order not visible yet
+      contracts.push(a);
+    }
   }
   if (!prices.length && !cancels.length && !contracts.length) return;
   const tasks = prices.map(sendPrice);
@@ -334,12 +345,15 @@ function reserve(c) {
 
 function sendContract(a, cost) {
   const t0 = performance.now();
+  const rec = { storeId: a.storeId, sig: sigOf(a), at: t0 };
+  pendingContracts.push(rec);
   return client.submitContract(a).then(() => {
     cash.est -= cost;
     recentDebits.push({ at: performance.now(), cost });
     push(lat.http.contract, performance.now() - t0);
     log('debug', `contract sup=${a.supplierId} store=${a.storeId} q=${a.quantityPerTick} p=${a.offeredPrice} d=${a.durationTicks}`);
   }, (e) => {
+    if (e instanceof ApiError) pendingContracts = pendingContracts.filter((p) => p !== rec); // rejected: never existed
     // Uncertain outcome (network error / timeout): the POST may have succeeded — stay conservative.
     if (!(e instanceof ApiError)) { cash.est -= cost; recentDebits.push({ at: performance.now(), cost }); guard.uncertainContracts++; }
     // Any "limit of N ticks" rejection reveals the duration cap (and the game length): learn it so the next tick
@@ -351,16 +365,21 @@ function sendContract(a, cost) {
 }
 
 function sendCancel(a) {
+  if (world.cancelledByMe.has(a.contractId)) return null; // never cancel the same contract twice
   const c = world.contracts.find((x) => x.id === a.contractId);
+  world.cancelledByMe.add(a.contractId);
+  world.contracts = world.contracts.filter((x) => x.id !== a.contractId);
+  markDirty();
   const t0 = performance.now();
   return client.cancelContract(a.contractId).then(() => {
-    world.cancelledByMe.add(a.contractId);
-    world.contracts = world.contracts.filter((x) => x.id !== a.contractId);
     if (c && cash.est != null) cash.est += refundEstimate(c);
     push(lat.http.cancel, performance.now() - t0);
-    markDirty();
     log('debug', `cancelled contract ${a.contractId}`);
-  }, (e) => log('warn', `cancel ${a.contractId} failed: ${e.message}`));
+  }, (e) => {
+    if (e.status === 409) { log('debug', `cancel ${a.contractId}: already ended`); return; }
+    world.cancelledByMe.delete(a.contractId); // real failure: the next contracts event restores it
+    log('warn', `cancel ${a.contractId} failed: ${e.message}`);
+  });
 }
 
 function sendPrice(a) {
@@ -663,6 +682,13 @@ function onEvent(name, data, replay = false) {
     case 'market': world.onMarket(data); break;
     case 'contracts':
       world.onContracts(data);
+      for (const c of data.contracts ?? []) {
+        if (seenContractIds.has(c.contractId)) continue;
+        seenContractIds.add(c.contractId);
+        const i = pendingContracts.findIndex((p) => p.sig === sigOf(c));
+        if (i >= 0) pendingContracts.splice(i, 1);
+      }
+      if (pendingContracts.length) pendingContracts = pendingContracts.filter((p) => performance.now() - p.at < PENDING_MAX_MS);
       if (pendingTick != null && world.phase === 'PLAYING') {
         const t = pendingTick;
         pendingTick = null;
