@@ -59,10 +59,10 @@
 <section class="slide">
   <div class="kicker">The Spice Rush · prezentarea echipei</div>
   <h1>economist-v9</h1>
-  <p class="lead">Un bot care știe cât valorează fiecare magazin înainte să înceapă licitația și își cheltuiește banii acolo unde sunt clienții.</p>
+  <p class="lead">Un bot care știe cât valorează fiecare avanpost înainte să înceapă licitația și își cheltuiește banii acolo unde sunt clienții.</p>
   <div class="grid g3" style="max-width:1100px">
     <div class="card"><div class="num">84%</div><div class="lbl">jocuri câștigate împotriva a 20 de boți rivali (simulare)</div></div>
-    <div class="card"><div class="num">0</div><div class="lbl">falimente sau runde fără magazin</div></div>
+    <div class="card"><div class="num">0</div><div class="lbl">falimente sau runde fără avanpost</div></div>
     <div class="card"><div class="num">Locul 1</div><div class="lbl">într-un joc cu 21 de boți pe serverul real</div></div>
   </div>
 </section>
@@ -70,27 +70,27 @@
 <!-- 2 · ideea (~50 s) -->
 <section class="slide">
   <div class="kicker">Ideea de bază</div>
-  <h2>Magazinele nu valorează la fel, dar majoritatea boților licitează ca și cum ar valora</h2>
+  <h2>Avanposturile nu valorează la fel, dar majoritatea boților licitează ca și cum ar valora</h2>
   <div class="grid g2" style="align-items:center">
     <div>
-      <div class="bar"><span class="n">cel mai bun magazin</span><div class="tr"><div class="fl me" style="width:100%"></div></div><span class="v">1,5M</span></div>
-      <div class="bar"><span class="n">un magazin bun</span><div class="tr"><div class="fl me" style="width:70%"></div></div><span class="v">1,1M</span></div>
-      <div class="bar"><span class="n">un magazin mediu</span><div class="tr"><div class="fl" style="width:47%"></div></div><span class="v">0,7M</span></div>
-      <div class="bar"><span class="n">cel mai slab magazin</span><div class="tr"><div class="fl" style="width:29%"></div></div><span class="v">0,4M</span></div>
-      <p class="small">Profitul estimat al fiecărui magazin într-un joc, pe o hartă de test cu 40 de magazine.</p>
+      <div class="bar"><span class="n">cel mai bun avanpost</span><div class="tr"><div class="fl me" style="width:100%"></div></div><span class="v">1,5M</span></div>
+      <div class="bar"><span class="n">un avanpost bun</span><div class="tr"><div class="fl me" style="width:70%"></div></div><span class="v">1,1M</span></div>
+      <div class="bar"><span class="n">un avanpost mediu</span><div class="tr"><div class="fl" style="width:47%"></div></div><span class="v">0,7M</span></div>
+      <div class="bar"><span class="n">cel mai slab avanpost</span><div class="tr"><div class="fl" style="width:29%"></div></div><span class="v">0,4M</span></div>
+      <p class="small">Profitul estimat al fiecărui avanpost într-un joc, pe o hartă de test cu 40 de avanposturi.</p>
     </div>
-    <svg class="pic" viewBox="0 0 620 330" role="img" aria-label="Un magazin aflat între două cartiere vinde în ambele">
+    <svg class="pic" viewBox="0 0 620 330" role="img" aria-label="Un avanpost aflat între două triburi vinde la ambele">
       <circle cx="210" cy="165" r="140" fill="rgba(127,178,229,.14)" stroke="#7fb2e5" stroke-width="3"/>
       <circle cx="410" cy="165" r="140" fill="rgba(127,201,127,.12)" stroke="#7fc97f" stroke-width="3"/>
-      <text x="120" y="55" fill="#7fb2e5" font-size="22" font-weight="700">650 de oameni</text>
-      <text x="390" y="55" fill="#7fc97f" font-size="22" font-weight="700">670 de oameni</text>
+      <text x="120" y="55" fill="#7fb2e5" font-size="22" font-weight="700">tribul 1 · 650</text>
+      <text x="390" y="55" fill="#7fc97f" font-size="22" font-weight="700">tribul 2 · 670</text>
       <g transform="translate(285,138)"><rect width="50" height="44" fill="#f0a43a"/><polygon points="-6,0 25,-22 56,0" fill="#f0a43a"/></g>
-      <text x="310" y="215" text-anchor="middle" fill="#f0a43a" font-size="20" font-weight="700">vinde în ambele</text>
+      <text x="310" y="215" text-anchor="middle" fill="#f0a43a" font-size="20" font-weight="700">vinde la ambele triburi</text>
       <g fill="#6b5a44"><rect x="120" y="150" width="34" height="30"/><rect x="460" y="150" width="34" height="30"/></g>
-      <text x="310" y="320" text-anchor="middle" fill="#b9a88f" font-size="17">clienții fiecărui cartier se împart între magazinele de acolo</text>
+      <text x="310" y="320" text-anchor="middle" fill="#b9a88f" font-size="17">membrii fiecărui trib se împart între avanposturile lui</text>
     </svg>
   </div>
-  <p class="say">Cel mai bun magazin valorează de 3,5 ori mai mult decât cel mai slab. Majoritatea boților licitează după câți bani au, nu după cât valorează magazinul.</p>
+  <p class="say">Cel mai bun avanpost valorează de 3,5 ori mai mult decât cel mai slab. Majoritatea boților licitează după câți bani au, nu după cât valorează avanpostul.</p>
 </section>
 
 <!-- 3 · diferența (~70 s) -->
@@ -99,20 +99,20 @@
   <h2>Un bot obișnuit vs. al nostru</h2>
   <table class="vs">
     <tr><th></th><th>Bot obișnuit</th><th class="us">economist-v9</th></tr>
-    <tr><td>Ce magazin</td><td class="them">licitează pe orice apare</td><td class="us">evaluează toate cele 40 de magazine după hartă, înainte de prima rundă, și licitează doar pe cele mai bune</td></tr>
-    <tr><td>Cât plătește</td><td class="them">cheltuie majoritatea banilor pe primul magazin</td><td class="us">un prim magazin ieftin (≤ 10k), apoi ≈ 82k pe cel mai bun magazin rămas</td></tr>
+    <tr><td>Ce avanpost</td><td class="them">licitează pe orice apare</td><td class="us">evaluează toate cele 40 de avanposturi după hartă, înainte de prima rundă, și licitează doar pe cele mai bune</td></tr>
+    <tr><td>Cât plătește</td><td class="them">cheltuie majoritatea banilor pe primul avanpost</td><td class="us">un prim avanpost ieftin (≤ 10k), apoi ≈ 82k pe cel mai bun avanpost rămas</td></tr>
     <tr><td>Când</td><td class="them">licitează devreme și pornește războaie de licitații</td><td class="us">o singură ofertă cu 0,25 s înainte de final, cu o sumă impară, ca egalitățile să fie ale noastre</td></tr>
-    <tr><td>Prețul de vânzare</td><td class="them">un preț fix</td><td class="us">mai ieftin decât vecinii ca să câștige clienți, preț plin la final</td></tr>
-    <tr><td>Riscul</td><td class="them">poate da faliment sau rămâne fără magazin</td><td class="us">nu dă niciodată faliment, are mereu un magazin, se adaptează la orice hartă nouă</td></tr>
+    <tr><td>Prețul de vânzare</td><td class="them">un preț fix</td><td class="us">mai ieftin decât avanposturile rivale ca să câștige clienți, preț plin la final</td></tr>
+    <tr><td>Riscul</td><td class="them">poate da faliment sau rămâne fără avanpost</td><td class="us">nu dă niciodată faliment, are mereu un avanpost, se adaptează la orice hartă nouă</td></tr>
   </table>
 </section>
 
 <!-- 4 · licitația (~60 s) -->
 <section class="slide">
   <div class="kicker">Licitația</div>
-  <h2>Două magazine bune bat unul excelent</h2>
+  <h2>Două avanposturi bune bat unul excelent</h2>
   <div class="grid g2" style="align-items:center">
-    <svg class="pic" viewBox="0 0 420 420" style="max-width:360px;justify-self:center" role="img" aria-label="Bugetul: 10 mii magazin ieftin, 82 de mii cel mai bun magazin rămas, 8 mii păstrați pentru marfă">
+    <svg class="pic" viewBox="0 0 420 420" style="max-width:360px;justify-self:center" role="img" aria-label="Bugetul: 10 mii avanpost ieftin, 82 de mii cel mai bun avanpost rămas, 8 mii păstrați pentru marfă">
       <circle cx="210" cy="210" r="150" fill="none" stroke="#6b5a44" stroke-width="70"/>
       <circle cx="210" cy="210" r="150" fill="none" stroke="#f0a43a" stroke-width="70" stroke-dasharray="772.9 942.5" transform="rotate(-54 210 210)"/>
       <circle cx="210" cy="210" r="150" fill="none" stroke="#7fb2e5" stroke-width="70" stroke-dasharray="94.25 942.5" transform="rotate(-90 210 210)"/>
@@ -121,9 +121,9 @@
       <text x="210" y="232" text-anchor="middle" fill="#b9a88f" font-size="18">monede la start</text>
     </svg>
     <div>
-      <div class="card" style="margin-bottom:14px;border-left:6px solid #7fb2e5"><b style="color:#7fb2e5">≈ 10k · un magazin bun pe care nu-l urmărește nimeni</b><span>Rivalii se bat pe primele 3. Noi luăm ieftin unul din top 8.</span></div>
-      <div class="card" style="margin-bottom:14px;border-left:6px solid #f0a43a"><b>≈ 82k · cel mai bun magazin rămas</b><span>Până atunci rivalii și-au cheltuit banii. Îi depășim.</span></div>
-      <div class="card" style="border-left:6px solid #7fc97f"><b style="color:#7fc97f">≈ 8k · păstrați pentru marfă</b><span>Un magazin cu rafturi goale nu câștigă nimic.</span></div>
+      <div class="card" style="margin-bottom:14px;border-left:6px solid #7fb2e5"><b style="color:#7fb2e5">≈ 10k · un avanpost bun pe care nu-l urmărește nimeni</b><span>Rivalii se bat pe primele 3. Noi luăm ieftin unul din top 8.</span></div>
+      <div class="card" style="margin-bottom:14px;border-left:6px solid #f0a43a"><b>≈ 82k · cel mai bun avanpost rămas</b><span>Până atunci rivalii și-au cheltuit banii. Îi depășim.</span></div>
+      <div class="card" style="border-left:6px solid #7fc97f"><b style="color:#7fc97f">≈ 8k · păstrați pentru marfă</b><span>Un avanpost cu rafturi goale nu câștigă nimic.</span></div>
     </div>
   </div>
   <svg class="pic" viewBox="0 0 1100 120" style="max-width:1100px;margin-top:18px" role="img" aria-label="Oferta noastră ajunge la 9,75 secunde dintr-o rundă de 10 secunde">
@@ -138,7 +138,7 @@
 
 <!-- 5 · prețul (~40 s) -->
 <section class="slide">
-  <div class="kicker">Administrarea magazinelor</div>
+  <div class="kicker">Administrarea avanposturilor</div>
   <h2>Întâi câștigăm clienții, la final încasăm</h2>
   <div class="grid g2" style="align-items:center">
     <svg class="pic" viewBox="0 0 560 300" role="img" aria-label="Prețul nostru pornește jos și urcă spre prețul cel mai profitabil spre final">
@@ -150,7 +150,7 @@
       <text x="60" y="280" fill="#b9a88f" font-size="17">început</text><text x="490" y="280" fill="#b9a88f" font-size="17">final</text>
     </svg>
     <div>
-      <div class="card" style="margin-bottom:14px"><b>Mai ieftin → rating mai bun → mai mulți clienți</b><span>Jocul trimite clienții spre magazinele cu rating bun, la fiecare tură.</span></div>
+      <div class="card" style="margin-bottom:14px"><b>Mai ieftin → rating mai bun → mai mulți clienți</b><span>Jocul trimite clienții spre avanposturile cu rating bun, la fiecare tură.</span></div>
       <div class="card"><b>87% față de 39% victorii</b><span>cu și fără această regulă de preț. Cea mai importantă regulă după licitație.</span></div>
     </div>
   </div>
@@ -193,7 +193,7 @@
     <div class="bar"><span class="n">… când rivalii ne copiază ideile</span><div class="tr"><div class="fl me" style="width:55%"></div></div><span class="v">55%</span></div>
   </div>
   <div class="grid g3" style="margin-top:24px">
-    <div class="card"><div class="num">0</div><div class="lbl">falimente sau runde fără magazin</div></div>
+    <div class="card"><div class="num">0</div><div class="lbl">falimente sau runde fără avanpost</div></div>
     <div class="card"><div class="num">Locul 1</div><div class="lbl">joc cu 21 de boți pe serverul real</div></div>
     <div class="card"><div class="num">Locul 2</div><div class="lbl">hartă nouă, la viteza reală a competiției</div></div>
   </div>
